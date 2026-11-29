@@ -471,15 +471,15 @@ export function Founder() {
   return (
     <Section id="fondateur" tone="paper" aria-labelledby="fondateur-heading">
       <Container>
-        <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div className="mx-auto w-full max-w-[400px] rounded-lg bg-lavender p-5 lg:mx-0">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-sand">
+        <div className="mx-auto flex max-w-[880px] flex-col gap-8 sm:flex-row sm:items-start sm:gap-10">
+          <div className="shrink-0 self-start rounded-md bg-lavender p-2.5">
+            <div className="relative h-32 w-32 overflow-hidden rounded-[12px] bg-sand sm:h-36 sm:w-36">
               <Image
                 src={FOUNDER.photo}
                 alt={`Portrait de ${FOUNDER.name}`}
                 fill
-                sizes="(min-width: 1024px) 380px, 90vw"
-                className="object-cover object-[50%_20%] grayscale"
+                sizes="144px"
+                className="object-cover object-[50%_25%] grayscale"
               />
             </div>
           </div>
