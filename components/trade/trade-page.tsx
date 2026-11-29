@@ -2,11 +2,11 @@ import Link from "next/link"
 import { ArrowLeft, ArrowRight, Check, Minus } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Container, Section, SectionHeading, Eyebrow, Accent } from "@/components/home/primitives"
+import { Container, Section, SectionHeading, Eyebrow, FlowLine } from "@/components/home/primitives"
 import { FLOW_ICONS } from "@/components/automation/flow-icons"
 import { ClosingBand } from "@/components/home/closing-band"
 import { BookingButton, BookingNotice } from "@/components/booking-button"
-import { ProcessBoard } from "@/components/automation/process-board"
+import { Photo } from "@/components/ui/photo"
 import { BeforeAfterFigure } from "@/components/home/trade-cards"
 import { Method, Trust, ToolsStrip, Faq } from "@/components/home/sections"
 import { FAQ, TRADES, type Trade } from "@/lib/automation-content"
@@ -59,6 +59,7 @@ export function TradePage({ trade }: { trade: Trade }) {
                 {trade.headline}
               </h1>
               <p className="type-lead mt-6 max-w-[56ch] text-ink-2">{trade.intro}</p>
+              <FlowLine steps={trade.flow.map((n) => n.label)} className="mt-5" />
               <div className="mt-8 border-t border-line pt-6">
                 <BeforeAfterFigure trade={trade} size="lg" />
               </div>
@@ -75,7 +76,14 @@ export function TradePage({ trade }: { trade: Trade }) {
               <p className="mt-5 type-meta text-ink-2">20 min en visio · Gratuit et sans engagement</p>
               <BookingNotice className="max-w-[56ch]" />
             </div>
-            <ProcessBoard trade={trade} className="animate-in fade-in-0 slide-in-from-bottom-4 duration-1000 fill-mode-both delay-150 lg:pt-8" />
+            <Photo
+              src={trade.photo.src}
+              alt={trade.photo.alt}
+              ratio="aspect-[4/3] lg:aspect-[4/5]"
+              sizes="(min-width: 1024px) 560px, 100vw"
+              priority
+              className="animate-in fade-in-0 duration-1000 fill-mode-both delay-150"
+            />
           </Container>
         </section>
 
@@ -87,11 +95,7 @@ export function TradePage({ trade }: { trade: Trade }) {
             <SectionHeading
               id="deroule-heading"
               eyebrow="Au quotidien"
-              title={
-                <>
-                  Ce que vous faites à la main, <Accent>ce qui part tout seul.</Accent>
-                </>
-              }
+              title="Votre semaine, avant et après"
             />
             <div className="mt-12 grid gap-4 lg:grid-cols-2">
               <div className="card bg-cream/60 p-6 sm:p-8" data-animate="">
@@ -99,7 +103,7 @@ export function TradePage({ trade }: { trade: Trade }) {
                 <ol className="mt-6 flex flex-col">
                   {trade.before.map((item, i) => (
                     <li key={item} className="flex gap-4 border-t border-line py-4 text-[15.5px] leading-[1.6] text-ink-2 first:border-t-0 first:pt-0">
-                      <span className="type-data mt-1 text-ink-3">0{i + 1}</span>
+                      <span className="type-data mt-0.5 w-4 text-ink-3">{i + 1}</span>
                       <span className="flex-1">{item}</span>
                       <Minus className="mt-1 h-4 w-4 shrink-0 text-ink-4" aria-hidden="true" />
                     </li>
@@ -111,7 +115,7 @@ export function TradePage({ trade }: { trade: Trade }) {
                 <ol className="mt-6 flex flex-col">
                   {trade.after.map((item, i) => (
                     <li key={item} className="flex gap-4 border-t border-line py-4 text-[15.5px] leading-[1.6] text-ink first:border-t-0 first:pt-0">
-                      <span className="type-data mt-1 text-brand">0{i + 1}</span>
+                      <span className="type-data mt-0.5 w-4 font-semibold text-brand">{i + 1}</span>
                       <span className="flex-1">{item}</span>
                       <Check className="mt-1 h-4 w-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
                     </li>

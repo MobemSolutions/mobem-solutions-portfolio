@@ -5,7 +5,6 @@ import {
   BellRing,
   Check,
   FileSearch,
-  FileText,
   FolderCheck,
   Globe,
   Linkedin,
@@ -14,16 +13,15 @@ import {
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { PRICING, type Plan, FOUNDER, FAQ, SERVICES } from "@/lib/automation-content"
-import { Container, Section, SectionHeading, SourceCaption, FaqList, Eyebrow, Accent } from "@/components/home/primitives"
+import { Container, Section, SectionHeading, SourceCaption, FaqList, Eyebrow } from "@/components/home/primitives"
 import { BookingButton, BookingNotice } from "@/components/booking-button"
-import { HeroDemo, StatusSwap } from "@/components/home/hero-demo"
+import { Photo } from "@/components/ui/photo"
 import { TrustHosting } from "@/components/home/trust-hosting"
 import { TradeCards } from "@/components/home/trade-cards"
 import { MethodSteps } from "@/components/home/method-steps"
 import { FiguresSection } from "@/components/home/figures"
 import { TOOL_LOGOS, ToolLogo } from "@/components/home/tool-logos"
 import { ContactButton } from "@/components/contact-form"
-import { MobemMark } from "@/components/ui/mobem-logo"
 import { PricingIcon } from "@/components/home/pricing-icons"
 
 /* ─── Hero ────────────────────────────────────────── */
@@ -40,7 +38,7 @@ export function Hero() {
           </p>
 
           <h1 id="hero-heading" className="type-display mt-7 max-w-[13ch] text-ink text-balance">
-            Vos tâches administratives tournent <Accent>toutes seules</Accent>.
+            Vos tâches administratives tournent toutes seules.
           </h1>
           <p className="type-lead mt-6 max-w-[52ch] text-ink-2">
             Relances, collecte de pièces, preuves d&apos;audit, tri des mails : nous repérons ce qui vous fait perdre du temps,
@@ -64,7 +62,14 @@ export function Hero() {
           <BookingNotice className="max-w-[52ch]" />
         </div>
 
-        <HeroDemo className="animate-in fade-in-0 slide-in-from-bottom-4 duration-1000 fill-mode-both delay-150" />
+        <Photo
+          src="/images/hero.jpg"
+          alt="Vue de dessus d'un bureau en bois : carnet de notes, ordinateur portable, tasse de café"
+          ratio="aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5]"
+          sizes="(min-width: 1024px) 560px, 100vw"
+          priority
+          className="animate-in fade-in-0 duration-1000 fill-mode-both delay-150"
+        />
       </Container>
     </section>
   )
@@ -115,12 +120,8 @@ export function Benefits() {
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <SectionHeading
             id="benefices-heading"
-            eyebrow="Ce que nous automatisons"
-            title={
-              <>
-                Moins de saisie. Moins de relances. <Accent>Moins de recherches.</Accent>
-              </>
-            }
+            eyebrow="Nos prestations"
+            title="Les tâches que nous prenons en charge"
             text="Nous identifions les tâches répétitives, construisons des automatisations adaptées à vos outils existants, puis mesurons le temps gagné."
           />
           <div className="lg:pt-10" data-animate="" data-delay="100">
@@ -180,114 +181,6 @@ export function TradeRows() {
 /* ─── Démo ────────────────────────────────────────── */
 const DEMO_NICHES = ["Organismes de formation", "Courtiers en assurance", "Cabinets comptables", "Votre cas"]
 
-/** Lignes du tableau de démonstration : chacune passe de « En attente » à fait, l'une après l'autre (exemples fictifs). */
-const DEMO_ROWS = [
-  { who: "Cabinet Martin", what: "Pièce manquante", done: "Relance envoyée", d: "2.6s" },
-  { who: "Session du 14 mars", what: "8 stagiaires", done: "Convoqués", d: "3.6s" },
-  { who: "Contrat habitation", what: "Échéance le 30 juin", done: "Rappel prêt", d: "4.6s" },
-  { who: "Facture fournisseur", what: "Reçue ce matin", done: "Classée", d: "5.6s" },
-]
-
-/** Étapes du traitement d'un document, de la réception à la notification. */
-const PIPELINE = [
-  { label: "Document reçu", meta: "Facture_mars.pdf", d: "0.2s" },
-  { label: "Données extraites", meta: "Fournisseur, montant, date", d: "0.9s" },
-  { label: "Envoyées au tableau", meta: "Suivi des pièces", d: "1.6s" },
-  { label: "Document généré", meta: "Récapitulatif du mois", d: "2.3s" },
-  { label: "Notification", meta: "Traitement terminé", d: "3s" },
-]
-
-/** Démonstration en trois temps : le document entrant, le traitement, le tableau de suivi mis à jour. */
-function DemoComposition() {
-  return (
-    <figure className="mt-12 sm:mt-16" aria-label="Exemple : un document reçu, ses données extraites et reportées dans un tableau de suivi, puis une notification">
-      <div className="grid gap-4 lg:grid-cols-[0.8fr_1fr_1.35fr] lg:gap-5" aria-hidden="true">
-        {/* 1. Document entrant */}
-        <div className="card hidden flex-col p-5 lg:flex">
-          <Eyebrow>1 · Entrée</Eyebrow>
-          <div className="mt-5 flex-1 rounded-sm border border-line bg-cream/60 p-4">
-            <div className="flex items-center justify-between">
-              <span className="font-display text-[15px] font-bold text-ink">Facture</span>
-              <span className="type-data text-ink-3">N° 2026-0314</span>
-            </div>
-            <div className="mt-4 flex flex-col gap-2.5">
-              {[
-                ["Fournisseur", "Bureau & Co"],
-                ["Date", "14/03/2026"],
-                ["Montant", "1 240,00 €"],
-                ["Échéance", "13/04/2026"],
-              ].map(([k, v], i) => (
-                <div key={k} className="flex items-center justify-between gap-2 text-[12.5px]">
-                  <span className="text-ink-3">{k}</span>
-                  <span className="demo-row rounded-[4px] px-1.5 py-0.5 font-semibold text-ink" style={{ "--d": `${0.9 + i * 0.12}s` } as React.CSSProperties}>
-                    {v}
-                  </span>
-                </div>
-              ))}
-            </div>
-            <div className="mt-5 flex flex-col gap-1.5">
-              <span className="h-1.5 w-full rounded-full bg-line" />
-              <span className="h-1.5 w-4/5 rounded-full bg-line" />
-              <span className="h-1.5 w-3/5 rounded-full bg-line" />
-            </div>
-          </div>
-        </div>
-
-        {/* 2. Traitement */}
-        <div className="card flex flex-col p-5">
-          <Eyebrow>2 · Traitement</Eyebrow>
-          <ol className="relative mt-5 flex flex-col gap-4">
-            <span className="absolute bottom-3 left-[11px] top-3 w-px bg-line" />
-            {PIPELINE.map((step) => (
-              <li key={step.label} className="relative flex items-start gap-3">
-                <span className="relative grid h-6 w-6 shrink-0 place-items-center">
-                  <span className="col-start-1 row-start-1 h-6 w-6 rounded-full border border-line-2 bg-paper" />
-                  <span className="demo-pop col-start-1 row-start-1 grid h-6 w-6 place-items-center rounded-full bg-brand text-white" style={{ "--d": step.d } as React.CSSProperties}>
-                    <Check className="h-3.5 w-3.5" strokeWidth={3} />
-                  </span>
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[13.5px] font-semibold text-ink">{step.label}</span>
-                  <span className="type-data block truncate text-ink-3">{step.meta}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        {/* 3. Tableau de suivi */}
-        <div className="ui-window flex flex-col">
-          <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
-            <span className="flex items-center gap-2 font-display text-[14px] font-bold text-ink">
-              <MobemMark className="h-4 w-4 text-brand" />
-              Relances et suivis
-            </span>
-            <span className="flex items-center gap-1.5 text-[12px] font-semibold text-ink-2">
-              <span className="live-dot h-1.5 w-1.5 rounded-full bg-brand" />
-              En direct
-            </span>
-          </div>
-          <ul className="flex-1">
-            {DEMO_ROWS.map((row) => (
-              <li key={row.who} className="demo-row flex items-center gap-3 border-b border-line px-5 py-3.5 last:border-b-0" style={{ "--d": row.d } as React.CSSProperties}>
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-sm bg-sand text-ink-2 max-sm:hidden">
-                  <FileText className="h-4 w-4" strokeWidth={1.75} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[14px] font-semibold text-ink">{row.who}</span>
-                  <span className="block truncate text-[12.5px] text-ink-3">{row.what}</span>
-                </span>
-                <StatusSwap pending="En attente" done={row.done} delay={row.d} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <figcaption className="type-caption mt-4 text-center text-ink-3">Exemple illustratif, données fictives.</figcaption>
-    </figure>
-  )
-}
-
 /** Section démonstration : l'échange de 20 minutes et une démonstration concrète d'un flux. */
 export function DemoBand() {
   return (
@@ -296,11 +189,7 @@ export function DemoBand() {
         <SectionHeading
           id="demo-heading"
           eyebrow="Échange gratuit · 20 minutes"
-          title={
-            <>
-              Voyez-le tourner, <Accent>avant de décider.</Accent>
-            </>
-          }
+          title="Voyez-le tourner, avant de décider."
           text="Un échange de 20 min, en visio, sur votre métier : nous vous montrons les relances et suivis automatisés en direct et nous répondons à vos questions."
           align="center"
         />
@@ -319,7 +208,13 @@ export function DemoBand() {
             </li>
           ))}
         </ul>
-        <DemoComposition />
+        <Photo
+          src="/images/demo.jpg"
+          alt="Deux personnes travaillent côte à côte sur un bureau, ordinateurs portables et documents annotés"
+          ratio="aspect-[4/3] sm:aspect-[21/9]"
+          sizes="(min-width: 1200px) 1136px, 100vw"
+          className="mt-12 sm:mt-16"
+        />
       </Container>
     </Section>
   )
@@ -334,11 +229,7 @@ export function Method({ tone = "cream" }: { tone?: "cream" | "paper" }) {
           <SectionHeading
             id="methode-heading"
             eyebrow="La méthode"
-            title={
-              <>
-                Diagnostiquer <Accent>avant de prescrire.</Accent>
-              </>
-            }
+            title="Diagnostiquer avant de prescrire."
             text="Nous ne vendons pas un logiciel. Nous regardons comment vous travaillez, automatisons ce qui vaut la peine de l'être, puis mesurons."
           />
           <Link href="/methode" className="link-arrow shrink-0 text-[15px]">
@@ -360,11 +251,7 @@ export function Trust({ tone = "paper" }: { tone?: "cream" | "paper" }) {
         <SectionHeading
           id="trust-heading"
           eyebrow="Confiance"
-          title={
-            <>
-              Vos outils restent <Accent>les vôtres.</Accent>
-            </>
-          }
+          title="Vos outils restent les vôtres."
           text="Votre automatisation est hébergée en Europe, chez nous ou chez vous : c'est vous qui choisissez."
         />
         <TrustHosting />
@@ -470,12 +357,9 @@ export function Founder() {
                 className="object-cover object-[50%_20%] grayscale"
               />
             </div>
-            <span className="absolute -bottom-4 -right-4 hidden h-24 w-24 place-items-center rounded-lg border border-line bg-paper lg:grid" aria-hidden="true">
-              <MobemMark className="h-11 w-11 text-brand" />
-            </span>
           </div>
           <div>
-            <Eyebrow accent>Le fondateur</Eyebrow>
+            <Eyebrow>Le fondateur</Eyebrow>
             <h2 id="fondateur-heading" className="type-section mt-4 text-ink">
               {FOUNDER.name}
             </h2>

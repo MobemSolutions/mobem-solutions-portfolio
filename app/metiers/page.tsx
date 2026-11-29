@@ -3,9 +3,9 @@ import Link from "next/link"
 import { ArrowRight, Check } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Container, Section, SectionHeading, Eyebrow } from "@/components/home/primitives"
+import { Container, Section, SectionHeading, Eyebrow, FlowLine } from "@/components/home/primitives"
 import { ClosingBand } from "@/components/home/closing-band"
-import { ProcessBoard } from "@/components/automation/process-board"
+import { Photo } from "@/components/ui/photo"
 import { BeforeAfterFigure } from "@/components/home/trade-cards"
 import { TRADES } from "@/lib/automation-content"
 import { cn } from "@/lib/utils"
@@ -51,6 +51,7 @@ export default function MetiersPage() {
                 <div className={cn("flex flex-col", i % 2 === 1 && "lg:order-2")}>
                   <Eyebrow accent={trade.priority}>{trade.audience}</Eyebrow>
                   <h2 className="type-section mt-4 max-w-[18ch] text-ink text-balance">{trade.headline}</h2>
+                  <FlowLine steps={trade.flow.map((n) => n.label)} className="mt-4" />
                   <ul className="mt-6 flex flex-col gap-2.5">
                     {trade.tasks.map((t) => (
                       <li key={t.title} className="flex items-start gap-2.5 text-[15px] font-medium text-ink">
@@ -67,7 +68,13 @@ export default function MetiersPage() {
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
-                <ProcessBoard trade={trade} compact className={cn("self-center", i % 2 === 1 && "lg:order-1")} />
+                <Photo
+                  src={trade.photo.src}
+                  alt={trade.photo.alt}
+                  ratio="aspect-[4/3]"
+                  sizes="(min-width: 1024px) 520px, 100vw"
+                  className={cn("self-center", i % 2 === 1 && "lg:order-1")}
+                />
               </article>
             ))}
 

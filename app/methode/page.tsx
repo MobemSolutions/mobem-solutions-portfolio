@@ -2,13 +2,12 @@ import type { Metadata } from "next"
 import { ArrowRight } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Container, Section, SectionHeading, Eyebrow, Accent } from "@/components/home/primitives"
+import { Container, Section, SectionHeading, Eyebrow } from "@/components/home/primitives"
 import { ClosingBand } from "@/components/home/closing-band"
 import { BookingButton, BookingNotice } from "@/components/booking-button"
-import { FlowDiagram } from "@/components/automation/flow-demo"
-import { STEP_VISUALS } from "@/components/automation/step-visuals"
+import { Photo } from "@/components/ui/photo"
 import { Trust, Pricing, Faq } from "@/components/home/sections"
-import { FAQ, METHOD_FLOW, METHOD_STEPS } from "@/lib/automation-content"
+import { FAQ, METHOD_STEPS } from "@/lib/automation-content"
 
 export const metadata: Metadata = {
   title: "Méthode — Diagnostiquer avant de prescrire | Mobem Solutions",
@@ -21,6 +20,14 @@ export const metadata: Metadata = {
     url: "https://mobem-solutions.com/methode",
   },
 }
+
+/** Une photo par étape (Unsplash, licence libre) */
+const STEP_PHOTOS = [
+  { src: "/images/diagnostiquer.jpg", alt: "Prise de notes à la main pendant un échange" },
+  { src: "/images/automatiser.jpg", alt: "Mains sur le clavier d'un ordinateur portable affichant un tableau" },
+  { src: "/images/mesurer.jpg", alt: "Un ordinateur portable affiche un tableau de bord avec des courbes" },
+  { src: "/images/maintenir.jpg", alt: "Une personne travaille sur son ordinateur portable, à un bureau en bois" },
+]
 
 const DETAILS = [
   {
@@ -52,7 +59,7 @@ export default function MethodePage() {
               <div className="animate-in fade-in-0 slide-in-from-bottom-3 duration-700 fill-mode-both">
                 <Eyebrow accent>La méthode</Eyebrow>
                 <h1 id="methode-page-heading" className="type-display mt-5 max-w-[14ch] text-ink text-balance">
-                  Diagnostiquer <Accent>avant de prescrire.</Accent>
+                  Diagnostiquer avant de prescrire.
                 </h1>
               </div>
               <div>
@@ -69,9 +76,14 @@ export default function MethodePage() {
                 <BookingNotice className="max-w-[56ch]" />
               </div>
             </div>
-            <div className="card mt-14 px-5 py-10 sm:px-12 sm:py-12">
-              <FlowDiagram nodes={METHOD_FLOW} className="mx-auto max-w-[760px]" />
-            </div>
+            <Photo
+              src="/images/echange.jpg"
+              alt="Deux personnes échangent autour d'une table, un ordinateur portable ouvert devant elles"
+              ratio="aspect-[4/3] sm:aspect-[21/9]"
+              sizes="(min-width: 1200px) 1136px, 100vw"
+              priority
+              className="mt-14"
+            />
           </Container>
         </section>
 
@@ -82,7 +94,6 @@ export default function MethodePage() {
             <ol className="relative mt-14 flex flex-col">
               <span className="absolute bottom-10 left-[19px] top-10 w-px bg-line" aria-hidden="true" />
               {METHOD_STEPS.map((step, i) => {
-                const Visual = STEP_VISUALS[i]
                 return (
                   <li key={step.num} className="relative grid grid-cols-[40px_1fr] gap-5 pb-14 last:pb-0 sm:gap-8" data-animate="">
                     <span className="relative z-10 grid h-10 w-10 place-items-center rounded-full border border-brand bg-paper font-display text-[14px] font-bold text-brand" aria-hidden="true">
@@ -90,7 +101,7 @@ export default function MethodePage() {
                     </span>
                     <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
                       <div>
-                        <p className="type-data pt-2.5 text-ink-3">Étape {step.num}</p>
+                        <p className="pt-2 text-[14px] font-semibold text-ink-3">Étape {i + 1}</p>
                         <h3 className="type-section mt-2 text-ink">{step.title}</h3>
                         <p className="mt-4 max-w-[58ch] text-[16px] leading-[1.65] text-ink-2">{step.text}</p>
                         <dl className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -104,15 +115,18 @@ export default function MethodePage() {
                           </div>
                         </dl>
                       </div>
-                      <div className="lg:pt-10">
-                        <Visual />
-                      </div>
+                      <Photo
+                        src={STEP_PHOTOS[i].src}
+                        alt={STEP_PHOTOS[i].alt}
+                        ratio="aspect-[4/3]"
+                        sizes="(min-width: 1024px) 440px, 100vw"
+                        className="lg:mt-10"
+                      />
                     </div>
                   </li>
                 )
               })}
             </ol>
-            <p className="type-caption mt-10 text-ink-3 sm:pl-[72px]">Interfaces illustratives, données fictives.</p>
           </Container>
         </Section>
 

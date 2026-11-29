@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { Clock, Gauge, KeyRound } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Container, Section, SectionHeading, Eyebrow, Accent } from "@/components/home/primitives"
+import { Container, Section, SectionHeading, Eyebrow } from "@/components/home/primitives"
 import { BookingButton, BookingNotice } from "@/components/booking-button"
 import { ContactButton } from "@/components/contact-form"
 import { ClosingBand } from "@/components/home/closing-band"
@@ -49,7 +49,7 @@ export default function AProposPage() {
             <div className="max-w-[860px] animate-in fade-in-0 slide-in-from-bottom-3 duration-700 fill-mode-both">
               <Eyebrow accent>À propos</Eyebrow>
               <h1 id="apropos-heading" className="type-display mt-5 max-w-[17ch] text-ink text-balance">
-                Rendre leurs heures aux <Accent>petites entreprises.</Accent>
+                Rendre leurs heures aux petites entreprises.
               </h1>
               <p className="type-lead mt-6 max-w-[58ch] text-ink-2">
                 Mobem Solutions repère les tâches administratives qui vous font perdre du temps, les automatise sur vos propres outils,

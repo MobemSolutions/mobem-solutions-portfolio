@@ -88,11 +88,6 @@ export function SectionHeading({ id, eyebrow, title, text, align = "left", as: T
   )
 }
 
-/** Mot mis en valeur dans un titre (bordeaux). */
-export function Accent({ children }: { children: React.ReactNode }) {
-  return <span className="text-brand">{children}</span>
-}
-
 export function SourceCaption({ children, className }: { children: React.ReactNode; className?: string }) {
   return <p className={cn("type-caption text-ink-3", className)}>{children}</p>
 }
@@ -133,25 +128,27 @@ export function Eyebrow({
   className?: string
   id?: string
   as?: "p" | "h2" | "span"
-  /** Bordeaux, avec un filet à gauche : pour les labels importants */
+  /** Bordeaux, pour les labels importants */
   accent?: boolean
 }) {
   return (
-    <Tag
-      id={id}
-      className={cn("eyebrow inline-flex items-center gap-2.5", accent ? "text-brand" : "text-ink-3", className)}
-    >
-      {accent && <span className="h-px w-5 bg-brand" aria-hidden="true" />}
+    <Tag id={id} className={cn("eyebrow", accent ? "text-brand" : "text-ink-3", className)}>
       {children}
     </Tag>
   )
 }
 
-/** Mention « exemple illustratif » posée sur les démonstrations. */
-export function IllustrativeNote({ className, inverted }: { className?: string; inverted?: boolean }) {
+/** Enchaînement d'étapes d'un processus, en texte : « Inscription → Convocation → … ». */
+export function FlowLine({ steps, className }: { steps: string[]; className?: string }) {
   return (
-    <p className={cn("type-caption", inverted ? "text-white/55" : "text-ink-3", className)}>
-      Exemple illustratif, données fictives.
+    <p className={cn("flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] font-medium text-ink-2", className)}>
+      {steps.map((s, i) => (
+        <span key={s} className="inline-flex items-center gap-2">
+          {i > 0 && <span className="text-ink-4" aria-hidden="true">→</span>}
+          {s}
+        </span>
+      ))}
     </p>
   )
 }
+

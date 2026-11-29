@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { ArrowRight, Check } from "lucide-react"
 import { BookingModal, BookingNotice } from "@/components/booking-button"
-import { Container, Eyebrow, Accent } from "@/components/home/primitives"
+import { Container, Eyebrow } from "@/components/home/primitives"
 import { TRUST_LINE } from "@/lib/automation-content"
 
 /** Appel à l'action final : l'e-mail saisi pré-remplit l'agenda de l'échange de 20 minutes. */
@@ -19,7 +19,7 @@ export function ClosingBand() {
           <div>
             <Eyebrow accent>Échange gratuit · 20 minutes</Eyebrow>
             <h2 id="echange-heading" className="type-section mt-4 max-w-[16ch] text-ink text-balance">
-              Combien d&apos;heures pourriez-vous <Accent>récupérer ?</Accent>
+              Combien d&apos;heures pourriez-vous récupérer ?
             </h2>
             <p className="type-lead mt-5 max-w-[46ch] text-ink-2">
               Vos tâches répétitives passées en revue, et une première estimation en 20 minutes. Sans engagement.

@@ -59,7 +59,6 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -201,20 +200,17 @@
   line-height: 1.45;
   font-weight: 400;
 }
-/* Label au-dessus d'un titre : capitales, petite taille, interlettrage ouvert */
+/* Label au-dessus d'un titre : petit, en casse normale */
 @utility eyebrow {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
-/* Annotation technique (données, horodatage) */
+/* Petite donnée chiffrée (numéro, date) */
 @utility type-data {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
   line-height: 1.4;
-  letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -458,74 +454,13 @@ a:hover .logo-mark { transform: rotate(-10deg); }
   .legal-prose h3 { font-size: 17px; font-weight: 700; color: var(--mb-ink); margin-top: 8px; }
 }
 
-/* ─── Démonstrations d'interface ─────────────────────── */
-/* Une ligne passe de « en attente » à « traitée » : les deux états partagent la même case */
-@keyframes demo-swap-out { 0%, 8% { opacity: 1; } 12%, 88% { opacity: 0; } 94%, 100% { opacity: 1; } }
-@keyframes demo-swap-in {
-  0%, 8% { opacity: 0; transform: scale(0.9); }
-  12% { opacity: 1; transform: scale(1.04); }
-  14%, 88% { opacity: 1; transform: scale(1); }
-  94%, 100% { opacity: 0; transform: scale(0.9); }
-}
-.demo-out { animation: demo-swap-out var(--demo-cycle, 9s) var(--mb-ease) infinite both; animation-delay: var(--d, 0s); }
-.demo-in { opacity: 0; animation: demo-swap-in var(--demo-cycle, 9s) var(--mb-ease) infinite both; animation-delay: var(--d, 0s); }
-
-/* Ligne qui s'éclaire au moment de son traitement */
-@keyframes demo-row { 0%, 6% { background: transparent; } 10% { background: rgba(185, 30, 43, 0.05); } 22%, 100% { background: transparent; } }
-.demo-row { animation: demo-row var(--demo-cycle, 9s) ease infinite both; animation-delay: var(--d, 0s); }
-
-/* Carte qui glisse en place puis disparaît en fin de boucle */
-@keyframes demo-pop {
-  0%, 4% { opacity: 0; transform: translateY(10px) scale(0.97); }
-  10%, 86% { opacity: 1; transform: none; }
-  94%, 100% { opacity: 0; transform: translateY(-6px); }
-}
-.demo-pop { opacity: 0; animation: demo-pop var(--demo-cycle, 9s) var(--mb-ease) infinite both; animation-delay: var(--d, 0s); }
-
-/* Barre de progression qui se remplit sur la boucle */
-@keyframes demo-progress { 0%, 6% { transform: scaleX(0); } 70%, 88% { transform: scaleX(1); } 96%, 100% { transform: scaleX(0); } }
-.demo-progress { transform-origin: left; animation: demo-progress var(--demo-cycle, 9s) var(--mb-ease) infinite both; }
-
-/* Flux : un point parcourt un connecteur */
-@keyframes demo-flow { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
-@keyframes demo-dash { to { stroke-dashoffset: -16; } }
-.demo-dash { animation: demo-dash 1.2s linear infinite; }
-
 /* Point « en cours » */
 @keyframes live-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 .live-dot { animation: live-dot 1.6s ease-in-out infinite; }
 
-@media (prefers-reduced-motion: reduce) {
-  .demo-out { animation: none; opacity: 0; }
-  .demo-in, .demo-pop { animation: none; opacity: 1; transform: none; }
-  .demo-row, .demo-dash, .live-dot { animation: none; }
-  .demo-progress { animation: none; transform: scaleX(1); }
-}
-
-/* ─── Schéma de flux (frise d'étapes) ────────────────── */
-.flow-node {
-  transition: transform 700ms cubic-bezier(.65,0,.35,1), background-color 700ms cubic-bezier(.65,0,.35,1),
-    color 700ms cubic-bezier(.65,0,.35,1), border-color 700ms cubic-bezier(.65,0,.35,1);
-}
-.flow-fill { transition: transform 900ms cubic-bezier(.65,0,.35,1); }
-.flow-label { transition: color 700ms cubic-bezier(.65,0,.35,1); }
-
-/* ─── Méthode : frise temporelle ─────────────────────── */
-.timeline-step { transition: border-color 400ms ease, box-shadow 500ms var(--mb-ease), background-color 400ms ease; }
-.timeline-dot { transition: background-color 400ms ease, color 400ms ease, border-color 400ms ease, transform 500ms var(--mb-ease); }
-.timeline-step[aria-current="step"] .timeline-dot { transform: scale(1.08); }
-.timeline-fill { transition: transform 700ms var(--mb-ease); }
-
-
-/* ─── Carrousel métiers (mobile) ─────────────────────── */
-@keyframes carousel-progress { from { width: 0%; } to { width: 100%; } }
-.carousel-progress { width: 0%; animation-name: carousel-progress; animation-timing-function: linear; animation-fill-mode: forwards; }
-.carousel-slide {
-  transition: transform 900ms cubic-bezier(.65,0,.35,1), opacity 900ms cubic-bezier(.65,0,.35,1);
-  will-change: transform, opacity;
-}
-.carousel-slide-jump { transition: none; animation: carousel-reappear 600ms cubic-bezier(.4,0,.2,1) 300ms both; }
-@keyframes carousel-reappear { from { opacity: 0; } }
+/* Photos : léger zoom au survol des cartes qui les contiennent */
+.photo-zoom { transition: transform 900ms var(--mb-ease); }
+.card-link:hover .photo-zoom { transform: scale(1.03); }
 
 /* ─── Chargement de l'agenda ─────────────────────────── */
 @keyframes loading-node { 0%, 100% { opacity: 0.25; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1); } }
