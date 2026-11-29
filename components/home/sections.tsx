@@ -389,6 +389,7 @@ const PLAN_TONES: Record<Plan["icon"], string> = {
   decouverte: "bg-butter",
   pilote: "bg-peach",
   pack: "bg-lavender",
+  premium: "bg-sky",
   maintenance: "bg-sage",
 }
 
@@ -424,6 +425,44 @@ export function PlanCard({ plan, className }: { plan: Plan; className?: string }
   )
 }
 
+/** Formule premium : grande carte horizontale, sous les quatre autres. */
+export function PremiumPlanCard({ plan }: { plan: Plan }) {
+  return (
+    <div className="grid overflow-hidden rounded-lg bg-paper shadow-sm ring-1 ring-ink/5 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="flex flex-col justify-between gap-8 bg-plum p-7 text-white sm:p-10">
+        <div>
+          <div className="flex flex-wrap items-center gap-3">
+            <h3 className="font-sans text-[16px] font-semibold">{plan.name}</h3>
+            <span className="rounded-full bg-white/10 px-3 py-1 text-[12px] font-semibold text-butter">Premium</span>
+          </div>
+          <p className="mt-6 whitespace-nowrap font-display text-[52px] font-[420] leading-none tracking-[-0.03em]">{plan.price}</p>
+          <p className="mt-2 text-[14px] text-white/75">{plan.unit}</p>
+        </div>
+        <p className="max-w-[44ch] text-[16px] leading-[1.6] text-white/85">{plan.text}</p>
+      </div>
+      <div className="flex flex-col p-7 sm:p-10">
+        <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+          {plan.items.map((item) => (
+            <li key={item} className="flex items-start gap-2.5 text-[15px] leading-[1.5] text-ink">
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
+              {item}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
+          <Link href={plan.href} className="btn-secondary">
+            Voir le détail
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <BookingButton variant="bare" className="btn text-ink hover:text-brand">
+            En parler lors d&apos;un échange
+          </BookingButton>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function Pricing({ tone = "cream" }: { tone?: "cream" | "paper" }) {
   return (
     <Section id="tarifs" tone={tone} aria-labelledby="tarifs-heading">
@@ -436,12 +475,17 @@ export function Pricing({ tone = "cream" }: { tone?: "cream" | "paper" }) {
           align="center"
         />
         <ul className="mt-12 grid gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
-          {PRICING.map((plan, i) => (
+          {PRICING.filter((p) => !p.premium).map((plan, i) => (
             <li key={plan.name} className="flex" data-animate="" data-delay={String(Math.min(i, 3) * 100)}>
               <PlanCard plan={plan} />
             </li>
           ))}
         </ul>
+        {PRICING.filter((p) => p.premium).map((plan) => (
+          <div key={plan.name} className="mt-5" data-animate="">
+            <PremiumPlanCard plan={plan} />
+          </div>
+        ))}
         <SourceCaption className="mx-auto mt-6 max-w-[80ch] text-center">
           Prix indicatifs, TVA non applicable (art. 293 B du CGI). Le devis final dépend du nombre de tâches et des outils à connecter.
         </SourceCaption>

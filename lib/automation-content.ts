@@ -431,12 +431,14 @@ export interface Plan {
   slug: string
   href: string
   name: string
-  icon: "decouverte" | "pilote" | "pack" | "maintenance"
+  icon: "decouverte" | "pilote" | "pack" | "premium" | "maintenance"
   price: string
   unit: string
   text: string
   items: string[]
   featured?: boolean
+  /** Formule haut de gamme, présentée en grande carte sous les autres */
+  premium?: boolean
   /** Page dédiée */
   tagline: string
   forWho: string
@@ -544,6 +546,49 @@ export const PRICING: Plan[] = [
         answer: "Oui, si notre échange montre un processus complet à automatiser. Sinon, nous recommandons de commencer par un pilote.",
       },
       { question: "Combien de tâches dans un pack ?", answer: "Cela dépend de votre métier : le devis détaille chaque automatisation prévue." },
+    ],
+  },
+  {
+    slug: "deploiement-global",
+    href: "/tarifs/deploiement-global",
+    name: "Déploiement global",
+    icon: "premium",
+    premium: true,
+    price: "7 000 €",
+    unit: "un processus complet",
+    text: "Non plus une automatisation isolée, mais la transformation d'un processus métier complet : plusieurs flux reliés entre eux, de bout en bout.",
+    items: [
+      "Plusieurs flux interconnectés",
+      "Intégrations avec vos outils et logiciels",
+      "Documentation complète",
+      "Tests sur vos vrais cas",
+      "Accompagnement au déploiement",
+    ],
+    tagline: "Un processus métier complet, transformé de bout en bout.",
+    forWho:
+      "Votre organisation repose sur un processus central, de l'inscription au bilan, de la demande au dossier complet, qui mobilise plusieurs outils et plusieurs personnes. Vous voulez le transformer en entier, pas tâche par tâche.",
+    steps: [
+      { title: "Nous cartographions le processus", text: "Toutes les étapes, les outils, les personnes concernées, et les points où se perd le temps." },
+      { title: "Nous construisons les flux et les intégrations", text: "Plusieurs automatisations reliées entre elles et à vos logiciels, testées sur vos vrais cas avant la mise en route." },
+      { title: "Nous accompagnons le déploiement", text: "Mise en service progressive, prise en main par vos équipes, et une documentation complète de ce qui a été installé." },
+    ],
+    deliverables: [
+      "Un processus métier complet automatisé, de bout en bout",
+      "Plusieurs flux interconnectés et intégrés à vos outils",
+      "Des tests sur vos vrais cas avant la mise en service",
+      "La documentation complète de vos flux",
+      "Un accompagnement au déploiement auprès de vos équipes",
+    ],
+    faq: [
+      {
+        question: "Quelle différence avec le pack métier ?",
+        answer:
+          "Le pack métier regroupe les automatisations clés de votre métier. Le déploiement global transforme un processus entier : plusieurs flux qui dépendent les uns des autres, intégrés à vos logiciels, testés et déployés avec vos équipes.",
+      },
+      {
+        question: "Comment le prix est-il fixé ?",
+        answer: "Le devis est établi après notre échange, selon le processus, le nombre de flux et les outils à intégrer. Vous le validez avant que nous commencions.",
+      },
     ],
   },
   {

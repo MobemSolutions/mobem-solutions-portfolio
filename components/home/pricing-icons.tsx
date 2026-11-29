@@ -1,4 +1,4 @@
-import { BellRing, Layers, Search, SquareCheckBig, type LucideIcon } from "lucide-react"
+import { BellRing, Layers, Network, Search, SquareCheckBig, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { Plan } from "@/lib/automation-content"
 
@@ -7,6 +7,7 @@ const ICONS: Record<Plan["icon"], LucideIcon> = {
   decouverte: Search,
   pilote: SquareCheckBig,
   pack: Layers,
+  premium: Network,
   maintenance: BellRing,
 }
 
