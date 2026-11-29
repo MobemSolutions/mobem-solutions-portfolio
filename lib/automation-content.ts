@@ -5,6 +5,18 @@
 /** Seul rendez-vous public : un échange de 20 minutes en visio, avec démo sur le métier du visiteur. À changer ici uniquement. */
 export const BOOKING_URL = "https://calendly.com/arnaud-clavier-mobem-solutions/demo-vos-relances-et-suivis-administratifs-en-auto"
 
+/** Prestations, dans l'ordre de présentation. Le site vitrine reste une prestation secondaire, présentée à part. */
+export const SERVICES = [
+  "Extraction et traitement des données de vos PDF et documents",
+  "Transfert vers Excel, Google Sheets ou votre logiciel métier",
+  "Génération de documents et de rapports",
+  "E-mails et relances automatiques",
+  "Collecte et classement de documents",
+  "Processus administratifs automatisés",
+  "Connexion entre vos outils et logiciels",
+  "Maintenance et surveillance des automatisations",
+]
+
 export const TRUST_LINE = "Vos outils restent les vôtres. Hébergé en Europe, chez nous ou chez vous."
 
 /** Icônes disponibles pour les schémas (associées aux composants lucide dans flow-demo.tsx) */
@@ -31,10 +43,23 @@ export interface TradeTask {
   text: string
 }
 
+/** Interface de démonstration d'un métier : lignes qui passent de « en attente » à « traitée » (données fictives). */
+export interface TradeBoard {
+  title: string
+  subtitle: string
+  rows: { who: string; what: string; done: string }[]
+  doc: { name: string; meta: string }
+  notice: string
+}
+
 export interface Trade {
   slug: string
   href: string
   navLabel: string
+  /** Métier mis en avant (cible prioritaire) */
+  priority?: boolean
+  /** Phrase courte du menu déroulant */
+  menuText: string
   audience: string
   eyebrow: string
   headline: string
@@ -43,6 +68,10 @@ export interface Trade {
   beforeAfter: BeforeAfter
   tasks: TradeTask[]
   faq: { question: string; answer: string }[]
+  /** Le quotidien sans automatisation, puis avec : description du processus, pas un résultat mesuré */
+  before: string[]
+  after: string[]
+  board: TradeBoard
   metaTitle: string
   metaDescription: string
 }
@@ -52,6 +81,8 @@ export const TRADES: Trade[] = [
     slug: "organismes-de-formation",
     href: "/metiers/organismes-de-formation",
     navLabel: "Organismes de formation",
+    priority: true,
+    menuText: "Convocations, émargements, questionnaires, dossiers OPCO.",
     audience: "Organismes de formation certifiés Qualiopi",
     eyebrow: "Organismes de formation",
     headline: "Vos preuves Qualiopi se tiennent à jour toutes seules",
@@ -99,6 +130,30 @@ export const TRADES: Trade[] = [
           "C'est l'objectif : chaque preuve est rangée par session et par indicateur dans votre propre espace de stockage, avec un tableau de suivi qui montre ce qui manque.",
       },
     ],
+    before: [
+      "Un stagiaire s'inscrit : quelqu'un prépare et envoie sa convocation à la main.",
+      "Les feuilles d'émargement sont récupérées puis classées une par une.",
+      "Les questionnaires partent à la main, à chaud puis à froid.",
+      "Les retardataires sont relancés individuellement.",
+    ],
+    after: [
+      "L'inscription crée le dossier du stagiaire et déclenche la convocation.",
+      "Les émargements et attestations se rangent dans le dossier de la session.",
+      "Les questionnaires partent aux bonnes dates.",
+      "Sans réponse, la relance part toute seule.",
+    ],
+    board: {
+      title: "Session Gestion de projet",
+      subtitle: "14 mars · 8 stagiaires",
+      rows: [
+        { who: "Camille Durand", what: "Inscription reçue", done: "Convoquée" },
+        { who: "Hugo Martin", what: "Feuille d'émargement", done: "Émargement rangé" },
+        { who: "Léa Bernard", what: "Questionnaire à chaud", done: "Réponse reçue" },
+        { who: "Nina Petit", what: "Questionnaire à froid", done: "Relance envoyée" },
+      ],
+      doc: { name: "Convocation_C-Durand.pdf", meta: "Générée depuis votre modèle" },
+      notice: "Preuve rangée dans « Session 14 mars »",
+    },
     metaTitle: "Automatisation pour organismes de formation Qualiopi | Mobem Solutions",
     metaDescription:
       "Convocations, émargements, preuves d'audit, relances OPCO : vos tâches Qualiopi tournent toutes seules, sur vos propres outils. Échange gratuit de 20 min.",
@@ -107,6 +162,7 @@ export const TRADES: Trade[] = [
     slug: "courtiers-assurance",
     href: "/metiers/courtiers-assurance",
     navLabel: "Courtiers",
+    menuText: "Pièces à collecter, échéances, devoir de conseil.",
     audience: "Courtiers en assurance",
     eyebrow: "Courtiers en assurance",
     headline: "Les pièces arrivent, les échéances se relancent",
@@ -154,6 +210,30 @@ export const TRADES: Trade[] = [
           "Nous le vérifions pendant notre échange. Dans la plupart des cas, nous nous branchons sur votre messagerie, votre stockage de documents et votre outil métier.",
       },
     ],
+    before: [
+      "Les échéances sont suivies dans un tableur, au mieux.",
+      "Les justificatifs arrivent par mail, à renommer et ranger à la main.",
+      "Chaque pièce manquante demande une relance individuelle.",
+      "La trace du devoir de conseil dépend de la rigueur de chacun.",
+    ],
+    after: [
+      "Les contrats à échéance sont repérés à l'avance, la relance part au bon moment.",
+      "Le client reçoit la liste exacte des pièces, chaque pièce reçue est rangée.",
+      "Les dossiers incomplets se relancent jusqu'à réception.",
+      "Les documents remis sont horodatés et archivés.",
+    ],
+    board: {
+      title: "Échéances à venir",
+      subtitle: "30 prochains jours",
+      rows: [
+        { who: "Contrat habitation", what: "Échéance le 30 juin", done: "Relance envoyée" },
+        { who: "Flotte auto, SARL Leroy", what: "2 pièces manquantes", done: "Pièces reçues" },
+        { who: "Prévoyance, M. Roux", what: "Recueil des besoins", done: "Conseil tracé" },
+        { who: "Multirisque pro", what: "Attestation reçue", done: "Classée" },
+      ],
+      doc: { name: "Recueil_besoins_Roux.pdf", meta: "Horodaté et archivé" },
+      notice: "Dossier SARL Leroy complet",
+    },
     metaTitle: "Automatisation pour courtiers en assurance | Mobem Solutions",
     metaDescription:
       "Collecte de pièces, relances d'échéances, traçabilité du devoir de conseil : automatisées sur vos propres outils. Échange gratuit de 20 min.",
@@ -162,6 +242,7 @@ export const TRADES: Trade[] = [
     slug: "cabinets-comptables",
     href: "/metiers/cabinets-comptables",
     navLabel: "Cabinets comptables",
+    menuText: "Pièces manquantes, tri des mails, factures reçues.",
     audience: "Cabinets d'expertise comptable",
     eyebrow: "Cabinets d'expertise comptable",
     headline: "Les justificatifs manquants se réclament d'eux-mêmes",
@@ -209,6 +290,30 @@ export const TRADES: Trade[] = [
           "Non. Ils continuent à travailler dans leur messagerie et leurs dossiers habituels. Ce qui change, c'est ce qu'ils n'ont plus à faire.",
       },
     ],
+    before: [
+      "Chaque fin de période, les pièces manquantes se réclament client par client.",
+      "La boîte mail mélange factures, relevés, questions et urgences.",
+      "L'arrivée d'un nouveau client se prépare à la main, document par document.",
+      "Les factures reçues sont téléchargées, renommées et classées une à une.",
+    ],
+    after: [
+      "Chaque client reçoit la liste de ce qui manque, puis une relance jusqu'à réception.",
+      "Les mails entrants sont classés par client et par nature.",
+      "Le nouveau client reçoit tout dans l'ordre : lettre de mission, documents, accès.",
+      "Les factures sont extraites, renommées et déposées dans le bon dossier.",
+    ],
+    board: {
+      title: "Pièces reçues",
+      subtitle: "Aujourd'hui",
+      rows: [
+        { who: "Facture fournisseur", what: "Reçue ce matin", done: "Classée" },
+        { who: "Relevé bancaire, mars", what: "Client Garnier", done: "Rangé" },
+        { who: "Question TVA", what: "Client Faure", done: "Transmise" },
+        { who: "Justificatifs, février", what: "3 pièces manquantes", done: "Relance envoyée" },
+      ],
+      doc: { name: "2026-03_Facture_fournisseur.pdf", meta: "Renommée et classée" },
+      notice: "Dossier Garnier complet",
+    },
     metaTitle: "Automatisation pour cabinets d'expertise comptable | Mobem Solutions",
     metaDescription:
       "Relance des pièces manquantes, tri de la boîte mail, onboarding client, factures reçues : automatisés sur vos propres outils. Échange gratuit de 20 min.",

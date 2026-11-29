@@ -1,44 +1,83 @@
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
-import { TRADES } from "@/lib/automation-content"
-import { TradeIllustration } from "@/components/automation/trade-illustration"
+import { ArrowRight, Check } from "lucide-react"
+import { TRADES, type Trade } from "@/lib/automation-content"
 import { Eyebrow } from "@/components/home/primitives"
-import { TradeCarousel } from "@/components/home/trade-carousel"
+import { ProcessBoard } from "@/components/automation/process-board"
+import { FlowDiagram } from "@/components/automation/flow-demo"
 
-/** Exemples par métier : trois cartes à trait fin, illustration en haut, texte en dessous. */
-export function TradeCards() {
+/** Gain type d'un métier : après, au lieu d'avant. */
+export function BeforeAfterFigure({ trade, size = "md" }: { trade: Trade; size?: "md" | "lg" }) {
   return (
-    <>
-      {/* Mobile : le carrousel en rotation, une carte à la fois */}
-      <div className="mt-10 md:hidden">
-        <TradeCarousel />
-      </div>
-    <ul className="mt-12 hidden gap-4 md:grid md:grid-cols-3 lg:mt-16">
-      {TRADES.map((trade) => (
-        <li key={trade.slug}>
-          <Link href={trade.href} className="hairline group flex h-full flex-col p-3 hover:border-[#cfcfd4] hover:bg-white">
-            <div className="art-panel overflow-hidden rounded-[8px]">
-              <TradeIllustration
-                slug={trade.slug}
-                className="px-6 pt-6 transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.03]"
-              />
+    <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+      <span className={`font-display font-bold leading-none tracking-[-0.035em] text-brand ${size === "lg" ? "text-[40px]" : "text-[30px]"}`}>
+        {trade.beforeAfter.after}
+      </span>
+      <span className="text-[14px] text-ink-2">
+        au lieu de {trade.beforeAfter.before} <span className="text-ink-3">· exemple type</span>
+      </span>
+    </p>
+  )
+}
+
+/**
+ * Exemples par métier : les organismes de formation (cible prioritaire) en grande carte avec leur interface,
+ * puis les deux autres métiers côte à côte.
+ */
+export function TradeCards() {
+  const [featured, ...others] = [...TRADES].sort((a, b) => Number(!!b.priority) - Number(!!a.priority))
+  return (
+    <div className="mt-12 flex flex-col gap-4 lg:mt-14">
+      <article className="card grid grid-cols-1 gap-10 p-5 sm:p-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:p-10 [&>*]:min-w-0" data-animate="">
+        <div className="flex flex-col">
+          <div className="flex flex-wrap items-center gap-2">
+            <Eyebrow accent>{featured.eyebrow}</Eyebrow>
+          </div>
+          <h3 className="type-section mt-4 max-w-[18ch] text-ink text-balance">{featured.headline}</h3>
+          <p className="mt-4 max-w-[54ch] text-[16px] leading-[1.65] text-ink-2">{featured.intro}</p>
+          <ul className="mt-6 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+            {featured.tasks.map((t) => (
+              <li key={t.title} className="flex items-start gap-2.5 text-[14.5px] font-medium text-ink">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
+                {t.title}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 border-t border-line pt-6">
+            <BeforeAfterFigure trade={featured} size="lg" />
+          </div>
+          <Link href={featured.href} className="btn-secondary mt-8 self-start max-sm:w-full max-sm:whitespace-normal">
+            Voir la page {featured.navLabel.toLowerCase()}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <ProcessBoard trade={featured} className="lg:pt-2" />
+      </article>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {others.map((trade, i) => (
+          <Link
+            key={trade.slug}
+            href={trade.href}
+            className="card-link group flex flex-col p-6 sm:p-8"
+            data-animate=""
+            data-delay={String((i + 1) * 100)}
+          >
+            <Eyebrow>{trade.eyebrow}</Eyebrow>
+            <h3 className="type-h3 mt-3 max-w-[22ch] text-ink text-balance">{trade.headline}</h3>
+            <p className="mt-3 line-clamp-3 text-[15px] leading-[1.65] text-ink-2">{trade.intro}</p>
+            <div className="mb-7 mt-7 rounded-sm border border-line bg-cream/60 px-3 pb-3 pt-4 sm:px-4">
+              <FlowDiagram nodes={trade.flow} mini />
             </div>
-            <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
-              <Eyebrow>{trade.eyebrow}</Eyebrow>
-              <h3 className="mt-2 text-[20px] font-[550] leading-[1.3] tracking-[-0.01em] text-ink text-balance">{trade.headline}</h3>
-              <p className="mt-4 flex items-baseline gap-2 border-t border-[#ececef] pt-4 text-[14px] text-[#838385]">
-                <span className="text-[22px] font-semibold tracking-[-0.02em] text-blue">{trade.beforeAfter.after}</span>
-                au lieu de {trade.beforeAfter.before}
-              </p>
-              <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[14px] font-[550] text-graphite">
+            <div className="mt-auto flex flex-col gap-5 border-t border-line pt-6">
+              <BeforeAfterFigure trade={trade} />
+              <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink transition-colors group-hover:text-brand">
                 Voir le détail
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </div>
           </Link>
-        </li>
-      ))}
-    </ul>
-    </>
+        ))}
+      </div>
+    </div>
   )
 }

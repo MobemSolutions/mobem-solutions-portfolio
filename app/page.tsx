@@ -1,18 +1,8 @@
 import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import {
-  Hero,
-  ToolsStrip,
-  TradeRows,
-  DemoBand,
-  Method,
-  Trust,
-  Pricing,
-  Faq,
-} from "@/components/home/sections"
+import { Hero, ToolsStrip, Benefits, TradeRows, DemoBand, Method, Trust, Pricing, Faq } from "@/components/home/sections"
 import { ClosingBand } from "@/components/home/closing-band"
-import { FiguresSection } from "@/components/home/figures"
 import { FAQ, PRICING } from "@/lib/automation-content"
 
 const TITLE = "Mobem Solutions"
@@ -116,7 +106,7 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a
         href="#main-content"
-        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[60] focus-visible:rounded-[14px] focus-visible:bg-white focus-visible:px-4 focus-visible:py-2 focus-visible:shadow-card"
+        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[60] focus-visible:rounded-sm focus-visible:bg-paper focus-visible:px-4 focus-visible:py-2 focus-visible:shadow-md"
       >
         Aller au contenu principal
       </a>
@@ -124,7 +114,7 @@ export default function HomePage() {
       <main id="main-content">
         <Hero />
         <ToolsStrip />
-        <FiguresSection />
+        <Benefits />
         <TradeRows />
         <DemoBand />
         <Pricing />

@@ -1,39 +1,40 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, Check } from "lucide-react"
 import { BookingModal, BookingNotice } from "@/components/booking-button"
-import { Container } from "@/components/home/primitives"
+import { Container, Eyebrow, Accent } from "@/components/home/primitives"
 import { TRUST_LINE } from "@/lib/automation-content"
 
+/** Appel à l'action final : l'e-mail saisi pré-remplit l'agenda de l'échange de 20 minutes. */
 export function ClosingBand() {
   const [email, setEmail] = useState("")
   const [open, setOpen] = useState(false)
 
   return (
-    <section id="echange" className="py-12 sm:py-16 lg:py-24" aria-labelledby="echange-heading">
+    <section id="echange" className="bg-cream pb-[72px] pt-8 sm:pb-20 lg:pb-[104px] lg:pt-10" aria-labelledby="echange-heading">
       <Container>
-        <div className="relative overflow-hidden rounded-[20px] bg-studio px-6 py-14 text-white sm:px-12 lg:py-20">
-          <div className="pointer-events-none absolute inset-0 opacity-90" style={{ background: "var(--gradient-electric-blue-sweep)" }} aria-hidden="true" />
-          <div
-            className="pointer-events-none absolute -right-24 top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-[#174ef2] opacity-40 blur-[120px]"
-            aria-hidden="true"
-          />
-          <div className="relative max-w-[640px]">
-            <h2 id="echange-heading" className="type-section text-white text-balance">
-              Combien d&apos;heures pourriez-vous récupérer ?
+        <div className="card relative grid gap-10 overflow-hidden p-7 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:p-14">
+          <span className="absolute inset-y-0 left-0 w-[3px] bg-brand" aria-hidden="true" />
+          <div>
+            <Eyebrow accent>Échange gratuit · 20 minutes</Eyebrow>
+            <h2 id="echange-heading" className="type-section mt-4 max-w-[16ch] text-ink text-balance">
+              Combien d&apos;heures pourriez-vous <Accent>récupérer ?</Accent>
             </h2>
-            <p className="type-body mt-4 text-white/75">
+            <p className="type-lead mt-5 max-w-[46ch] text-ink-2">
               Vos tâches répétitives passées en revue, et une première estimation en 20 minutes. Sans engagement.
             </p>
+          </div>
+
+          <div className="flex flex-col justify-center">
             <form
-              className="mt-8 flex flex-col gap-3 sm:flex-row"
+              className="flex flex-col gap-3"
               onSubmit={(e) => {
                 e.preventDefault()
                 setOpen(true)
               }}
             >
-              <label htmlFor="echange-email" className="sr-only">
+              <label htmlFor="echange-email" className="text-[14px] font-semibold text-ink">
                 Votre adresse e-mail professionnelle
               </label>
               <input
@@ -43,15 +44,18 @@ export function ClosingBand() {
                 placeholder="vous@entreprise.fr"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="min-h-[46px] flex-1 rounded-[16px] border border-white/25 bg-transparent px-[18px] text-[16px] text-white placeholder:text-white/50 focus-visible:border-white/60 focus-visible:outline-none"
+                className="field"
               />
-              <button type="submit" className="btn-blue">
+              <button type="submit" className="btn-primary w-full">
                 Réserver un échange de 20 min
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </form>
-            <p className="mt-4 type-caption text-white/60">{TRUST_LINE}</p>
-            <BookingNotice tone="dark" />
+            <p className="mt-5 flex items-start gap-2.5 text-[14px] leading-[1.55] text-ink-2">
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
+              {TRUST_LINE}
+            </p>
+            <BookingNotice />
           </div>
         </div>
       </Container>

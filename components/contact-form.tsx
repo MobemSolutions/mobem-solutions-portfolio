@@ -51,13 +51,13 @@ function Field({ label, htmlFor, optional, error, children }: {
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={htmlFor} className="text-[14px] font-[550] text-graphite">
+      <label htmlFor={htmlFor} className="text-[14px] font-semibold text-ink">
         {label}
-        {optional && <span className="ml-1.5 font-normal text-charcoal">(facultatif)</span>}
+        {optional && <span className="ml-1.5 font-normal text-ink-2">(facultatif)</span>}
       </label>
       {children}
       {error && (
-        <p className="text-[13px] text-[#c62828]" role="alert">
+        <p className="text-[13px] text-destructive" role="alert">
           {error}
         </p>
       )}
@@ -66,7 +66,7 @@ function Field({ label, htmlFor, optional, error, children }: {
 }
 
 const INPUT =
-  "min-h-[46px] w-full rounded-[14px] border border-input bg-white px-4 text-[15px] text-graphite placeholder:text-charcoal/70 transition-[border-color,box-shadow] focus:border-blue focus:outline-none focus:ring-4 focus:ring-blue/10"
+  "field"
 
 /** Groupe de puces : choix unique (radio) ou multiple (cases). */
 function ChipGroup<T extends string>({ label, options, value, onChange, multiple, error }: {
@@ -85,7 +85,7 @@ function ChipGroup<T extends string>({ label, options, value, onChange, multiple
   }
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="mb-2 text-[14px] font-[550] text-graphite">{label}</legend>
+      <legend className="mb-2 text-[14px] font-semibold text-ink">{label}</legend>
       <div className="flex flex-wrap gap-2" role={multiple ? "group" : "radiogroup"}>
         {options.map((o) => {
           const on = selected(o)
@@ -97,10 +97,10 @@ function ChipGroup<T extends string>({ label, options, value, onChange, multiple
               aria-checked={on}
               onClick={() => toggle(o)}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-[12px] border px-3.5 py-2 text-[14px] font-[550] transition-all duration-200 active:scale-95",
+                "inline-flex items-center gap-1.5 rounded-sm border px-3.5 py-2 text-[14px] font-semibold transition-all duration-200 active:scale-95",
                 on
-                  ? "border-blue bg-blue text-white shadow-[0_6px_16px_-8px_rgba(13,68,232,0.7)]"
-                  : "border-input bg-white text-graphite hover:border-graphite/40 hover:bg-black/[0.02]"
+                  ? "border-brand bg-brand text-white"
+                  : "border-line bg-paper text-ink hover:border-line-2"
               )}
             >
               {on && <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />}
@@ -110,7 +110,7 @@ function ChipGroup<T extends string>({ label, options, value, onChange, multiple
         })}
       </div>
       {error && (
-        <p className="text-[13px] text-[#c62828]" role="alert">
+        <p className="text-[13px] text-destructive" role="alert">
           {error}
         </p>
       )}
@@ -196,23 +196,23 @@ export function ContactModal({ open, onClose, onBook }: { open: boolean; onClose
 
   return createPortal(
     <div className="fixed inset-0 z-[9999] flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="contact-title">
-      <div className="absolute inset-0 bg-studio/70 backdrop-blur-md animate-in fade-in-0 duration-300" onClick={onClose} aria-hidden="true" />
+      <div className="absolute inset-0 bg-night/70 backdrop-blur-md animate-in fade-in-0 duration-300" onClick={onClose} aria-hidden="true" />
       <div
         ref={dialogRef}
-        className="relative flex max-h-[94vh] w-full max-w-[720px] flex-col overflow-hidden rounded-t-[20px] bg-white shadow-card animate-in fade-in-0 slide-in-from-bottom-6 duration-500 sm:rounded-[20px] sm:zoom-in-95"
+        className="relative flex max-h-[94vh] w-full max-w-[720px] flex-col overflow-hidden rounded-t-lg border border-line bg-paper shadow-lg animate-in fade-in-0 slide-in-from-bottom-6 duration-500 sm:rounded-lg sm:zoom-in-95"
       >
         {/* En-tête */}
         <div className="border-b border-border px-5 pb-5 pt-5 sm:px-8 sm:pt-7">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="inline-flex items-center gap-2 type-meta text-blue">
+              <p className="inline-flex items-center gap-2 type-meta text-brand">
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 Nous écrire
               </p>
-              <h2 id="contact-title" className="mt-2 text-[24px] font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[28px]">
+              <h2 id="contact-title" className="mt-2 font-display text-[24px] font-bold leading-tight tracking-[-0.025em] text-ink sm:text-[28px]">
                 {status === "sent" ? "C'est bien reçu." : STEPS[step].title}
               </h2>
-              {status !== "sent" && <p className="mt-1 text-[15px] text-charcoal">{STEPS[step].hint}</p>}
+              {status !== "sent" && <p className="mt-1 text-[15px] text-ink-2">{STEPS[step].hint}</p>}
             </div>
             <button type="button" onClick={onClose} className="icon-control shrink-0" aria-label="Fermer">
               <X className="h-5 w-5" aria-hidden="true" />
@@ -229,8 +229,8 @@ export function ContactModal({ open, onClose, onBook }: { open: boolean; onClose
               aria-valuetext={`Étape ${step + 1} sur ${STEPS.length}`}
             >
               {STEPS.map((s, i) => (
-                <span key={s.title} className="h-1.5 flex-1 overflow-hidden rounded-full bg-black/[0.07]" aria-hidden="true">
-                  <span className={cn("block h-full rounded-full bg-blue transition-[width] duration-500 ease-out", i <= step ? "w-full" : "w-0")} />
+                <span key={s.title} className="h-1.5 flex-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
+                  <span className={cn("block h-full rounded-full bg-brand transition-[width] duration-500 ease-out", i <= step ? "w-full" : "w-0")} />
                 </span>
               ))}
             </div>
@@ -242,32 +242,32 @@ export function ContactModal({ open, onClose, onBook }: { open: boolean; onClose
           {status === "sent" ? (
             <div className="flex flex-col items-center py-2 text-center">
               <SentIllustration className="h-36 w-44 animate-in fade-in-0 zoom-in-90 duration-700" />
-              <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.65] text-charcoal">
+              <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.65] text-ink-2">
                 Nous étudions vos réponses et revenons vers vous <strong className="text-ink">sous 24 heures ouvrées</strong>.
                 Un e-mail de confirmation vient de partir à <strong className="text-ink">{data.email}</strong>.
               </p>
               {/* Encadré : aller plus vite, comme dans l'e-mail de confirmation */}
-              <div className="hairline mt-7 w-full max-w-[520px] p-5 text-left">
-                <p className="flex items-center gap-2.5 text-[15px] font-[650] text-ink">
+              <div className="card mt-7 w-full max-w-[520px] p-5 text-left">
+                <p className="flex items-center gap-2.5 text-[15px] font-bold text-ink">
                   <Info className="h-5 w-5" strokeWidth={2.25} aria-hidden="true" />
                   Envie d&apos;aller plus vite ?
                 </p>
-                <p className="mt-2 text-[14px] leading-[1.6] text-charcoal">
+                <p className="mt-2 text-[14px] leading-[1.6] text-ink-2">
                   Choisissez directement un créneau pour un échange de 20 minutes, gratuit et sans engagement.
                 </p>
                 <button
                   type="button"
                   onClick={() => { onClose(); onBook?.(data.email) }}
-                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#e6edff] px-4 py-2 text-[14px] font-[600] text-blue transition-colors hover:bg-[#d8e3ff]"
+                  className="mt-4 inline-flex items-center gap-2 btn-primary btn-sm"
                 >
                   Réserver un échange
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <BookingNotice />
               </div>
-              <p className="mt-6 text-[14px] text-charcoal">
+              <p className="mt-6 text-[14px] text-ink-2">
                 Pas d&apos;e-mail reçu ? Regardez dans vos spams, ou écrivez-nous à{" "}
-                <a href="mailto:contact@mobem-solutions.com" className="font-[600] text-blue">contact@mobem-solutions.com</a>
+                <a href="mailto:contact@mobem-solutions.com" className="font-semibold text-brand">contact@mobem-solutions.com</a>
               </p>
             </div>
           ) : (
@@ -328,37 +328,37 @@ export function ContactModal({ open, onClose, onBook }: { open: boolean; onClose
                     />
                   </Field>
                   <ChipGroup label="Quand aimeriez-vous démarrer ?" options={TIMINGS} value={data.timing} onChange={(v) => set("timing", v as ContactPayload["timing"])} />
-                  <label className="flex cursor-pointer items-start gap-3 rounded-[14px] border border-input p-4 transition-colors hover:bg-black/[0.02]">
-                    <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[#0d44e8]" checked={data.website} onChange={(e) => set("website", e.target.checked)} />
-                    <span className="text-[14px] leading-[1.5] text-graphite">
+                  <label className="flex cursor-pointer items-start gap-3 rounded-sm border border-line p-4 transition-colors hover:border-line-2">
+                    <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[#b91e2b]" checked={data.website} onChange={(e) => set("website", e.target.checked)} />
+                    <span className="text-[14px] leading-[1.5] text-ink">
                       J&apos;ai aussi besoin d&apos;un site internet
-                      <span className="block text-charcoal">Site vitrine sobre et rapide, relié à vos automatisations.</span>
+                      <span className="block text-ink-2">Site vitrine sobre et rapide, relié à vos automatisations.</span>
                     </span>
                   </label>
                   <div className="flex flex-col gap-1.5">
                     <label className="flex cursor-pointer items-start gap-3">
                       <input
                         type="checkbox"
-                        className="mt-0.5 h-5 w-5 shrink-0 accent-[#0d44e8]"
+                        className="mt-0.5 h-5 w-5 shrink-0 accent-[#b91e2b]"
                         checked={data.consent}
                         onChange={(e) => set("consent", e.target.checked)}
                         aria-invalid={!!errors.consent}
                       />
-                      <span className="text-[13px] leading-[1.55] text-charcoal">
+                      <span className="text-[13px] leading-[1.55] text-ink-2">
                         J&apos;accepte que Mobem Solutions utilise ces informations pour me répondre. Elles ne sont jamais
-                        cédées. <a href="/confidentialite" target="_blank" className="text-blue underline underline-offset-2">En savoir plus</a>
+                        cédées. <a href="/confidentialite" target="_blank" className="text-brand underline underline-offset-2">En savoir plus</a>
                       </span>
                     </label>
                     {errors.consent && (
-                      <p className="text-[13px] text-[#c62828]" role="alert">
+                      <p className="text-[13px] text-destructive" role="alert">
                         {errors.consent}
                       </p>
                     )}
                   </div>
                   {status === "error" && (
-                    <div className="rounded-[14px] bg-[#c62828]/[0.06] p-4 text-[14px] text-graphite" role="alert">
+                    <div className="rounded-sm bg-destructive/[0.06] p-4 text-[14px] text-ink" role="alert">
                       {serverError} Vous pouvez aussi nous écrire directement à{" "}
-                      <a href="mailto:contact@mobem-solutions.com" className="font-[550] text-blue underline underline-offset-2">contact@mobem-solutions.com</a>.
+                      <a href="mailto:contact@mobem-solutions.com" className="font-semibold text-brand underline underline-offset-2">contact@mobem-solutions.com</a>.
                     </div>
                   )}
                 </>
@@ -371,14 +371,14 @@ export function ContactModal({ open, onClose, onBook }: { open: boolean; onClose
         {status !== "sent" && (
           <div className="flex items-center justify-between gap-3 border-t border-border px-5 py-4 sm:px-8">
             {step > 0 ? (
-              <button type="button" onClick={back} className="btn-outline">
+              <button type="button" onClick={back} className="btn-secondary">
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 Retour
               </button>
             ) : (
-              <span className="text-[13px] text-charcoal">Environ 1 minute</span>
+              <span className="text-[13px] text-ink-2">Environ 1 minute</span>
             )}
-            <button type="submit" form="contact-form" className="btn-blue min-w-[150px]" disabled={status === "sending"}>
+            <button type="submit" form="contact-form" className="btn-primary min-w-[150px]" disabled={status === "sending"}>
               {status === "sending" ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

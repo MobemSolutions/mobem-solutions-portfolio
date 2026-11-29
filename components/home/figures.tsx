@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Building2, Clock, ReceiptText } from "lucide-react"
 import { FIGURES } from "@/lib/automation-content"
 import { Eyebrow } from "@/components/home/primitives"
 
@@ -20,7 +19,7 @@ function CountUp({ from, to, suffix = "" }: { from: number; to: number; suffix?:
         if (!entry.isIntersecting) return
         io.disconnect()
         const start = performance.now()
-        const duration = 1600
+        const duration = 1400
         const tick = (now: number) => {
           const t = Math.min(1, (now - start) / duration)
           const eased = 1 - Math.pow(1 - t, 4)
@@ -41,40 +40,29 @@ function CountUp({ from, to, suffix = "" }: { from: number; to: number; suffix?:
   return (
     <span ref={ref}>
       {value}
-      {suffix}
+      {suffix && <span className="text-brand">{suffix}</span>}
     </span>
   )
 }
 
-const ICONS = { building: Building2, receipt: ReceiptText, clock: Clock }
-
+/** Chiffres de contexte, chacun avec sa source. */
 export function FiguresSection() {
   return (
-    <section className="relative py-12 sm:py-16 lg:py-24" aria-labelledby="figures-heading">
-      <div className="relative mx-auto w-full max-w-[1100px] px-4 sm:px-6">
-        <div className="flex justify-center">
-          <Eyebrow id="figures-heading">Pourquoi s&apos;y mettre maintenant</Eyebrow>
-        </div>
-        <ul className="mx-auto mt-8 grid max-w-[420px] gap-6 md:mt-12 md:max-w-none md:grid-cols-3 md:gap-10">
-          {FIGURES.map((f) => {
-            const Icon = ICONS[f.icon]
-            return (
-              <li key={f.value} className="group flex items-center gap-5 md:flex-col md:gap-0 md:text-center">
-                <span
-                  className="icon-tile hidden md:flex"
-                  aria-hidden="true"
-                >
-                  <Icon className="h-6 w-6" strokeWidth={2} />
-                </span>
-                <p className="figure-number inline-block w-[2.6em] shrink-0 px-[0.06em] text-[48px] md:mt-5 md:w-auto md:text-[76px] font-semibold leading-[1.05] tracking-[-0.04em] lg:text-[92px]">
-                  <CountUp from={f.countFrom} to={f.countTo} suffix={f.suffix} />
-                </p>
-                <p className="max-w-[22ch] text-[16px] md:mt-3 md:text-[17px] font-[550] leading-[1.4] text-graphite">{f.label}</p>
-              </li>
-            )
-          })}
-        </ul>
-      </div>
-    </section>
+    <div className="mt-16 border-t border-line pt-10 lg:mt-24 lg:pt-12" aria-labelledby="figures-heading">
+      <Eyebrow id="figures-heading" accent>
+        Pourquoi s&apos;y mettre maintenant
+      </Eyebrow>
+      <ul className="mt-8 grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-3">
+        {FIGURES.map((f) => (
+          <li key={f.value} className="flex flex-col bg-paper p-6 sm:p-8">
+            <p className="font-display text-[56px] font-bold leading-none tracking-[-0.045em] text-ink tabular-nums sm:text-[68px]">
+              <CountUp from={f.countFrom} to={f.countTo} suffix={f.suffix} />
+            </p>
+            <p className="mt-4 max-w-[26ch] text-[16px] font-medium leading-[1.45] text-ink">{f.label}</p>
+            <p className="type-caption mt-auto pt-6 text-ink-3">Source : {f.source}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }

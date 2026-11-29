@@ -15,30 +15,31 @@ export default function OgImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "linear-gradient(135deg, #3d6cf5 0%, #0d44e8 55%, #0a2fa8 100%)",
-          color: "#fff",
+          background: "#f8f7f5",
+          color: "#261b07",
+          borderLeft: "16px solid #b91e2b",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <svg width="64" height="64" viewBox="0 0 48 48" fill="none">
-            <g stroke="#fff" strokeWidth="5" strokeLinecap="round">
+            <g stroke="#b91e2b" strokeWidth="5" strokeLinecap="round">
               <path d="M33 12.5L9 26.5M9 26.5L28.5 40M28.5 40L33 12.5" />
             </g>
-            <circle cx="33" cy="12.5" r="9" fill="#fff" />
-            <circle cx="9" cy="26.5" r="6.5" fill="#fff" />
-            <circle cx="28.5" cy="40" r="6.5" fill="#fff" />
+            <circle cx="33" cy="12.5" r="9" fill="#b91e2b" />
+            <circle cx="9" cy="26.5" r="6.5" fill="#b91e2b" />
+            <circle cx="28.5" cy="40" r="6.5" fill="#b91e2b" />
           </svg>
           <div style={{ display: "flex", flexDirection: "column", lineHeight: 1 }}>
             <span style={{ fontSize: 34, fontWeight: 700 }}>Mobem</span>
-            <span style={{ fontSize: 28 }}>Solutions</span>
+            <span style={{ fontSize: 28, color: "#61594a" }}>Solutions</span>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div style={{ fontSize: 66, fontWeight: 700, lineHeight: 1.08, letterSpacing: -2, maxWidth: 980 }}>
-            Vos tâches administratives tournent toutes seules.
+          <div style={{ display: "flex", flexWrap: "wrap", fontSize: 66, fontWeight: 700, lineHeight: 1.08, letterSpacing: -2, maxWidth: 1000 }}>
+            Vos tâches administratives tournent <span style={{ color: "#b91e2b", marginLeft: 16 }}>toutes seules.</span>
           </div>
-          <div style={{ fontSize: 30, opacity: 0.85 }}>Automatisation sur vos propres outils · Échange gratuit de 20 min</div>
+          <div style={{ fontSize: 30, color: "#61594a" }}>Automatisation sur vos propres outils · Échange gratuit de 20 min</div>
         </div>
       </div>
     ),

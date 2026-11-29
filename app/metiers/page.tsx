@@ -1,12 +1,14 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, Check } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Container, SectionHeading } from "@/components/home/primitives"
+import { Container, Section, SectionHeading, Eyebrow } from "@/components/home/primitives"
 import { ClosingBand } from "@/components/home/closing-band"
-import { TradeVisual } from "@/components/automation/trade-visual"
-import { TRADES, beforeAfterLine } from "@/lib/automation-content"
+import { ProcessBoard } from "@/components/automation/process-board"
+import { BeforeAfterFigure } from "@/components/home/trade-cards"
+import { TRADES } from "@/lib/automation-content"
+import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
   title: "Automatisation par métier : formation, courtage, comptabilité | Mobem Solutions",
@@ -21,57 +23,67 @@ export const metadata: Metadata = {
 }
 
 export default function MetiersPage() {
+  const trades = [...TRADES].sort((a, b) => Number(!!b.priority) - Number(!!a.priority))
   return (
     <>
       <Header />
       <main id="main-content">
-        <section className="relative overflow-hidden pt-28 sm:pt-36" aria-labelledby="metiers-heading">
-          <Container className="relative">
+        <section className="bg-cream pb-12 pt-28 sm:pt-36 lg:pt-40" aria-labelledby="metiers-heading">
+          <Container>
             <SectionHeading
               as="h1"
               id="metiers-heading"
               eyebrow="Métiers"
               title="Vos tâches, dans les mots de votre métier"
               text="Nous avons choisi trois métiers où les mêmes tâches administratives reviennent chaque semaine. Et pour toutes les TPE et PME de 2 à 50 personnes, le premier échange fonctionne de la même façon."
-              align="center"
             />
           </Container>
         </section>
 
-        <section className="py-12 sm:py-16 lg:py-20" aria-label="Métiers prioritaires">
-          <Container>
-            <ul className="grid gap-4 lg:grid-cols-3">
-              {TRADES.map((trade) => (
-                <li key={trade.slug}>
-                  <Link href={trade.href} className="card-lift group flex h-full flex-col p-4">
-                    <TradeVisual trade={trade} strip={false} className="rounded-[14px]" />
-                    <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
-                      <p className="type-meta text-charcoal">{trade.audience}</p>
-                      <h2 className="type-feature mt-2 text-ink">{trade.headline}</h2>
-                      <p className="mt-3 type-caption text-charcoal">{beforeAfterLine(trade.beforeAfter)}</p>
-                      <span className="mt-auto inline-flex items-center gap-2 pt-5 type-nav text-graphite">
-                        Voir les automatisations
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                      </span>
-                    </div>
+        <Section tone="cream" className="!pt-4" aria-label="Métiers prioritaires">
+          <Container className="flex flex-col gap-4">
+            {trades.map((trade, i) => (
+              <article
+                key={trade.slug}
+                className="card grid grid-cols-1 gap-10 p-5 sm:p-8 lg:grid-cols-2 lg:gap-14 lg:p-10 [&>*]:min-w-0"
+                data-animate=""
+              >
+                <div className={cn("flex flex-col", i % 2 === 1 && "lg:order-2")}>
+                  <Eyebrow accent={trade.priority}>{trade.audience}</Eyebrow>
+                  <h2 className="type-section mt-4 max-w-[18ch] text-ink text-balance">{trade.headline}</h2>
+                  <ul className="mt-6 flex flex-col gap-2.5">
+                    {trade.tasks.map((t) => (
+                      <li key={t.title} className="flex items-start gap-2.5 text-[15px] font-medium text-ink">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
+                        {t.title}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-8 border-t border-line pt-6">
+                    <BeforeAfterFigure trade={trade} />
+                  </div>
+                  <Link href={trade.href} className="btn-secondary mt-8 self-start max-sm:w-full">
+                    Voir les automatisations
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
-                </li>
-              ))}
-            </ul>
+                </div>
+                <ProcessBoard trade={trade} compact className={cn("self-center", i % 2 === 1 && "lg:order-1")} />
+              </article>
+            ))}
 
-            <div className="card-lift mt-4 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-4 flex flex-col gap-5 rounded-md border border-dashed border-line-2 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
               <div>
-                <h2 className="type-feature text-ink">TPE et PME de 2 à 50 personnes</h2>
-                <p className="mt-1 text-[15px] leading-[1.6] text-charcoal">
+                <h2 className="type-h3 text-ink">TPE et PME de 2 à 50 personnes</h2>
+                <p className="mt-2 max-w-[62ch] text-[15.5px] leading-[1.65] text-ink-2">
                   Relances de factures, devis à suivre, mails à trier, documents à classer : votre métier n&apos;est pas listé, la méthode est la même.
                 </p>
               </div>
-              <Link href="/#echange" className="btn-outline shrink-0">
+              <Link href="/#echange" className="btn-secondary shrink-0 max-sm:w-full max-sm:whitespace-normal">
                 Voir si c&apos;est automatisable chez moi
               </Link>
             </div>
           </Container>
-        </section>
+        </Section>
 
         <ClosingBand />
       </main>

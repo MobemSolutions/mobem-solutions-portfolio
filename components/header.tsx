@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { Menu, X, ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react"
+import { Menu, X, ChevronDown, ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { TRADES } from "@/lib/automation-content"
 import { BookingButton } from "@/components/booking-button"
@@ -12,7 +12,7 @@ import { ContactButton } from "@/components/contact-form"
 
 const navigation = [
   { name: "Méthode", href: "/methode" },
-  { name: "Métiers", href: "/metiers", children: TRADES.map((t) => ({ name: t.navLabel, href: t.href })) },
+  { name: "Métiers", href: "/metiers", children: TRADES },
   { name: "Exemples", href: "/#exemples" },
   { name: "Tarifs", href: "/#tarifs" },
   { name: "À propos", href: "/a-propos" },
@@ -53,12 +53,20 @@ export function Header() {
     setIsMobileMenuOpen(false)
   }, [pathname])
 
+  // Menu mobile ouvert : la page ne défile plus derrière
+  useEffect(() => {
+    if (!isMobileMenuOpen) return
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.body.style.overflow = ""
+    }
+  }, [isMobileMenuOpen])
+
   useEffect(() => {
     if (pathname !== "/") return
     const target = sessionStorage.getItem("pendingScroll")
     if (!target) return
-    // Don't remove here: Strict Mode runs effects twice, the cleanup would cancel
-    // the first interval and the second run needs sessionStorage still intact.
+    // Pas de suppression ici : en Strict Mode l'effet tourne deux fois, et le second passage a besoin de la valeur.
     let attempts = 0
     const poll = setInterval(() => {
       const el = document.querySelector(target)
@@ -88,29 +96,26 @@ export function Header() {
     setIsMobileMenuOpen(false)
   }
 
+  const isActive = (href: string) => (href === "/metiers" ? pathname.startsWith("/metiers") : pathname === href)
+
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow] duration-200",
+        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300",
         isScrolled || isMobileMenuOpen
-          ? "bg-white/85 backdrop-blur-xl shadow-[0_1px_0_rgba(22,22,24,0.08)]"
-          : "bg-white/0"
+          ? "border-line bg-cream/90 shadow-[0_1px_0_rgba(38,27,7,0.02)] backdrop-blur-md"
+          : "border-transparent bg-cream/0"
       )}
       role="banner"
     >
-      <nav className="mx-auto max-w-[1200px] px-4 sm:px-6" aria-label="Navigation principale">
-        <div className="flex h-16 items-center justify-between gap-6">
-          <div className="flex items-center gap-10">
-          <Link
-            href="/"
-            className="flex items-center text-ink"
-            aria-label="Mobem Solutions - Retour à l'accueil"
-          >
+      <nav className="mx-auto max-w-[1200px] px-5 sm:px-8" aria-label="Navigation principale">
+        <div className={cn("flex items-center justify-between gap-6 transition-[height] duration-300", isScrolled ? "h-16" : "h-[72px]")}>
+          <Link href="/" className="flex shrink-0 items-center text-ink" aria-label="Mobem Solutions, retour à l'accueil">
             <MobemLogo />
           </Link>
 
           {/* Desktop */}
-          <div className="hidden lg:flex lg:items-center lg:gap-7">
+          <div className="hidden lg:flex lg:items-center lg:gap-8">
             {navigation.map((item) =>
               item.children ? (
                 <div key={item.name} ref={tradesRef} className="relative">
@@ -120,33 +125,44 @@ export function Header() {
                     aria-expanded={isTradesOpen}
                     aria-controls="trades-menu"
                     className={cn(
-                      "link-underline inline-flex items-center gap-1.5 py-1.5 type-nav transition-colors hover:text-graphite",
-                      isTradesOpen || pathname.startsWith("/metiers") ? "text-graphite" : "text-charcoal"
+                      "link-underline inline-flex items-center gap-1 py-1.5 type-nav transition-colors hover:text-ink",
+                      isTradesOpen || isActive(item.href) ? "text-ink" : "text-ink-2"
                     )}
+                    aria-current={isActive(item.href) ? "page" : undefined}
                   >
                     {item.name}
-                    <ArrowDown className={cn("h-3.5 w-3.5 transition-transform", isTradesOpen && "rotate-180")} strokeWidth={2.25} aria-hidden="true" />
+                    <ChevronDown className={cn("h-4 w-4 transition-transform duration-300", isTradesOpen && "rotate-180")} aria-hidden="true" />
                   </button>
                   {isTradesOpen && (
                     <div
                       id="trades-menu"
-                      className="absolute left-0 top-[calc(100%+14px)] w-[300px] origin-top-left rounded-[20px] bg-white p-2 shadow-card animate-in fade-in-0 zoom-in-95 slide-in-from-top-2 duration-200"
+                      className="absolute left-1/2 top-[calc(100%+18px)] w-[420px] -translate-x-1/2 overflow-hidden rounded-md border border-line bg-paper shadow-lg animate-in fade-in-0 slide-in-from-top-1 duration-200"
                     >
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.href}
-                          href={child.href}
-                          className="group flex items-center justify-between rounded-[14px] px-3 py-2.5 type-nav text-graphite transition-colors hover:bg-black/[0.04] hover:text-blue"
-                        >
-                          {child.name}
-                          <ArrowRight className="h-4 w-4 text-charcoal transition-transform duration-200 group-hover:translate-x-1 group-hover:text-blue" aria-hidden="true" />
-                        </Link>
-                      ))}
+                      <ul className="p-2">
+                        {item.children.map((trade) => (
+                          <li key={trade.href}>
+                            <Link
+                              href={trade.href}
+                              className="group flex items-start justify-between gap-4 rounded-sm px-4 py-3.5 transition-colors hover:bg-cream"
+                            >
+                              <span>
+                                <span className="flex items-center gap-2 font-display text-[15px] font-bold tracking-[-0.01em] text-ink">
+                                  {trade.navLabel}
+                                  {trade.priority && <span className="badge !px-1.5 !py-0.5 !text-[10.5px] text-brand">Priorité</span>}
+                                </span>
+                                <span className="mt-1 block text-[13.5px] leading-[1.45] text-ink-2">{trade.menuText}</span>
+                              </span>
+                              <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-ink-4 transition-[color,transform] duration-300 group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden="true" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
                       <Link
                         href={item.href}
-                        className="mt-1 flex rounded-[14px] px-3 py-2.5 type-meta text-charcoal hover:bg-black/[0.04]"
+                        className="flex items-center justify-between border-t border-line bg-cream px-6 py-3 type-meta text-ink-2 transition-colors hover:text-ink"
                       >
-                        Tous les métiers
+                        Tous les métiers, et les TPE-PME de 2 à 50 personnes
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </Link>
                     </div>
                   )}
@@ -156,80 +172,77 @@ export function Header() {
                   key={item.name}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  aria-current={pathname === item.href ? "page" : undefined}
-                  className={cn(
-                    "link-underline py-1.5 type-nav transition-colors hover:text-graphite",
-                    pathname === item.href ? "text-graphite" : "text-charcoal"
-                  )}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={cn("link-underline py-1.5 type-nav transition-colors hover:text-ink", isActive(item.href) ? "text-ink" : "text-ink-2")}
                 >
                   {item.name}
                 </Link>
               )
             )}
           </div>
+
+          <div className="hidden lg:flex lg:items-center lg:gap-5">
+            <ContactButton className="link-underline type-nav text-ink">Nous écrire</ContactButton>
+            <BookingButton className="btn-sm">Réserver un échange</BookingButton>
           </div>
 
-          <div className="hidden lg:flex lg:items-center lg:gap-6">
-            <ContactButton className="link-underline type-nav text-graphite">Nous écrire</ContactButton>
-            <BookingButton className="!py-1.5 !pl-4 !pr-1.5 gap-3">
-              Réserver un échange
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15" aria-hidden="true">
-                <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} />
-              </span>
-            </BookingButton>
-          </div>
-
-          {/* Mobile */}
-          <button
-            type="button"
-            onClick={() => setIsMobileMenuOpen((o) => !o)}
-            aria-expanded={isMobileMenuOpen}
-            aria-controls="mobile-menu"
-            aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            className="icon-control lg:hidden"
-          >
-            {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-
-        <div
-          id="mobile-menu"
-          className={cn(
-            "lg:hidden transition-[max-height,opacity] duration-200",
-            isMobileMenuOpen ? "max-h-[85vh] overflow-y-auto opacity-100" : "max-h-0 overflow-hidden opacity-0"
-          )}
-          hidden={!isMobileMenuOpen}
-        >
-          <div className="flex flex-col gap-1 pb-6 pt-2">
-            {navigation.map((item) => (
-              <div key={item.name}>
-                <Link
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className="block rounded-[14px] px-3 py-3 text-[17px] font-[550] text-graphite hover:bg-black/[0.04]"
-                >
-                  {item.name}
-                </Link>
-                {item.children && (
-                  <div className="ml-3 flex flex-col border-l border-border pl-3">
-                    {item.children.map((child) => (
-                      <Link
-                        key={child.href}
-                        href={child.href}
-                        className="rounded-[12px] px-3 py-2 type-nav text-charcoal hover:bg-black/[0.04]"
-                      >
-                        {child.name}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-            <BookingButton className="mt-3 w-full">Réserver un échange</BookingButton>
-            <ContactButton className="btn-outline w-full">Nous écrire</ContactButton>
+          {/* Mobile : CTA toujours visible, menu à côté */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <BookingButton className="btn-sm max-[359px]:hidden">Réserver</BookingButton>
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen((o) => !o)}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-menu"
+              aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+              className="icon-control"
+            >
+              {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
         </div>
       </nav>
+
+      {/* Menu mobile : panneau plein écran sous la barre */}
+      <div
+        id="mobile-menu"
+        hidden={!isMobileMenuOpen}
+        className="h-[calc(100dvh-64px)] overflow-y-auto border-t border-line bg-cream lg:hidden"
+      >
+        <div className="mx-auto flex min-h-full max-w-[1200px] flex-col px-5 pb-8 pt-4 animate-in fade-in-0 slide-in-from-top-2 duration-300 sm:px-8">
+          <ul className="flex flex-col">
+            {navigation.map((item) => (
+              <li key={item.name} className="border-b border-line">
+                <Link
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className="flex items-center justify-between py-4 font-display text-[22px] font-bold tracking-[-0.02em] text-ink"
+                >
+                  {item.name}
+                  <ArrowRight className="h-5 w-5 text-ink-4" aria-hidden="true" />
+                </Link>
+                {item.children && (
+                  <ul className="-mt-1 flex flex-col gap-0.5 pb-4">
+                    {item.children.map((trade) => (
+                      <li key={trade.href}>
+                        <Link href={trade.href} className="flex items-center gap-2 py-1.5 text-[16px] text-ink-2">
+                          <span className="h-px w-3 bg-line-2" aria-hidden="true" />
+                          {trade.navLabel}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-auto flex flex-col gap-3 pt-8">
+            <BookingButton className="w-full">Réserver un échange de 20 min</BookingButton>
+            <ContactButton className="btn-secondary w-full">Nous écrire</ContactButton>
+          </div>
+        </div>
+      </div>
     </header>
   )
 }

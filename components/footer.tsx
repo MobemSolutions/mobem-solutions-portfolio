@@ -1,7 +1,8 @@
 import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
 import { MobemLogo } from "@/components/ui/mobem-logo"
 import { ContactButton } from "@/components/contact-form"
-import { ArrowUpRight } from "lucide-react"
+import { BookingButton, BookingNotice } from "@/components/booking-button"
 import { TRADES, TRUST_LINE } from "@/lib/automation-content"
 
 const navStudio = [
@@ -18,22 +19,35 @@ const navLegal = [
   { name: "Confidentialité", href: "/confidentialite" },
 ]
 
-const LINK = "link-underline self-start text-[14px] text-white/65 transition-colors hover:text-white"
-const HEAD = "type-meta text-white"
+const LINK = "self-start text-[15px] text-white/70 transition-colors hover:text-white"
+const HEAD = "eyebrow text-white/60"
 
 export function Footer() {
   return (
-    <footer className="bg-studio text-white" aria-label="Pied de page">
-      <div className="mx-auto max-w-[1200px] px-4 pb-10 pt-16 sm:px-6 lg:pt-20">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="bg-night text-white" aria-label="Pied de page">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        {/* Signature */}
+        <div className="flex flex-col gap-8 border-b border-white/10 py-14 lg:flex-row lg:items-end lg:justify-between lg:py-16">
+          <p className="max-w-[16ch] font-display text-[34px] font-bold leading-[1.08] tracking-[-0.03em] text-balance sm:text-[44px]">
+            Diagnostiquer avant de prescrire<span className="text-brand">.</span>
+          </p>
+          <div className="lg:max-w-[420px]">
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <BookingButton />
+              <ContactButton className="btn border-white/20 text-white hover:border-white/40 hover:bg-white/5">Nous écrire</ContactButton>
+            </div>
+            <BookingNotice tone="dark" />
+          </div>
+        </div>
+
+        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
           <div>
-            <Link href="/" className="inline-flex items-center" aria-label="Mobem Solutions — Retour à l'accueil">
+            <Link href="/" className="inline-flex items-center" aria-label="Mobem Solutions, retour à l'accueil">
               <MobemLogo />
             </Link>
-            <p className="mt-5 max-w-[34ch] text-[15px] leading-[1.6] text-white/65">
+            <p className="mt-5 max-w-[34ch] text-[15px] leading-[1.65] text-white/65">
               Automatisation des tâches administratives pour les TPE et PME, sur leurs propres outils. Basée près de Nantes.
             </p>
-            <p className="mt-6 text-[20px] font-semibold tracking-[-0.01em]">« Diagnostiquer avant de prescrire. »</p>
           </div>
 
           <nav aria-label="Métiers" className="flex flex-col gap-3">
@@ -63,10 +77,10 @@ export function Footer() {
             <a href="mailto:contact@mobem-solutions.com" className={LINK}>
               contact@mobem-solutions.com
             </a>
-            <a href="https://www.linkedin.com/in/mobem-solutions-136816404/" target="_blank" rel="noopener noreferrer" className={LINK}>
-              LinkedIn <ArrowUpRight className="inline h-3 w-3" aria-hidden="true" />
+            <a href="https://www.linkedin.com/in/mobem-solutions-136816404/" target="_blank" rel="noopener noreferrer" className={`${LINK} inline-flex items-center gap-1`}>
+              LinkedIn <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
-            <span className={`${HEAD} mt-4`}>Légal</span>
+            <span className={`${HEAD} mt-5`}>Légal</span>
             {navLegal.map((item) => (
               <Link key={item.name} href={item.href} className={LINK}>
                 {item.name}
@@ -75,7 +89,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col justify-between gap-2 border-t border-white/10 pt-6 type-caption text-white/60 sm:flex-row">
+        <div className="flex flex-col justify-between gap-2 border-t border-white/10 py-6 type-caption text-white/55 sm:flex-row">
           <span>© Mobem Solutions · {new Date().getFullYear()} · Nantes</span>
           <span>{TRUST_LINE}</span>
         </div>

@@ -6,14 +6,14 @@ import type { ContactPayload } from "@/lib/contact-options"
 export const MOBEM_EMAIL = "contact@mobem-solutions.com"
 
 const C = {
-  blue: "#0d44e8",
-  ink: "#161618",
-  charcoal: "#6a6a6b",
-  muted: "#838385",
-  border: "#e5e5e8",
-  tint: "#e6edff",
-  canvas: "#f2f3f5",
-  paper: "#fcfcfc",
+  blue: "#b91e2b",
+  ink: "#261b07",
+  charcoal: "#61594a",
+  muted: "#736d61",
+  border: "#e3dfd5",
+  tint: "#f7e6e4",
+  canvas: "#f8f7f5",
+  paper: "#ffffff",
 }
 
 function esc(str: string) {

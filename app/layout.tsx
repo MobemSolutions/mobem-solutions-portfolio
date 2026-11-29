@@ -1,20 +1,14 @@
 import type { Metadata, Viewport } from 'next'
-import { Google_Sans_Flex } from 'next/font/google'
+import { Inter, Manrope } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { ThemeProvider } from '@/components/theme-provider'
-import { ClientOnlyUI } from '@/components/client-only-ui'
 import { ScrollReveal } from '@/components/scroll-reveal'
 import './globals.css'
 
-const googleSansFlex = Google_Sans_Flex({
-  subsets: ['latin'],
-  variable: '--font-google-sans-flex',
-  display: 'swap',
-  axes: ['ROND'],
-  fallback: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-  adjustFontFallback: false,
-})
+// Titres : Manrope (géométrique, proche d'Open Runde) · Textes : Inter
+const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap', weight: ['500', '600', '700', '800'] })
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 
 
 export const metadata: Metadata = {
@@ -71,7 +65,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#ffffff',
+  themeColor: '#f8f7f5',
   width: 'device-width',
   initialScale: 1,
 }
@@ -83,7 +77,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" suppressHydrationWarning className="bg-background" data-scroll-behavior="smooth">
-      <body className={`${googleSansFlex.variable} font-sans antialiased`}>
+      <body className={`${manrope.variable} ${inter.variable} font-sans antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
@@ -91,7 +85,6 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <ClientOnlyUI />
           <ScrollReveal />
           {children}
           <Analytics />

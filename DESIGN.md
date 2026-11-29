@@ -1,68 +1,54 @@
 # Mobem Solutions — Style Reference
 
-> Blue-lit automation studio. Quiet white space around compact black type; saturated blue controls and layered workflow imagery create the focal points.
+> **Warm Precision.** La chaleur d'un univers papier (toile crème, surfaces blanches, filets doux), la netteté d'une
+> interface logicielle (typographie géométrique, hiérarchie stricte), et une seule couleur de signature : le bordeaux Mobem.
 
 **Theme:** light only (`forcedTheme="light"`).
 
 ## Positioning
-- Mobem sells **recovered hours, not software**. Mobem Solutions (founded by Arnaud Clavier, solo, near Nantes) finds the admin tasks wasting a small business's time, automates them on the client's own tools, then measures the hours saved. Copy speaks for the company (« nous », « Mobem Solutions »), never in the founder's first person; never mention associates or a GME. The founder appears only once, discreetly (small black-and-white portrait on À propos).
+- Mobem sells **recovered hours, not software**. Mobem Solutions (founded by Arnaud Clavier, solo, near Nantes) finds the admin tasks wasting a small business's time, automates them on the client's own tools, then measures the hours saved. Copy speaks for the company (« nous », « Mobem Solutions »), never in the founder's first person.
 - Signature: « Diagnostiquer avant de prescrire. »
-- Priority audiences, one page each (`/metiers/...`): organismes de formation Qualiopi, courtiers en assurance, cabinets d'expertise comptable. Wider: TPE-PME de 2 à 50 personnes.
+- Priority audience: organismes de formation (mise en avant sur l'accueil, en tête du menu et de /metiers). Puis courtiers en assurance, cabinets d'expertise comptable, et les TPE-PME de 2 à 50 personnes.
 - French, vouvoiement, short concrete sentences in the trade's own words.
-- Every promise is expressed in hours per month; every market figure shows its source (13px Soft Charcoal caption). Hours shown on the site are labelled « exemple type ».
-- Trust line: « Vos outils restent les vôtres. Hébergé en Europe, chez nous ou chez vous. » (hébergement chez Mobem par défaut, dans un espace dédié à chaque client ; chez le client s'il le souhaite)
-- Jargon (n8n, API, workflow, agent IA) only in « Sous le capot » and the FAQ — never in headlines, buttons or hero.
-- No invented testimonials, client logos or unmeasured results. No mention of the former web-agency offer on main pages.
+- Every market figure shows its source. Hours shown on the site are labelled « exemple type ». Every interface demo is labelled « Exemple illustratif, données fictives. »
+- Trust line: « Vos outils restent les vôtres. Hébergé en Europe, chez nous ou chez vous. »
+- No jargon (n8n, API, workflow, agent IA) in headlines, buttons or hero. No invented testimonials, client logos or results. No promise of Qualiopi compliance.
 
-## Tokens (see `app/globals.css`)
-| Name | Value | Tailwind |
+## Tokens (`app/globals.css`, préfixe `--mb-`)
+| Rôle | Valeur | Tailwind |
 |---|---|---|
-| Paper White | `#ffffff` | `bg-background`, `bg-white` |
-| Absolute Ink | `#000000` | `text-ink` |
-| Graphite | `#161618` | `text-graphite` |
-| Soft Charcoal | `#6a6a6b` | `text-charcoal` |
-| Studio Black | `#0f0f12` | `bg-studio` |
-| Electric Capture Blue | `#0d44e8` | `bg-blue`, `bg-accent` |
-| Electric Blue Sweep | `linear-gradient(90deg, #161618 0%, #161618 60%, #174ef2 100%)` | `var(--gradient-electric-blue-sweep)`, `text-sweep` |
+| Toile de fond | `#f8f7f5` | `bg-cream` |
+| Papier (cartes, interfaces) | `#ffffff` | `bg-paper` |
+| Fond secondaire | `#f1e9e1` | `bg-sand` |
+| Texte principal | `#261b07` | `text-ink` |
+| Texte secondaire | `#61594a` | `text-ink-2` |
+| Texte discret | `#6b6458` (le `#8f897e` de la charte, foncé pour 4,5:1) | `text-ink-3` |
+| Repères décoratifs, icônes | `#8f897e` | `text-ink-4` (jamais pour du texte) |
+| Bordure | `#e3dfd5` / survol `#d5d2cd` | `border-line` / `border-line-2` |
+| Bordeaux Mobem | `#b91e2b` (survol `#9f1924`) | `text-brand`, `bg-brand` |
+| Bordeaux dilué | `#f7e6e4` | `bg-brand-tint` |
+| Noir Mobem | `#1c1813` | `bg-night` |
 
-Logo: `components/ui/mobem-logo.tsx` (three linked nodes + « Mobem / Solutions »), pure black on transparent (white on dark surfaces). Favicon: `app/icon.svg`.
+Interdits : bleu, violet, rose, jaune, néons, dégradés décoratifs, glassmorphism, 3D.
 
-Font: Google Sans Flex (next/font, variable — weights 400/450/550/600), fallback Inter.
+## Typographie
+- Titres : **Manrope** 700, interlettrage négatif (`font-display`). Textes : **Inter**.
+- `type-display` (hero, 38→66 px) · `type-title` (titre des pages métier et formule, 34→54 px) · `type-section` (30→46 px) · `type-h3` (21→26 px) · `type-feature` 18 px · `type-lead` 17→19 px · `type-body` 16 px · `type-meta` 14 px · `type-caption` 13 px · `eyebrow` 12 px capitales · `type-data` (monospace, données d'interface, avec parcimonie).
+- Un ou deux mots en bordeaux dans un titre au plus (composant `Accent`).
 
-Type utilities (named `type-*` so tailwind-merge doesn't strip them next to `text-<color>`):
-`type-display` 60/66 600 · `type-section` 40/48 600 · `type-feature` 20/28 600 · `type-body` 18/30 450 · `type-nav` 15 550 · `type-meta` 14 550 · `type-caption` 13 450.
+## Formes
+- Rayons : 8 px boutons, champs, pastilles (`rounded-sm`) · 12 px cartes (`rounded-md`) · 16 px grands panneaux et démonstrations (`rounded-lg`).
+- Ombres : `shadow-sm`, `shadow-md`, `shadow-lg`, toutes chaudes et légères. Une carte n'a normalement qu'une bordure.
 
-Radii: cards & media 20px · buttons, badges, inputs 14px · icon controls 9999px. Never pill-shaped rectangular buttons.
-
-Shadows: `shadow-card` (graphite multi-layer), `shadow-blue` (button inset), `shadow-chip`, `shadow-float`.
-
-## Components
-- `btn-blue` — filled booking / exploration button only (« Réserver un échange de 20 min », « Voir si c'est automatisable chez moi »). Never « Acheter ».
-- `btn-outline` — white, 1px graphite border (« Voir un exemple en 2 min »).
-- `chip-dark` / `chip-light` — Studio Black announcement badge / white step badge on dark panels.
-- `card-lift` — white 20px card with the graphite shadow stack.
-- `icon-control` — 40px circular control.
-- `WorkflowPanel` — dark panel of trade-verb step nodes; the active step glows blue (`step-active`).
-- `ProofPane`, `RemindersPane`, `InboxPane` — client-tool panes in action; `BeforeAfterCard` for hours.
-- `TradeVisual` — `blue-field` media container + pane + floating workflow panel.
-- `BookingButton` / `BookingModal` — the single Calendly booking (20-min échange, `BOOKING_URL` in `lib/automation-content.ts`; email prefill from the closing band).
+## Composants
+- Boutons : `btn-primary` (bordeaux, réservation), `btn-secondary` (blanc bordé), `btn-dark`, `btn-light` (sur fond sombre), modificateur `btn-sm`, lien `link-arrow`.
+- Surfaces : `card`, `card-link` (cliquable), `panel-sand`, `ui-window` (fenêtre de démonstration).
+- `icon-tile`, `icon-control`, `badge`, `status`, `field`.
+- Primitives (`components/home/primitives.tsx`) : `Container` (1200 px), `Section` (rythme 72→104 px, fonds cream / paper / sand / night), `SectionHeading`, `Eyebrow` (option `accent` : bordeaux avec filet), `Accent`, `FaqList`.
+- Démonstrations HTML/CSS : `HeroDemo` (bulletin d'inscription → suivi → convocation), `ProcessBoard` (interface d'un métier, données dans `trade.board`), `DemoComposition` (document → traitement → tableau), `STEP_VISUALS` (une interface par étape de méthode). Animations `.demo-*` en boucle, figées sur l'état final si `prefers-reduced-motion`.
+- `BookingButton` / `BookingModal` / `BookingNotice` : le seul rendez-vous Calendly (`BOOKING_URL`), avec la mention cookies sous chaque bloc de réservation.
 
 ## Do / Don't
-- Blue only for booking/exploration controls and the active workflow step — never as a page background or text color.
-- Supporting copy in Soft Charcoal 18/30, not Ink.
-- No 700–800 display weights; no heavy black shadows; no colorful semantic badge palettes.
-- No robots, brains, glowing circuits. The only photo is the founder's small black-and-white portrait.
-- Screenshots/panes always cropped inside 20px media cards.
-
-## Langage « studio calme » (inspiré de Cap)
-
-Un canevas blanc et calme, des traits fins, une seule touche de bleu (#0d44e8). Ni halo, ni dégradé, ni ombre lourde.
-
-- **Boutons** : pilules. Noir (`btn-dark`) pour l'action secondaire à gauche, bleu (`btn-blue`) pour réserver à droite.
-  Bouton discret : `btn-outline` (trait fin gris).
-- **Sur-titres** : composant `Eyebrow` (capitales 12 px, interlettrage 0,2 em, gris), sans pastille.
-- **Cartes** : utilitaire `hairline` (fond #fcfcfc, bordure 1 px, rayon 12 px, sans ombre). Icône dans un `icon-tile`
-  (carré 40 px, fond bleu très pâle, icône bleue).
-- **Illustrations** : à plat sur `art-panel` (gris très clair). Formes blanches cernées d'un trait noir de 2 px,
-  accents en bleu plein. Aucun dégradé, aucune ombre portée.
-- **Hero** : deux colonnes, texte à gauche, liste « Cette semaine » qui se coche toute seule à droite.
+- Le bordeaux pour l'action principale, les états actifs, les validations et quelques mots : jamais en grande surface.
+- Alterner les fonds de section (crème, papier, sable) plutôt que tout empiler sur blanc ; varier les compositions (centrée, texte + interface, grilles asymétriques).
+- Pas de robots, cerveaux, circuits ni personnages. La seule photo est le portrait noir et blanc du fondateur.

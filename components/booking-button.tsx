@@ -57,34 +57,35 @@ export function BookingModal({ open, onClose, email }: BookingModalProps) {
       aria-modal="true"
       aria-labelledby="booking-modal-title"
     >
-      <div className="absolute inset-0 bg-studio/70 backdrop-blur-md animate-in fade-in-0 duration-300" onClick={onClose} aria-hidden="true" />
-      <div className="relative grid max-h-[94vh] w-full max-w-[1040px] overflow-hidden rounded-[20px] bg-white shadow-card animate-in fade-in-0 zoom-in-95 slide-in-from-bottom-4 duration-500 md:grid-cols-[300px_1fr]">
-        <button ref={closeRef} type="button" onClick={onClose} className="icon-control absolute right-3 top-3 z-20 bg-white/90 backdrop-blur" aria-label="Fermer">
+      <div className="absolute inset-0 bg-night/70 backdrop-blur-md animate-in fade-in-0 duration-300" onClick={onClose} aria-hidden="true" />
+      <div className="relative grid max-h-[94vh] w-full max-w-[1040px] overflow-hidden rounded-lg border border-line bg-paper shadow-lg animate-in fade-in-0 zoom-in-95 slide-in-from-bottom-4 duration-500 md:grid-cols-[300px_1fr]">
+        <button ref={closeRef} type="button" onClick={onClose} className="icon-control absolute right-3 top-3 z-20" aria-label="Fermer">
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
 
         {/* Récapitulatif : ce que la personne réserve et ce qui se passe ensuite */}
-        <aside className="blue-field flex flex-col gap-5 p-5 text-white sm:p-7">
-          <span className="chip-light self-start">{booking.chip}</span>
-          <h2 id="booking-modal-title" className="text-[24px] font-semibold leading-[1.2] tracking-[-0.02em]">
+        <aside className="flex flex-col gap-5 bg-night p-5 text-white sm:p-7">
+          <span className="eyebrow text-white/55">{booking.chip}</span>
+          <h2 id="booking-modal-title" className="font-display text-[24px] font-bold leading-[1.15] tracking-[-0.025em]">
             {booking.title}
           </h2>
           <ul className="hidden flex-col gap-3 text-[15px] md:flex">
             {booking.points.map(({ Icon, text }) => (
               <li key={text} className="flex items-center gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15" aria-hidden="true">
-                  <Icon className="h-4 w-4" strokeWidth={2.25} />
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-white/10 text-white" aria-hidden="true">
+                  <Icon className="h-4 w-4" strokeWidth={2} />
                 </span>
                 {text}
               </li>
             ))}
           </ul>
-          <div className="mt-auto hidden rounded-[14px] bg-black/25 p-4 md:block">
-            <p className="text-[13px] font-[550] text-white/70">Ensuite</p>
-            <ol className="mt-2 flex flex-col gap-1.5 text-[14px] leading-[1.45] text-white/90">
+          <div className="mt-auto hidden border-t border-white/10 pt-5 md:block">
+            <p className="eyebrow text-white/55">Ensuite</p>
+            <ol className="mt-3 flex flex-col gap-2 text-[14px] leading-[1.5] text-white/85">
               {booking.next.map((step, i) => (
-                <li key={step}>
-                  {i + 1}. {step}
+                <li key={step} className="flex gap-2.5">
+                  <span className="type-data mt-[3px] text-brand-tint/80">0{i + 1}</span>
+                  {step}
                 </li>
               ))}
             </ol>
@@ -97,7 +98,7 @@ export function BookingModal({ open, onClose, email }: BookingModalProps) {
             url={BOOKING_URL}
             prefill={email ? { email } : undefined}
             styles={{ height: "650px", minWidth: "300px" }}
-            pageSettings={{ hideGdprBanner: true, primaryColor: "0d44e8" }}
+            pageSettings={{ hideGdprBanner: true, primaryColor: "b91e2b", textColor: "261b07" }}
             iframeTitle={booking.iframeTitle}
             LoadingSpinner={CalendarLoading}
           />
@@ -111,7 +112,7 @@ export function BookingModal({ open, onClose, email }: BookingModalProps) {
 /** Écran d'attente pendant le chargement de Calendly : marque animée, message explicite, squelette d'agenda. */
 function CalendarLoading() {
   return (
-    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-8 bg-white px-6" role="status" aria-live="polite">
+    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-8 bg-paper px-6" role="status" aria-live="polite">
       <div className="flex flex-col items-center gap-4 text-center">
         <svg viewBox="0 0 48 48" fill="none" className="h-14 w-14 text-ink" aria-hidden="true">
           <g stroke="currentColor" strokeWidth="5" strokeLinecap="round" opacity="0.15">
@@ -122,12 +123,12 @@ function CalendarLoading() {
           <circle className="loading-node [animation-delay:400ms]" cx="28.5" cy="40" r="6.5" fill="currentColor" />
         </svg>
         <div>
-          <p className="text-[17px] font-[550] text-graphite">Chargement de l&apos;agenda…</p>
-          <p className="mt-1 text-[14px] text-charcoal">Les créneaux disponibles s&apos;affichent dans quelques secondes.</p>
+          <p className="font-display text-[17px] font-bold text-ink">Chargement de l&apos;agenda…</p>
+          <p className="mt-1 text-[14px] text-ink-2">Les créneaux disponibles s&apos;affichent dans quelques secondes.</p>
         </div>
       </div>
       {/* Squelette d'agenda */}
-      <div className="w-full max-w-[420px] rounded-[20px] p-5 shadow-card" aria-hidden="true">
+      <div className="card w-full max-w-[420px] p-5" aria-hidden="true">
         <div className="loading-shimmer mb-5 h-4 w-32 rounded-full" />
         <div className="grid grid-cols-7 gap-2">
           {Array.from({ length: 28 }).map((_, i) => (
@@ -142,13 +143,13 @@ function CalendarLoading() {
 interface BookingButtonProps {
   children?: React.ReactNode
   className?: string
-  variant?: "blue" | "outline" | "dark" | "bare"
+  variant?: "primary" | "secondary" | "dark" | "light" | "bare"
 }
 
-const VARIANTS = { blue: "btn-blue", outline: "btn-outline", dark: "btn-dark", bare: "" }
+const VARIANTS = { primary: "btn-primary", secondary: "btn-secondary", dark: "btn-dark", light: "btn-light", bare: "" }
 
 /** Bouton de prise de rendez-vous : ouvre l'agenda de l'échange de 20 minutes. */
-export function BookingButton({ children = "Réserver un échange de 20 min", className, variant = "blue" }: BookingButtonProps) {
+export function BookingButton({ children = "Réserver un échange de 20 min", className, variant = "primary" }: BookingButtonProps) {
   const [open, setOpen] = useState(false)
   return (
     <>
@@ -163,9 +164,9 @@ export function BookingButton({ children = "Réserver un échange de 20 min", cl
 /** Mention discrète sous chaque bloc de prise de rendez-vous : Calendly et ses cookies. */
 export function BookingNotice({ className, tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
   return (
-    <p className={cn("mt-3 text-[12px] leading-[1.5]", tone === "dark" ? "text-white/55" : "text-[#838385]", className)}>
+    <p className={cn("mt-3 text-[12px] leading-[1.5]", tone === "dark" ? "text-white/55" : "text-ink-3", className)}>
       La prise de rendez-vous utilise Calendly, qui peut déposer des cookies nécessaires à son fonctionnement.{" "}
-      <Link href="/confidentialite#cookies" className={cn("underline underline-offset-2", tone === "dark" ? "hover:text-white" : "hover:text-graphite")}>
+      <Link href="/confidentialite#cookies" className={cn("underline underline-offset-2", tone === "dark" ? "hover:text-white" : "hover:text-ink")}>
         En savoir plus
       </Link>
     </p>

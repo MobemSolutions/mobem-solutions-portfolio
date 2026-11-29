@@ -1,13 +1,14 @@
 import Link from "next/link"
-import { ArrowLeft, ArrowRight } from "lucide-react"
+import { ArrowLeft, ArrowRight, Check, Minus } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Container, SectionHeading, FaqList, Eyebrow } from "@/components/home/primitives"
+import { Container, Section, SectionHeading, Eyebrow, Accent } from "@/components/home/primitives"
 import { FLOW_ICONS } from "@/components/automation/flow-icons"
 import { ClosingBand } from "@/components/home/closing-band"
 import { BookingButton, BookingNotice } from "@/components/booking-button"
-import { TradeVisual } from "@/components/automation/trade-visual"
-import { Method, Trust, ToolsStrip } from "@/components/home/sections"
+import { ProcessBoard } from "@/components/automation/process-board"
+import { BeforeAfterFigure } from "@/components/home/trade-cards"
+import { Method, Trust, ToolsStrip, Faq } from "@/components/home/sections"
 import { FAQ, TRADES, type Trade } from "@/lib/automation-content"
 
 export function TradePage({ trade }: { trade: Trade }) {
@@ -41,37 +42,90 @@ export function TradePage({ trade }: { trade: Trade }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
       <main id="main-content">
-        <section className="relative overflow-hidden pt-28 sm:pt-36" aria-labelledby="trade-heading">
-          <Container className="relative grid items-center gap-12 lg:grid-cols-2">
-            <div>
-              <nav aria-label="Fil d'Ariane" className="type-meta text-charcoal">
-                <Link href="/metiers" className="inline-flex items-center gap-1.5 hover:text-graphite">
+        {/* En-tête : le métier, la promesse, l'interface de démonstration */}
+        <section className="bg-cream pb-16 pt-28 sm:pb-20 sm:pt-36 lg:pb-24 lg:pt-40" aria-labelledby="trade-heading">
+          <Container className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-12 [&>*]:min-w-0">
+            <div className="animate-in fade-in-0 slide-in-from-bottom-3 duration-700 fill-mode-both">
+              <nav aria-label="Fil d'Ariane" className="type-meta text-ink-3">
+                <Link href="/metiers" className="inline-flex items-center gap-1.5 transition-colors hover:text-ink">
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   Métiers
                 </Link>
               </nav>
-              <Eyebrow className="mt-8">{trade.audience}</Eyebrow>
-              <h1 id="trade-heading" className="type-display mt-4 text-ink text-balance">
+              <Eyebrow accent className="mt-8">
+                {trade.audience}
+              </Eyebrow>
+              <h1 id="trade-heading" className="type-title mt-5 max-w-[17ch] text-ink text-balance">
                 {trade.headline}
               </h1>
-              <p className="type-body mt-6 text-charcoal">{trade.intro}</p>
-              <p className="mt-6 flex items-baseline gap-2 text-[15px] text-[#838385]">
-                <span className="text-[30px] font-semibold leading-none tracking-[-0.03em] text-blue">{trade.beforeAfter.after}</span>
-                au lieu de {trade.beforeAfter.before} · exemple type
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <BookingButton />
+              <p className="type-lead mt-6 max-w-[56ch] text-ink-2">{trade.intro}</p>
+              <div className="mt-8 border-t border-line pt-6">
+                <BeforeAfterFigure trade={trade} size="lg" />
               </div>
-              <p className="mt-5 type-meta text-charcoal">20 min en visio · Gratuit et sans engagement</p>
-              <BookingNotice />
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+                <BookingButton>
+                  Réserver un échange de 20 min
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </BookingButton>
+                <a href="#taches" className="link-arrow min-h-[46px] justify-center text-[15px]">
+                  Ce que nous automatisons
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+              <p className="mt-5 type-meta text-ink-2">20 min en visio · Gratuit et sans engagement</p>
+              <BookingNotice className="max-w-[56ch]" />
             </div>
-            <TradeVisual trade={trade} className="rounded-[16px]" />
+            <ProcessBoard trade={trade} className="animate-in fade-in-0 slide-in-from-bottom-4 duration-1000 fill-mode-both delay-150 lg:pt-8" />
           </Container>
         </section>
 
-        <ToolsStrip />
+        <ToolsStrip tone="paper" />
 
-        <section id="taches" className="py-12 sm:py-16 lg:py-24" aria-labelledby="taches-heading">
+        {/* Avant / après : le déroulé concret */}
+        <Section tone="paper" aria-labelledby="deroule-heading">
+          <Container>
+            <SectionHeading
+              id="deroule-heading"
+              eyebrow="Au quotidien"
+              title={
+                <>
+                  Ce que vous faites à la main, <Accent>ce qui part tout seul.</Accent>
+                </>
+              }
+            />
+            <div className="mt-12 grid gap-4 lg:grid-cols-2">
+              <div className="card bg-cream/60 p-6 sm:p-8" data-animate="">
+                <Eyebrow>Aujourd&apos;hui</Eyebrow>
+                <ol className="mt-6 flex flex-col">
+                  {trade.before.map((item, i) => (
+                    <li key={item} className="flex gap-4 border-t border-line py-4 text-[15.5px] leading-[1.6] text-ink-2 first:border-t-0 first:pt-0">
+                      <span className="type-data mt-1 text-ink-3">0{i + 1}</span>
+                      <span className="flex-1">{item}</span>
+                      <Minus className="mt-1 h-4 w-4 shrink-0 text-ink-4" aria-hidden="true" />
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div className="card border-brand/30 p-6 shadow-md sm:p-8" data-animate="" data-delay="100">
+                <Eyebrow accent>Avec l&apos;automatisation</Eyebrow>
+                <ol className="mt-6 flex flex-col">
+                  {trade.after.map((item, i) => (
+                    <li key={item} className="flex gap-4 border-t border-line py-4 text-[15.5px] leading-[1.6] text-ink first:border-t-0 first:pt-0">
+                      <span className="type-data mt-1 text-brand">0{i + 1}</span>
+                      <span className="flex-1">{item}</span>
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+            <p className="type-caption mt-5 text-ink-3">
+              Résultat attendu : moins de manipulations et un suivi plus fiable. Le temps gagné se mesure chez vous, avant et après.
+            </p>
+          </Container>
+        </Section>
+
+        <Section id="taches" aria-labelledby="taches-heading">
           <Container>
             <SectionHeading
               id="taches-heading"
@@ -80,52 +134,48 @@ export function TradePage({ trade }: { trade: Trade }) {
               text="Nous partons de vos mots et de vos outils. Chaque tâche est reliée à ce que vous utilisez déjà, puis mesurée."
             />
             <ul className="mt-12 grid gap-4 sm:grid-cols-2">
-              {trade.tasks.map((task) => {
+              {trade.tasks.map((task, i) => {
                 const Icon = FLOW_ICONS[task.icon]
                 return (
-                  <li key={task.title} className="hairline flex flex-col gap-4 p-6 hover:border-[#cfcfd4] hover:bg-white sm:p-7">
+                  <li key={task.title} className="card flex gap-5 p-6 sm:p-8" data-animate="" data-delay={String((i % 2) * 100)}>
                     <span className="icon-tile" aria-hidden="true">
-                      <Icon className="h-5 w-5" strokeWidth={2} />
+                      <Icon className="h-5 w-5" strokeWidth={1.75} />
                     </span>
                     <div>
-                      <h3 className="text-[18px] font-[550] leading-[1.4] text-ink">{task.title}</h3>
-                      <p className="mt-2 text-[15px] leading-[1.6] text-charcoal">{task.text}</p>
+                      <h3 className="type-h3 text-ink">{task.title}</h3>
+                      <p className="mt-3 text-[15.5px] leading-[1.65] text-ink-2">{task.text}</p>
                     </div>
                   </li>
                 )
               })}
             </ul>
           </Container>
-        </section>
+        </Section>
 
-        <Method />
-        <Trust />
+        <Method tone="paper" />
+        <Trust tone="cream" />
+        <Faq id="trade-faq" tone="paper" title="Vos questions, avant un premier échange" items={[...trade.faq, ...FAQ.slice(0, 3)]} />
 
-        <section className="py-12 sm:py-16 lg:py-24" aria-labelledby="trade-faq-heading">
-          <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <SectionHeading id="trade-faq-heading" eyebrow="Questions fréquentes" title="Vos questions, avant un premier échange" />
-            <FaqList items={[...trade.faq, ...FAQ.slice(0, 3)]} />
-          </Container>
-        </section>
-
-        <section className="pb-4" aria-labelledby="autres-metiers">
+        <Section tone="cream" tight aria-labelledby="autres-metiers">
           <Container>
-            <Eyebrow as="h2" id="autres-metiers">Autres métiers</Eyebrow>
-            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+            <Eyebrow as="h2" id="autres-metiers">
+              Autres métiers
+            </Eyebrow>
+            <ul className="mt-6 grid gap-4 md:grid-cols-2">
               {others.map((t) => (
                 <li key={t.slug}>
-                  <Link href={t.href} className="hairline group flex items-center justify-between gap-4 p-5 transition-colors duration-300 hover:border-[#cfcfd3] hover:bg-white">
-                    <span className="flex flex-col gap-1">
-                      <span className="text-[13px] text-charcoal">{t.eyebrow}</span>
+                  <Link href={t.href} className="card-link group flex h-full items-center justify-between gap-6 p-6">
+                    <span className="flex flex-col gap-1.5">
+                      <span className="text-[13px] text-ink-3">{t.eyebrow}</span>
                       <span className="type-feature text-ink">{t.headline}</span>
                     </span>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-charcoal transition-transform duration-300 group-hover:translate-x-1 group-hover:text-blue" aria-hidden="true" />
+                    <ArrowRight className="h-5 w-5 shrink-0 text-ink-4 transition-colors group-hover:text-brand" aria-hidden="true" />
                   </Link>
                 </li>
               ))}
             </ul>
           </Container>
-        </section>
+        </Section>
 
         <ClosingBand />
       </main>
