@@ -28,3 +28,25 @@ export function Photo({
     </div>
   )
 }
+
+const TONES = {
+  butter: "bg-butter",
+  peach: "bg-peach",
+  lavender: "bg-lavender",
+  sage: "bg-sage",
+  sky: "bg-sky",
+  sand: "bg-sand",
+}
+
+/** Photo posée dans un cadre coloré (aplat pastel, marge intérieure), à la manière d'un tirage sur un fond de couleur. */
+export function FramedPhoto({
+  tone = "butter",
+  className,
+  ...photo
+}: { tone?: keyof typeof TONES; className?: string } & Omit<Parameters<typeof Photo>[0], "className">) {
+  return (
+    <div className={cn("rounded-lg p-4 sm:p-6 lg:p-8", TONES[tone], className)}>
+      <Photo {...photo} className="rounded-[18px] shadow-[0_18px_40px_-24px_rgba(43,33,26,0.45)]" />
+    </div>
+  )
+}

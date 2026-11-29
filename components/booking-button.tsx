@@ -66,7 +66,7 @@ export function BookingModal({ open, onClose, email }: BookingModalProps) {
         {/* Récapitulatif : ce que la personne réserve et ce qui se passe ensuite */}
         <aside className="flex flex-col gap-5 bg-night p-5 text-white sm:p-7">
           <span className="eyebrow text-white/55">{booking.chip}</span>
-          <h2 id="booking-modal-title" className="font-display text-[24px] font-bold leading-[1.15] tracking-[-0.025em]">
+          <h2 id="booking-modal-title" className="font-display text-[24px] font-[450] leading-[1.15] tracking-[-0.025em]">
             {booking.title}
           </h2>
           <ul className="hidden flex-col gap-3 text-[15px] md:flex">
@@ -123,7 +123,7 @@ function CalendarLoading() {
           <circle className="loading-node [animation-delay:400ms]" cx="28.5" cy="40" r="6.5" fill="currentColor" />
         </svg>
         <div>
-          <p className="font-display text-[17px] font-bold text-ink">Chargement de l&apos;agenda…</p>
+          <p className="font-display text-[17px] font-[450] text-ink">Chargement de l&apos;agenda…</p>
           <p className="mt-1 text-[14px] text-ink-2">Les créneaux disponibles s&apos;affichent dans quelques secondes.</p>
         </div>
       </div>

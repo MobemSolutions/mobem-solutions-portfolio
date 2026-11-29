@@ -3,17 +3,16 @@
 import { useState } from "react"
 import Link from "next/link"
 import { BellRing, Building2, Check, FileLock2, FileText, KeyRound, Server } from "lucide-react"
-import { Photo } from "@/components/ui/photo"
+import { FramedPhoto } from "@/components/ui/photo"
 import { cn } from "@/lib/utils"
 import { HOSTING_OPTIONS, TRUST_POINTS } from "@/lib/automation-content"
-import { Eyebrow } from "@/components/home/primitives"
 
 const HOSTING_ICONS = [Server, Building2]
 const TRUST_ICONS = [FileText, FileLock2, KeyRound, BellRing]
 
 /**
- * Confiance, version interactive : les deux façons d'héberger se choisissent comme une formule,
- * une photo de bureau à côté, puis les garanties valables dans les deux cas.
+ * Confiance, sur le bloc aubergine : les deux façons d'héberger se choisissent comme une formule
+ * (la carte retenue passe en clair), une photo à côté, puis les garanties valables dans les deux cas.
  */
 export function TrustHosting() {
   const [selected, setSelected] = useState(0)
@@ -21,7 +20,7 @@ export function TrustHosting() {
 
   return (
     <>
-      <div className="mt-12 grid gap-4 lg:mt-14 lg:grid-cols-[1.25fr_1fr] lg:gap-6">
+      <div className="mt-12 grid gap-6 lg:mt-14 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
         <div className="flex flex-col">
           <div
             role="radiogroup"
@@ -46,33 +45,31 @@ export function TrustHosting() {
                   tabIndex={on ? 0 : -1}
                   onClick={() => setSelected(i)}
                   className={cn(
-                    "card flex flex-col p-5 text-left transition-[border-color,box-shadow] duration-300 sm:p-6",
-                    on ? "border-brand shadow-md" : "hover:border-line-2"
+                    "flex flex-col rounded-lg p-6 text-left transition-[background-color,color] duration-500 sm:p-7",
+                    on ? "bg-cream text-ink" : "bg-white/[0.06] text-white hover:bg-white/10"
                   )}
                 >
                   <span className="flex items-center justify-between gap-3">
-                    <span className="icon-tile" aria-hidden="true">
+                    <span className={cn("grid h-11 w-11 place-items-center rounded-full", on ? "bg-butter text-ink" : "bg-white/10 text-white")} aria-hidden="true">
                       <Icon className="h-5 w-5" strokeWidth={1.75} />
                     </span>
-                    <span className="flex items-center gap-2.5">
-                    <span className={cn("badge !py-0.5", i === 0 && "text-brand")}>{o.badge}</span>
                     <span
                       className={cn(
-                        "grid h-5 w-5 place-items-center rounded-full border transition-colors duration-300",
-                        on ? "border-brand bg-brand text-white" : "border-line-2 bg-paper text-transparent"
+                        "grid h-6 w-6 place-items-center rounded-full border transition-colors duration-300",
+                        on ? "border-brand bg-brand text-white" : "border-white/30 text-transparent"
                       )}
                       aria-hidden="true"
                     >
-                      <Check className="h-3 w-3" strokeWidth={3.5} />
-                    </span>
+                      <Check className="h-3.5 w-3.5" strokeWidth={3.5} />
                     </span>
                   </span>
-                  <span className="type-feature mt-5 text-ink">{o.name}</span>
-                  <span className="mt-2 text-[14.5px] leading-[1.6] text-ink-2">{o.text}</span>
-                  <span className="mt-5 flex flex-col gap-2 border-t border-line pt-4">
+                  <span className={cn("mt-5 text-[13px] font-semibold", on ? "text-brand" : "text-white/65")}>{o.badge}</span>
+                  <span className="mt-1 font-display text-[24px] font-[450] leading-tight">{o.name}</span>
+                  <span className={cn("mt-2 text-[14.5px] leading-[1.6]", on ? "text-ink-2" : "text-white/75")}>{o.text}</span>
+                  <span className={cn("mt-5 flex flex-col gap-2 border-t pt-4", on ? "border-ink/10" : "border-white/10")}>
                     {o.items.map((item) => (
-                      <span key={item} className="flex items-start gap-2.5 text-[14px] text-ink">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
+                      <span key={item} className="flex items-start gap-2.5 text-[14px]">
+                        <Check className={cn("mt-0.5 h-4 w-4 shrink-0", on ? "text-brand" : "text-white/65")} strokeWidth={2.5} aria-hidden="true" />
                         {item}
                       </span>
                     ))}
@@ -82,36 +79,42 @@ export function TrustHosting() {
             })}
           </div>
           {/* Ce que l'option choisie veut dire, en une phrase */}
-          <p key={selected} aria-live="polite" className="mt-5 text-[15px] leading-[1.6] text-ink-2 animate-in fade-in-0 duration-500">
-            <span className="font-semibold text-ink">{option.name}&nbsp;:</span> {option.note}
+          <p key={selected} aria-live="polite" className="mt-5 text-[15px] leading-[1.6] text-white/75 animate-in fade-in-0 duration-500">
+            <span className="font-semibold text-white">{option.name}&nbsp;:</span> {option.note}
           </p>
         </div>
 
         <div className="flex flex-col">
-          <Photo
+          <FramedPhoto
             src="/images/confiance.jpg"
             alt="Un bureau clair près d'une fenêtre, ordinateur et écran posés sur la table"
-            ratio="aspect-[4/3] lg:aspect-auto lg:flex-1"
-            sizes="(min-width: 1024px) 480px, 100vw"
+            tone="peach"
+            ratio="aspect-[4/3]"
+            sizes="(min-width: 1024px) 460px, 100vw"
           />
-          <p className="mt-4 text-[13.5px] leading-[1.55] text-ink-3">
+          <p className="mt-4 text-[13.5px] leading-[1.55] text-white/65">
             Un contrat RGPD encadre chaque intervention. Le détail figure dans la{" "}
-            <Link href="/confidentialite" className="underline underline-offset-2 hover:text-ink">politique de confidentialité</Link>.
+            <Link href="/confidentialite" className="underline underline-offset-2 hover:text-white">
+              politique de confidentialité
+            </Link>
+            .
           </p>
         </div>
       </div>
 
       {/* Ce qui vaut dans les deux cas */}
-      <div className="mt-14 border-t border-line pt-10">
-        <Eyebrow>Dans les deux cas</Eyebrow>
-        <ul className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-16 border-t border-white/10 pt-10">
+        <p className="type-h3 text-white">Dans les deux cas</p>
+        <ul className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {TRUST_POINTS.map((p, i) => {
             const Icon = TRUST_ICONS[i]
             return (
               <li key={p.title} className="flex flex-col gap-3" data-animate="" data-delay={String(i * 100)}>
-                <Icon className="h-5 w-5 text-brand" strokeWidth={1.75} aria-hidden="true" />
-                <span className="type-feature text-ink">{p.title}</span>
-                <span className="text-[14.5px] leading-[1.6] text-ink-2">{p.text}</span>
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-butter" aria-hidden="true">
+                  <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                </span>
+                <span className="text-[16px] font-semibold text-white">{p.title}</span>
+                <span className="text-[14.5px] leading-[1.6] text-white/75">{p.text}</span>
               </li>
             )
           })}

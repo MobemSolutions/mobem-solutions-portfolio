@@ -19,7 +19,7 @@ export function MobemLogo({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <MobemMark className="logo-mark h-8 w-8 text-brand" />
-      <span className="flex flex-col font-display leading-none">
+      <span className="flex flex-col font-sans leading-none">
         <span className="text-[18px] font-bold tracking-[-0.03em]">Mobem</span>
         <span className="mt-[3px] text-[13.5px] font-medium tracking-[-0.01em] opacity-70">Solutions</span>
       </span>

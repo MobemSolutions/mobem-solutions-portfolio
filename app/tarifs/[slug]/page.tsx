@@ -71,7 +71,7 @@ export default async function PlanPage({ params }: { params: Promise<{ slug: str
                 <PricingIcon name={plan.icon} />
                 <span className="eyebrow text-ink-3">{plan.name}</span>
               </div>
-              <p className="mt-8 font-display text-[48px] font-bold leading-none tracking-[-0.04em] text-ink">{plan.price}</p>
+              <p className="mt-8 font-display text-[48px] font-[450] leading-none tracking-[-0.04em] text-ink">{plan.price}</p>
               <p className="mt-2 text-[15px] text-ink-3">{plan.unit}</p>
               {!plan.featured && <p className="mt-1 text-[12.5px] text-ink-3">TVA non applicable, art. 293 B du CGI</p>}
               <ul className="mt-7 flex flex-col gap-3 border-t border-line pt-6">
@@ -95,7 +95,7 @@ export default async function PlanPage({ params }: { params: Promise<{ slug: str
                 <li key={step.title} className="card flex flex-col bg-cream/60 p-6 sm:p-7" data-animate="" data-delay={String(i * 100)}>
                   <span
                     className={cn(
-                      "grid h-10 w-10 place-items-center rounded-full border font-display text-[14px] font-bold",
+                      "grid h-10 w-10 place-items-center rounded-full border font-display text-[14px] font-[450]",
                       i === 0 ? "border-brand bg-brand text-white" : "border-brand bg-paper text-brand"
                     )}
                     aria-hidden="true"

@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Manrope } from 'next/font/google'
+import { Fraunces, Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { ThemeProvider } from '@/components/theme-provider'
 import { ScrollReveal } from '@/components/scroll-reveal'
 import './globals.css'
 
-// Titres : Manrope (géométrique, proche d'Open Runde) · Textes : Inter
-const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap', weight: ['500', '600', '700', '800'] })
+// Titres : Fraunces (empattements doux, axe SOFT) · Textes : Inter
+const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', display: 'swap', axes: ['SOFT', 'opsz'] })
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 
 
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#f8f7f5',
+  themeColor: '#fbf7f0',
   width: 'device-width',
   initialScale: 1,
 }
@@ -77,7 +77,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" suppressHydrationWarning className="bg-background" data-scroll-behavior="smooth">
-      <body className={`${manrope.variable} ${inter.variable} font-sans antialiased`}>
+      <body className={`${fraunces.variable} ${inter.variable} font-sans antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

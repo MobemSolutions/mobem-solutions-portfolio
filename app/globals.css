@@ -3,21 +3,27 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Mobem Solutions — direction artistique « Warm Precision »
-   Toile crème, surfaces papier, texte brun très foncé, une seule couleur de signature : le bordeaux.
-   Titres : Manrope (géométrique, 600–700, interlettrage serré) · Textes : Inter.
+/* Mobem Solutions — direction artistique « Bureau cozy »
+   Toile crème, aplats pastel (beurre, pêche, lavande, sauge, ciel), une section aubergine, le bordeaux pour l'action.
+   Titres : Fraunces (empattements doux) · Textes : Inter. Photos posées dans des cadres colorés.
    Toutes les valeurs de couleur, de rayon et d'ombre passent par les variables ci-dessous. */
 
 :root {
   /* ── Palette ─────────────────────────────────── */
-  --mb-cream: #f8f7f5;      /* toile de fond */
+  --mb-cream: #fbf7f0;      /* toile de fond */
   --mb-paper: #ffffff;      /* cartes, interfaces */
-  --mb-sand: #f1e9e1;       /* fond secondaire, surfaces d'accent */
-  --mb-ink: #261b07;        /* titres, textes importants */
-  --mb-ink-2: #61594a;      /* paragraphes */
+  --mb-sand: #f3ebe0;       /* fond secondaire */
+  --mb-butter: #f7e4a6;     /* aplats pastel */
+  --mb-peach: #f6cdb7;
+  --mb-lavender: #ddd6f6;
+  --mb-sage: #d2e3c8;
+  --mb-sky: #cfe3f2;
+  --mb-plum: #2f1b2c;       /* section sombre */
+  --mb-ink: #2b211a;        /* titres, textes importants */
+  --mb-ink-2: #5f5348;      /* paragraphes */
   --mb-ink-3: #6b6458;      /* métadonnées : le #8F897E de la charte, foncé pour atteindre 4,5:1 sur tous les fonds */
   --mb-ink-4: #8f897e;      /* repères décoratifs, placeholders, icônes discrètes */
-  --mb-line: #e3dfd5;       /* bordures principales */
+  --mb-line: #e8dfd2;       /* bordures principales */
   --mb-line-2: #d5d2cd;     /* séparations secondaires, survol des bordures */
   --mb-brand: #b91e2b;      /* bordeaux Mobem */
   --mb-brand-hover: #9f1924;
@@ -26,8 +32,8 @@
 
   /* ── Formes ──────────────────────────────────── */
   --mb-radius-sm: 8px;      /* boutons, champs, puces */
-  --mb-radius-md: 12px;     /* cartes */
-  --mb-radius-lg: 16px;     /* grands panneaux, démonstrations */
+  --mb-radius-md: 16px;     /* cartes */
+  --mb-radius-lg: 24px;     /* grands panneaux, cadres photo */
   --mb-shadow-sm: 0 1px 2px rgba(38, 27, 7, 0.04);
   --mb-shadow-md: 0 1px 2px rgba(38, 27, 7, 0.04), 0 14px 32px -18px rgba(38, 27, 7, 0.16);
   --mb-shadow-lg: 0 1px 2px rgba(38, 27, 7, 0.05), 0 28px 60px -28px rgba(38, 27, 7, 0.28);
@@ -58,7 +64,7 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -92,6 +98,12 @@
   --color-brand-hover: var(--mb-brand-hover);
   --color-brand-tint: var(--mb-brand-tint);
   --color-night: var(--mb-night);
+  --color-butter: var(--mb-butter);
+  --color-peach: var(--mb-peach);
+  --color-lavender: var(--mb-lavender);
+  --color-sage: var(--mb-sage);
+  --color-sky: var(--mb-sky);
+  --color-plum: var(--mb-plum);
 
   --radius-sm: var(--mb-radius-sm);
   --radius-md: var(--mb-radius-md);
@@ -118,7 +130,8 @@
     overflow-x: clip;
   }
   h1, h2, h3, h4 {
-    font-family: var(--font-display);
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-variation-settings: "SOFT" 100;
   }
   ::selection {
     background: var(--mb-brand);
@@ -140,40 +153,44 @@
 
 /* ─── Échelle typographique ─────────────────────────── */
 @utility type-display {
-  font-family: var(--font-display);
-  font-size: clamp(38px, 5.6vw, 66px);
-  line-height: 1.04;
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(42px, 6.4vw, 84px);
+  line-height: 1.02;
+  font-weight: 420;
+  letter-spacing: -0.025em;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
 }
 /* Titre principal des pages intérieures (métier, formule) : plus long, donc un cran plus petit */
 @utility type-title {
-  font-family: var(--font-display);
-  font-size: clamp(34px, 4.2vw, 54px);
-  line-height: 1.06;
-  font-weight: 700;
-  letter-spacing: -0.032em;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(36px, 4.6vw, 60px);
+  line-height: 1.04;
+  font-weight: 420;
+  letter-spacing: -0.022em;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
 }
 @utility type-section {
-  font-family: var(--font-display);
-  font-size: clamp(30px, 3.9vw, 46px);
-  line-height: 1.1;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(32px, 4.2vw, 54px);
+  line-height: 1.06;
+  font-weight: 420;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
 }
 @utility type-h3 {
-  font-family: var(--font-display);
-  font-size: clamp(21px, 2vw, 26px);
-  line-height: 1.22;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(22px, 2.1vw, 28px);
+  line-height: 1.15;
+  font-weight: 450;
+  letter-spacing: -0.012em;
+  font-variation-settings: "SOFT" 100, "opsz" 72;
 }
 @utility type-feature {
-  font-family: var(--font-display);
-  font-size: 18px;
+  font-family: var(--font-sans);
+  font-size: 17px;
   line-height: 1.35;
-  font-weight: 700;
-  letter-spacing: -0.012em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 @utility type-lead {
   font-size: clamp(17px, 1.4vw, 19px);
@@ -220,9 +237,9 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
-  padding: 0 20px;
-  border-radius: var(--mb-radius-sm);
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 9999px;
   border: 1px solid transparent;
   font-size: 15px;
   font-weight: 600;

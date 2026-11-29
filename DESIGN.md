@@ -1,7 +1,8 @@
 # Mobem Solutions — Style Reference
 
-> **Warm Precision.** La chaleur d'un univers papier (toile crème, surfaces blanches, filets doux), la netteté d'une
-> interface logicielle (typographie géométrique, hiérarchie stricte), et une seule couleur de signature : le bordeaux Mobem.
+> **Bureau cozy.** Toile crème, aplats pastel (beurre, pêche, lavande, sauge, ciel), une grande section aubergine,
+> des photos posées dans des cadres colorés, des titres à empattements doux. Le bordeaux reste la couleur de l'action.
+> Inspirations : Acuity Scheduling (titres serif, cadres colorés, pastilles d'intégrations), Kitchen.co (avant / après).
 
 **Theme:** light only (`forcedTheme="light"`).
 
@@ -17,28 +18,25 @@
 ## Tokens (`app/globals.css`, préfixe `--mb-`)
 | Rôle | Valeur | Tailwind |
 |---|---|---|
-| Toile de fond | `#f8f7f5` | `bg-cream` |
-| Papier (cartes, interfaces) | `#ffffff` | `bg-paper` |
-| Fond secondaire | `#f1e9e1` | `bg-sand` |
-| Texte principal | `#261b07` | `text-ink` |
-| Texte secondaire | `#61594a` | `text-ink-2` |
-| Texte discret | `#6b6458` (le `#8f897e` de la charte, foncé pour 4,5:1) | `text-ink-3` |
-| Repères décoratifs, icônes | `#8f897e` | `text-ink-4` (jamais pour du texte) |
-| Bordure | `#e3dfd5` / survol `#d5d2cd` | `border-line` / `border-line-2` |
-| Bordeaux Mobem | `#b91e2b` (survol `#9f1924`) | `text-brand`, `bg-brand` |
-| Bordeaux dilué | `#f7e6e4` | `bg-brand-tint` |
-| Noir Mobem | `#1c1813` | `bg-night` |
+| Toile de fond | `#fbf7f0` | `bg-cream` |
+| Papier | `#ffffff` | `bg-paper` |
+| Sable (bandes) | `#f3ebe0` | `bg-sand` |
+| Pastels | beurre `#f7e4a6`, pêche `#f6cdb7`, lavande `#ddd6f6`, sauge `#d2e3c8`, ciel `#cfe3f2` | `bg-butter`, `bg-peach`, `bg-lavender`, `bg-sage`, `bg-sky` |
+| Aubergine (section sombre) | `#2f1b2c` | `bg-plum` |
+| Texte | `#2b211a`, `#5f5348`, `#6b6458` | `text-ink`, `text-ink-2`, `text-ink-3` |
+| Bordeaux (boutons, accents) | `#b91e2b` | `bg-brand`, `text-brand` |
 
-Interdits : bleu, violet, rose, jaune, néons, dégradés décoratifs, glassmorphism, 3D.
+Sur un aplat pastel, le texte secondaire est `text-ink/75` (contraste AA).
 
 ## Typographie
-- Titres : **Manrope** 700, interlettrage négatif (`font-display`). Textes : **Inter**.
-- `type-display` (hero, 38→66 px) · `type-title` (titre des pages métier et formule, 34→54 px) · `type-section` (30→46 px) · `type-h3` (21→26 px) · `type-feature` 18 px · `type-lead` 17→19 px · `type-body` 16 px · `type-meta` 14 px · `type-caption` 13 px · `eyebrow` 14 px en casse normale · `type-data` (petits chiffres, Inter). Pas de police monospace.
-- Titres d'une seule couleur, formulés simplement : pas de mots colorés, pas de triades rythmées « à la IA ».
+- Titres : **Fraunces** (axe SOFT, graisse ~420), via `type-display`, `type-title`, `type-section`, `type-h3` et `font-display`.
+- Textes, boutons, libellés, questions de FAQ : **Inter**. Pas de police monospace.
+- Titres d'une seule couleur, formulés simplement.
 
 ## Formes
-- Rayons : 8 px boutons, champs, pastilles (`rounded-sm`) · 12 px cartes (`rounded-md`) · 16 px grands panneaux et démonstrations (`rounded-lg`).
-- Ombres : `shadow-sm`, `shadow-md`, `shadow-lg`, toutes chaudes et légères. Une carte n'a normalement qu'une bordure.
+- Boutons en pilule (`btn-primary` bordeaux, `btn-secondary` blanc bordé).
+- Cartes et aplats : rayon 16 px (`rounded-md`) ou 24 px (`rounded-lg`) ; grands blocs (confiance, appel final) : 32 px, inscrits dans la page avec une marge.
+- Photos : `FramedPhoto` (photo arrondie posée sur un aplat pastel) ou `Photo`.
 
 ## Composants
 - Boutons : `btn-primary` (bordeaux, réservation), `btn-secondary` (blanc bordé), `btn-dark`, `btn-light` (sur fond sombre), modificateur `btn-sm`, lien `link-arrow`.

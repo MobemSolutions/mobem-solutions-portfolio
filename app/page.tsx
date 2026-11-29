@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Hero, ToolsStrip, Benefits, TradeRows, DemoBand, Method, Trust, Pricing, Faq } from "@/components/home/sections"
+import { Hero, ToolsStrip, Benefits, TradeRows, FeaturedTrade, BeforeAfterBand, DemoBand, Method, Trust, Pricing, Faq } from "@/components/home/sections"
 import { ClosingBand } from "@/components/home/closing-band"
 import { FAQ, PRICING } from "@/lib/automation-content"
 
@@ -116,9 +116,11 @@ export default function HomePage() {
         <ToolsStrip />
         <Benefits />
         <TradeRows />
+        <FeaturedTrade />
+        <BeforeAfterBand />
         <DemoBand />
-        <Pricing />
-        <Method />
+        <Pricing tone="paper" />
+        <Method tone="cream" />
         <Trust />
         <Faq />
         <ClosingBand />

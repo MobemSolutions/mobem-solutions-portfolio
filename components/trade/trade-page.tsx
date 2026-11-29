@@ -6,7 +6,7 @@ import { Container, Section, SectionHeading, Eyebrow, FlowLine } from "@/compone
 import { FLOW_ICONS } from "@/components/automation/flow-icons"
 import { ClosingBand } from "@/components/home/closing-band"
 import { BookingButton, BookingNotice } from "@/components/booking-button"
-import { Photo } from "@/components/ui/photo"
+import { FramedPhoto } from "@/components/ui/photo"
 import { BeforeAfterFigure } from "@/components/home/trade-cards"
 import { Method, Trust, ToolsStrip, Faq } from "@/components/home/sections"
 import { FAQ, TRADES, type Trade } from "@/lib/automation-content"
@@ -76,7 +76,8 @@ export function TradePage({ trade }: { trade: Trade }) {
               <p className="mt-5 type-meta text-ink-2">20 min en visio · Gratuit et sans engagement</p>
               <BookingNotice className="max-w-[56ch]" />
             </div>
-            <Photo
+            <FramedPhoto
+                  tone="butter"
               src={trade.photo.src}
               alt={trade.photo.alt}
               ratio="aspect-[4/3] lg:aspect-[4/5]"
@@ -98,23 +99,23 @@ export function TradePage({ trade }: { trade: Trade }) {
               title="Votre semaine, avant et après"
             />
             <div className="mt-12 grid gap-4 lg:grid-cols-2">
-              <div className="card bg-cream/60 p-6 sm:p-8" data-animate="">
-                <Eyebrow>Aujourd&apos;hui</Eyebrow>
+              <div className="rounded-lg bg-peach p-6 sm:p-8" data-animate="">
+                <Eyebrow className="text-ink/75">Aujourd&apos;hui</Eyebrow>
                 <ol className="mt-6 flex flex-col">
                   {trade.before.map((item, i) => (
-                    <li key={item} className="flex gap-4 border-t border-line py-4 text-[15.5px] leading-[1.6] text-ink-2 first:border-t-0 first:pt-0">
-                      <span className="type-data mt-0.5 w-4 text-ink-3">{i + 1}</span>
+                    <li key={item} className="flex gap-4 border-t border-ink/10 py-4 text-[15.5px] leading-[1.6] text-ink/80 first:border-t-0 first:pt-0">
+                      <span className="type-data mt-0.5 w-4 text-ink/60">{i + 1}</span>
                       <span className="flex-1">{item}</span>
-                      <Minus className="mt-1 h-4 w-4 shrink-0 text-ink-4" aria-hidden="true" />
+                      <Minus className="mt-1 h-4 w-4 shrink-0 text-ink/40" aria-hidden="true" />
                     </li>
                   ))}
                 </ol>
               </div>
-              <div className="card border-brand/30 p-6 shadow-md sm:p-8" data-animate="" data-delay="100">
+              <div className="rounded-lg bg-sage p-6 sm:p-8" data-animate="" data-delay="100">
                 <Eyebrow accent>Avec l&apos;automatisation</Eyebrow>
                 <ol className="mt-6 flex flex-col">
                   {trade.after.map((item, i) => (
-                    <li key={item} className="flex gap-4 border-t border-line py-4 text-[15.5px] leading-[1.6] text-ink first:border-t-0 first:pt-0">
+                    <li key={item} className="flex gap-4 border-t border-ink/10 py-4 text-[15.5px] leading-[1.6] text-ink first:border-t-0 first:pt-0">
                       <span className="type-data mt-0.5 w-4 font-semibold text-brand">{i + 1}</span>
                       <span className="flex-1">{item}</span>
                       <Check className="mt-1 h-4 w-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
@@ -141,13 +142,13 @@ export function TradePage({ trade }: { trade: Trade }) {
               {trade.tasks.map((task, i) => {
                 const Icon = FLOW_ICONS[task.icon]
                 return (
-                  <li key={task.title} className="card flex gap-5 p-6 sm:p-8" data-animate="" data-delay={String((i % 2) * 100)}>
-                    <span className="icon-tile" aria-hidden="true">
+                  <li key={task.title} className={`flex gap-5 rounded-lg p-6 sm:p-8 ${["bg-butter", "bg-lavender", "bg-sage", "bg-peach"][i % 4]}`} data-animate="" data-delay={String((i % 2) * 100)}>
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-paper text-brand" aria-hidden="true">
                       <Icon className="h-5 w-5" strokeWidth={1.75} />
                     </span>
                     <div>
                       <h3 className="type-h3 text-ink">{task.title}</h3>
-                      <p className="mt-3 text-[15.5px] leading-[1.65] text-ink-2">{task.text}</p>
+                      <p className="mt-3 text-[15.5px] leading-[1.65] text-ink/75">{task.text}</p>
                     </div>
                   </li>
                 )

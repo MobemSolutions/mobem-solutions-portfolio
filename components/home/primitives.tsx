@@ -95,11 +95,11 @@ export function SourceCaption({ children, className }: { children: React.ReactNo
 /** Questions fréquentes : accordéon à filets fins, une question ouverte à la fois n'est pas imposée. */
 export function FaqList({ items, className }: { items: { question: string; answer: string }[]; className?: string }) {
   return (
-    <div className={cn("card divide-y divide-line", className)}>
+    <div className={cn("divide-y divide-ink/10 border-y border-ink/10", className)}>
       {items.map((item) => (
-        <details key={item.question} className="faq-details group px-5 sm:px-7">
+        <details key={item.question} className="faq-details group">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 sm:py-6">
-            <span className="faq-q font-display text-[17px] font-semibold leading-[1.4] tracking-[-0.01em] text-ink transition-colors sm:text-[18px]">
+            <span className="faq-q text-[17px] font-semibold leading-[1.4] text-ink transition-colors sm:text-[18px]">
               {item.question}
             </span>
             <span

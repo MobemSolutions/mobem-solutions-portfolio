@@ -146,7 +146,7 @@ export function Header() {
                               className="group flex items-start justify-between gap-4 rounded-sm px-4 py-3.5 transition-colors hover:bg-cream"
                             >
                               <span>
-                                <span className="flex items-center gap-2 font-display text-[15px] font-bold tracking-[-0.01em] text-ink">
+                                <span className="flex items-center gap-2 text-[15px] font-semibold text-ink">
                                   {trade.navLabel}
                                   {trade.priority && <span className="badge !px-1.5 !py-0.5 !text-[10.5px] text-brand">Priorité</span>}
                                 </span>
@@ -217,7 +217,7 @@ export function Header() {
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="flex items-center justify-between py-4 font-display text-[22px] font-bold tracking-[-0.02em] text-ink"
+                  className="flex items-center justify-between py-4 font-display text-[26px] font-[450] tracking-[-0.015em] text-ink"
                 >
                   {item.name}
                   <ArrowRight className="h-5 w-5 text-ink-4" aria-hidden="true" />

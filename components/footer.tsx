@@ -19,24 +19,24 @@ const navLegal = [
   { name: "Confidentialité", href: "/confidentialite" },
 ]
 
-const LINK = "self-start text-[15px] text-white/70 transition-colors hover:text-white"
-const HEAD = "eyebrow text-white/60"
+const LINK = "self-start text-[15px] text-ink-2 transition-colors hover:text-brand"
+const HEAD = "eyebrow text-ink"
 
 export function Footer() {
   return (
-    <footer className="bg-night text-white" aria-label="Pied de page">
+    <footer className="bg-paper text-ink" aria-label="Pied de page">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         {/* Signature */}
-        <div className="flex flex-col gap-8 border-b border-white/10 py-14 lg:flex-row lg:items-end lg:justify-between lg:py-16">
-          <p className="max-w-[16ch] font-display text-[34px] font-bold leading-[1.08] tracking-[-0.03em] text-balance sm:text-[44px]">
+        <div className="flex flex-col gap-8 border-b border-line py-14 lg:flex-row lg:items-end lg:justify-between lg:py-16">
+          <p className="type-section max-w-[16ch] text-balance">
             Diagnostiquer avant de prescrire<span className="text-brand">.</span>
           </p>
           <div className="lg:max-w-[420px]">
             <div className="flex flex-col gap-3 sm:flex-row">
               <BookingButton />
-              <ContactButton className="btn border-white/20 text-white hover:border-white/40 hover:bg-white/5">Nous écrire</ContactButton>
+              <ContactButton className="btn-secondary">Nous écrire</ContactButton>
             </div>
-            <BookingNotice tone="dark" />
+            <BookingNotice />
           </div>
         </div>
 
@@ -45,7 +45,7 @@ export function Footer() {
             <Link href="/" className="inline-flex items-center" aria-label="Mobem Solutions, retour à l'accueil">
               <MobemLogo />
             </Link>
-            <p className="mt-5 max-w-[34ch] text-[15px] leading-[1.65] text-white/65">
+            <p className="mt-5 max-w-[34ch] text-[15px] leading-[1.65] text-ink-2">
               Automatisation des tâches administratives pour les TPE et PME, sur leurs propres outils. Basée près de Nantes.
             </p>
           </div>
@@ -89,7 +89,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-2 border-t border-white/10 py-6 type-caption text-white/55 sm:flex-row">
+        <div className="flex flex-col justify-between gap-2 border-t border-line py-6 type-caption text-ink-3 sm:flex-row">
           <span>© Mobem Solutions · {new Date().getFullYear()} · Nantes</span>
           <span>{TRUST_LINE}</span>
         </div>

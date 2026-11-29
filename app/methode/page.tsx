@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer"
 import { Container, Section, SectionHeading, Eyebrow } from "@/components/home/primitives"
 import { ClosingBand } from "@/components/home/closing-band"
 import { BookingButton, BookingNotice } from "@/components/booking-button"
-import { Photo } from "@/components/ui/photo"
+import { FramedPhoto } from "@/components/ui/photo"
 import { Trust, Pricing, Faq } from "@/components/home/sections"
 import { FAQ, METHOD_STEPS } from "@/lib/automation-content"
 
@@ -76,7 +76,8 @@ export default function MethodePage() {
                 <BookingNotice className="max-w-[56ch]" />
               </div>
             </div>
-            <Photo
+            <FramedPhoto
+                  tone="lavender"
               src="/images/echange.jpg"
               alt="Deux personnes échangent autour d'une table, un ordinateur portable ouvert devant elles"
               ratio="aspect-[4/3] sm:aspect-[21/9]"
@@ -96,7 +97,7 @@ export default function MethodePage() {
               {METHOD_STEPS.map((step, i) => {
                 return (
                   <li key={step.num} className="relative grid grid-cols-[40px_1fr] gap-5 pb-14 last:pb-0 sm:gap-8" data-animate="">
-                    <span className="relative z-10 grid h-10 w-10 place-items-center rounded-full border border-brand bg-paper font-display text-[14px] font-bold text-brand" aria-hidden="true">
+                    <span className="relative z-10 grid h-10 w-10 place-items-center rounded-full border border-brand bg-paper font-display text-[14px] font-[450] text-brand" aria-hidden="true">
                       {i + 1}
                     </span>
                     <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
@@ -115,7 +116,8 @@ export default function MethodePage() {
                           </div>
                         </dl>
                       </div>
-                      <Photo
+                      <FramedPhoto
+                  tone={(["butter", "peach", "lavender", "sage"] as const)[i]}
                         src={STEP_PHOTOS[i].src}
                         alt={STEP_PHOTOS[i].alt}
                         ratio="aspect-[4/3]"

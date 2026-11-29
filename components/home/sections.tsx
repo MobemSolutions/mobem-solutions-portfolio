@@ -1,178 +1,298 @@
 import Image from "next/image"
 import Link from "next/link"
-import {
-  ArrowRight,
-  BellRing,
-  Check,
-  FileSearch,
-  FolderCheck,
-  Globe,
-  Linkedin,
-  Mail,
-  type LucideIcon,
-} from "lucide-react"
+import { ArrowRight, Check, Globe, Linkedin, Mail, Plus } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { PRICING, type Plan, FOUNDER, FAQ, SERVICES } from "@/lib/automation-content"
-import { Container, Section, SectionHeading, SourceCaption, FaqList, Eyebrow } from "@/components/home/primitives"
+import { PRICING, type Plan, FOUNDER, FAQ, SERVICES, TRADES } from "@/lib/automation-content"
+import { Container, Section, SectionHeading, SourceCaption, FaqList, Eyebrow, FlowLine } from "@/components/home/primitives"
 import { BookingButton, BookingNotice } from "@/components/booking-button"
-import { Photo } from "@/components/ui/photo"
 import { TrustHosting } from "@/components/home/trust-hosting"
-import { TradeCards } from "@/components/home/trade-cards"
+import { TradeCards, BeforeAfterFigure } from "@/components/home/trade-cards"
 import { MethodSteps } from "@/components/home/method-steps"
 import { FiguresSection } from "@/components/home/figures"
 import { TOOL_LOGOS, ToolLogo } from "@/components/home/tool-logos"
 import { ContactButton } from "@/components/contact-form"
-import { PricingIcon } from "@/components/home/pricing-icons"
+import { FramedPhoto, Photo } from "@/components/ui/photo"
 
 /* ─── Hero ────────────────────────────────────────── */
+/** Titre centré, puis une bande de trois cadres colorés : celui du milieu au premier plan, les deux autres qui dépassent. */
 export function Hero() {
   return (
-    <section id="hero" className="relative overflow-hidden bg-cream pb-16 pt-28 sm:pb-20 sm:pt-36 lg:pb-24 lg:pt-40" aria-labelledby="hero-heading">
-      <Container className="grid items-center gap-14 lg:grid-cols-[1fr_1.04fr] lg:gap-10">
-        <div className="animate-in fade-in-0 slide-in-from-bottom-3 duration-700 fill-mode-both">
-          {/* Bandeau d'actualité */}
-          <p className="inline-flex max-w-full items-center gap-2.5 rounded-sm border border-line bg-paper py-1.5 pl-1.5 pr-3 text-[13px] font-medium text-ink">
-            <span className="rounded-[4px] bg-brand-tint px-2 py-0.5 text-[12px] font-semibold text-brand">Nouveau</span>
-            <span className="truncate sm:hidden">Facture électronique 2027</span>
-            <span className="truncate max-sm:hidden">Facture électronique : nous préparons vos flux pour 2027</span>
-          </p>
-
-          <h1 id="hero-heading" className="type-display mt-7 max-w-[13ch] text-ink text-balance">
-            Vos tâches administratives tournent toutes seules.
-          </h1>
-          <p className="type-lead mt-6 max-w-[52ch] text-ink-2">
-            Relances, collecte de pièces, preuves d&apos;audit, tri des mails : nous repérons ce qui vous fait perdre du temps,
-            l&apos;automatisons sur vos propres outils, et mesurons les heures que vous récupérez.
-          </p>
-
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-            <BookingButton>
-              Réserver un échange de 20 min
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </BookingButton>
-            <a href="#exemples" className="link-arrow justify-center text-[15px] max-sm:min-h-[46px]">
-              Voir les exemples
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-          <p className="mt-6 max-w-[52ch] border-l-2 border-brand pl-4 text-[14px] leading-[1.6] text-ink-2">
-            20 minutes en visio, gratuit et sans engagement. Nous vous montrons l&apos;automatisation adaptée à votre métier et nous
-            voyons ensemble ce qui peut être automatisé chez vous.
-          </p>
-          <BookingNotice className="max-w-[52ch]" />
+    <section id="hero" className="relative overflow-hidden bg-cream pt-32 sm:pt-40" aria-labelledby="hero-heading">
+      <Container className="flex flex-col items-center text-center">
+        <p className="inline-flex max-w-full items-center gap-2.5 rounded-full bg-butter py-1.5 pl-1.5 pr-4 text-[13.5px] font-medium text-ink animate-in fade-in-0 duration-700">
+          <span className="rounded-full bg-paper px-2.5 py-0.5 text-[12px] font-semibold text-brand">Nouveau</span>
+          <span className="truncate sm:hidden">Facture électronique 2027</span>
+          <span className="truncate max-sm:hidden">Facture électronique : nous préparons vos flux pour 2027</span>
+        </p>
+        <h1 id="hero-heading" className="type-display mt-8 max-w-[15ch] text-ink text-balance animate-in fade-in-0 slide-in-from-bottom-2 duration-700">
+          Vos tâches administratives tournent toutes seules.
+        </h1>
+        <p className="type-lead mt-7 max-w-[56ch] text-ink-2">
+          Relances, collecte de pièces, preuves d&apos;audit, tri des mails : nous repérons ce qui vous fait perdre du temps,
+          l&apos;automatisons sur vos propres outils, et mesurons les heures que vous récupérez.
+        </p>
+        <div className="mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-5">
+          <BookingButton className="max-sm:w-full">
+            Réserver un échange de 20 min
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </BookingButton>
+          <a href="#exemples" className="link-arrow min-h-[48px] text-[15px]">
+            Voir les exemples
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
-
-        <Photo
-          src="/images/hero.jpg"
-          alt="Vue de dessus d'un bureau en bois : carnet de notes, ordinateur portable, tasse de café"
-          ratio="aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5]"
-          sizes="(min-width: 1024px) 560px, 100vw"
-          priority
-          className="animate-in fade-in-0 duration-1000 fill-mode-both delay-150"
-        />
+        <p className="mt-5 max-w-[56ch] text-[14px] leading-[1.6] text-ink-2">
+          20 minutes en visio, gratuit et sans engagement. Nous vous montrons l&apos;automatisation adaptée à votre métier et nous
+          voyons ensemble ce qui peut être automatisé chez vous.
+        </p>
+        <BookingNotice className="max-w-[56ch]" />
       </Container>
+
+      {/* Bande de cadres colorés */}
+      <div className="relative mt-16 flex items-center justify-center gap-5 pb-20 sm:mt-20 lg:gap-7 lg:pb-28" aria-hidden="true">
+        <FramedPhoto
+          src="/images/formation.jpg"
+          alt=""
+          tone="peach"
+          className="hidden w-[30vw] max-w-[420px] shrink-0 -translate-y-6 md:block"
+          ratio="aspect-[4/5]"
+          sizes="30vw"
+        />
+        <FramedPhoto
+          src="/images/hero.jpg"
+          alt=""
+          tone="lavender"
+          className="w-[86vw] max-w-[620px] shrink-0 md:w-[46vw]"
+          ratio="aspect-[4/3]"
+          sizes="(min-width: 768px) 620px, 86vw"
+          priority
+        />
+        <FramedPhoto
+          src="/images/comptables.jpg"
+          alt=""
+          tone="butter"
+          className="hidden w-[30vw] max-w-[420px] shrink-0 translate-y-8 md:block"
+          ratio="aspect-[4/5]"
+          sizes="30vw"
+        />
+      </div>
     </section>
   )
 }
 
-/* ─── Outils compatibles ─────────────────────────── */
-export function ToolsStrip({ tone = "cream" }: { tone?: "cream" | "paper" }) {
+/* ─── Outils compatibles : des pastilles colorées ─── */
+const TOOL_TONES = ["bg-peach", "bg-sky", "bg-sage", "bg-butter", "bg-lavender", "bg-ink text-white", "bg-peach", "bg-sage"]
+
+export function ToolsStrip({ tone = "sand" }: { tone?: "sand" | "paper" | "cream" }) {
   return (
-    <section className={cn("border-y border-line", tone === "paper" ? "bg-paper" : "bg-cream")} aria-label="Outils compatibles">
-      <Container className="flex flex-col gap-5 py-8 lg:flex-row lg:items-center lg:gap-10">
-        <Eyebrow className="shrink-0 lg:max-w-[21ch]">Fonctionne avec vos outils actuels</Eyebrow>
-        <ul className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:flex-1 lg:justify-between lg:gap-x-4">
-          {TOOL_LOGOS.map((tool) => (
-            <li key={tool.name} className="flex items-center gap-2 whitespace-nowrap text-[14.5px] font-medium text-ink-2 transition-colors duration-200 hover:text-ink">
+    <Section tone={tone} tight aria-labelledby="outils-heading">
+      <Container className="flex flex-col items-center text-center">
+        <h2 id="outils-heading" className="type-h3 text-ink">
+          Fonctionne avec vos outils actuels
+        </h2>
+        <ul className="mt-8 flex max-w-[900px] flex-wrap justify-center gap-3">
+          {TOOL_LOGOS.map((tool, i) => (
+            <li
+              key={tool.name}
+              className={cn(
+                "flex items-center gap-2.5 rounded-full px-5 py-3 text-[15.5px] font-semibold text-ink transition-transform duration-300 hover:-translate-y-0.5",
+                TOOL_TONES[i % TOOL_TONES.length]
+              )}
+            >
               <ToolLogo tool={tool} className="h-[18px] w-[18px]" />
               {tool.name}
             </li>
           ))}
         </ul>
       </Container>
-    </section>
+    </Section>
   )
 }
 
-/* ─── Bénéfices et services ──────────────────────── */
-const BENEFITS: { Icon: LucideIcon; title: string; text: string }[] = [
+/* ─── Prestations : grille asymétrique de cartes pastel ─── */
+const BENEFITS = [
   {
-    Icon: FileSearch,
     title: "Moins de saisie",
     text: "Les informations reçues, bulletins, factures ou formulaires, sont extraites et reportées dans vos tableaux ou votre logiciel métier.",
+    tone: "bg-sky",
+    span: "md:col-span-4",
   },
   {
-    Icon: BellRing,
     title: "Moins de relances",
     text: "Les relances partent au bon moment, au bon interlocuteur, et continuent jusqu'à réception.",
+    tone: "bg-peach",
+    span: "md:col-span-3",
   },
   {
-    Icon: FolderCheck,
     title: "Moins de documents à rechercher",
     text: "Chaque pièce reçue est renommée et rangée dans le bon dossier. Un tableau montre ce qui manque.",
+    tone: "bg-sage",
+    span: "md:col-span-3",
   },
 ]
 
 export function Benefits() {
+  const [saisie, relances, documents] = BENEFITS
   return (
-    <Section tone="paper" aria-labelledby="benefices-heading">
+    <Section tone="cream" aria-labelledby="benefices-heading">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
-          <SectionHeading
-            id="benefices-heading"
-            eyebrow="Nos prestations"
-            title="Les tâches que nous prenons en charge"
-            text="Nous identifions les tâches répétitives, construisons des automatisations adaptées à vos outils existants, puis mesurons le temps gagné."
-          />
-          <div className="lg:pt-10" data-animate="" data-delay="100">
-            <ul className="grid gap-x-8 sm:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-6 md:gap-5">
+          {/* Ligne 1 : l'intention, puis la première promesse */}
+          <div className="flex flex-col justify-end pb-2 md:col-span-2 md:pr-4">
+            <Eyebrow>Nos prestations</Eyebrow>
+            <h2 id="benefices-heading" className="type-section mt-4 text-ink">
+              Moins de temps perdu, chaque semaine
+            </h2>
+          </div>
+          {[saisie].map((b) => (
+            <article key={b.title} className={cn("rounded-lg p-7 sm:p-10 md:col-span-4", b.tone)} data-animate="">
+              <h3 className="type-h3 max-w-[18ch] text-ink">{b.title}</h3>
+              <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.65] text-ink/75">{b.text}</p>
+            </article>
+          ))}
+          {/* Ligne 2 : deux promesses côte à côte */}
+          {[relances, documents].map((b, i) => (
+            <article key={b.title} className={cn("rounded-lg p-7 sm:p-10 md:col-span-3", b.tone)} data-animate="" data-delay={String((i + 1) * 100)}>
+              <h3 className="type-h3 max-w-[18ch] text-ink">{b.title}</h3>
+              <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.65] text-ink/75">{b.text}</p>
+            </article>
+          ))}
+          {/* Ligne 3 : la liste des prestations, et une photo */}
+          <article className="rounded-lg bg-butter p-7 sm:p-10 md:col-span-4" data-animate="" data-delay="100">
+            <h3 className="type-h3 text-ink">Les tâches que nous prenons en charge</h3>
+            <p className="mt-3 max-w-[56ch] text-[16px] leading-[1.65] text-ink/75">
+              Nous identifions les tâches répétitives, construisons des automatisations adaptées à vos outils existants, puis mesurons le temps gagné.
+            </p>
+            <ul className="mt-6 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
               {SERVICES.map((s) => (
-                <li key={s} className="flex items-start gap-3 border-b border-line py-3 text-[15px] leading-[1.5] text-ink">
+                <li key={s} className="flex items-start gap-2.5 text-[15px] leading-[1.5] text-ink">
                   <Check className="mt-[3px] h-4 w-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
                   {s}
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-[14px] text-ink-3">En complément : des sites vitrines reliés à vos automatisations, sur devis.</p>
+            <p className="mt-5 text-[14px] text-ink/75">En complément : des sites vitrines reliés à vos automatisations, sur devis.</p>
+          </article>
+          <div className="relative min-h-[280px] overflow-hidden rounded-lg md:col-span-2" data-animate="" data-delay="200">
+            <Photo
+              src="/images/maintenir.jpg"
+              alt="Une personne travaille sur son ordinateur portable à un bureau en bois"
+              ratio="absolute inset-0"
+              sizes="(min-width: 768px) 380px, 100vw"
+              className="rounded-lg"
+            />
           </div>
         </div>
-
-        <ul className="mt-12 grid gap-4 md:grid-cols-3 lg:mt-16">
-          {BENEFITS.map(({ Icon, title, text }, i) => (
-            <li key={title} data-animate="" data-delay={String(i * 100)} className="card flex flex-col bg-cream/60 p-6 sm:p-7">
-              <span className="icon-tile" aria-hidden="true">
-                <Icon className="h-5 w-5" strokeWidth={1.75} />
-              </span>
-              <span className="type-h3 mt-6 block text-ink">{title}</span>
-              <span className="mt-3 block text-[15.5px] leading-[1.65] text-ink-2">{text}</span>
-            </li>
-          ))}
-        </ul>
-
         <FiguresSection />
       </Container>
     </Section>
   )
 }
 
-/* ─── Métiers (exemples) ─────────────────────────── */
+/* ─── Métiers : rangée de cartes à faire défiler ─── */
 export function TradeRows() {
   return (
-    <Section id="exemples" aria-labelledby="exemples-heading">
+    <Section id="exemples" tone="paper" className="overflow-hidden" aria-labelledby="exemples-heading">
       <Container>
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            id="exemples-heading"
-            eyebrow="Exemples par métier"
-            title="Ce qui tourne tout seul, métier par métier"
-            text="Trois métiers où les mêmes tâches reviennent chaque semaine. Voici ce qui se déclenche tout seul, et le temps que ça représente."
-          />
-          <Link href="/metiers" className="link-arrow shrink-0 text-[15px]">
-            Tous les métiers
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+        <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16">
+          <SectionHeading id="exemples-heading" eyebrow="Exemples par métier" title="Ce qui tourne tout seul, métier par métier" />
+          <div>
+            <p className="type-lead text-ink-2">
+              Trois métiers où les mêmes tâches reviennent chaque semaine. Voici ce qui se déclenche tout seul, et le temps que ça représente.
+            </p>
+            <Link href="/metiers" className="link-arrow mt-4 text-[15px]">
+              Tous les métiers
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
-        <TradeCards />
+      </Container>
+      <TradeCards />
+    </Section>
+  )
+}
+
+/* ─── Métier mis en avant : titre, accordéon des tâches, photo dans un cadre ─── */
+export function FeaturedTrade() {
+  const trade = TRADES.find((t) => t.priority) ?? TRADES[0]
+  return (
+    <Section tone="cream" aria-labelledby="formation-heading">
+      <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <Eyebrow accent>{trade.eyebrow}</Eyebrow>
+          <h2 id="formation-heading" className="type-section mt-4 max-w-[16ch] text-ink text-balance">
+            {trade.headline}
+          </h2>
+          <p className="type-lead mt-5 max-w-[52ch] text-ink-2">{trade.intro}</p>
+          <div className="mt-8 border-t border-ink/10">
+            {trade.tasks.map((task, i) => (
+              <details key={task.title} className="faq-details group border-b border-ink/10" open={i === 0}>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4">
+                  <span className="faq-q text-[16.5px] font-semibold text-ink transition-colors">{task.title}</span>
+                  <span className="faq-icon grid h-7 w-7 shrink-0 place-items-center rounded-full border border-ink/15 text-ink-2" aria-hidden="true">
+                    <Plus className="h-3.5 w-3.5" strokeWidth={2} />
+                  </span>
+                </summary>
+                <p className="max-w-[56ch] pb-5 pr-10 text-[15.5px] leading-[1.65] text-ink-2">{task.text}</p>
+              </details>
+            ))}
+          </div>
+          <FlowLine steps={trade.flow.map((n) => n.label)} className="mt-6" />
+          <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
+            <BeforeAfterFigure trade={trade} size="lg" />
+            <Link href={trade.href} className="btn-secondary">
+              Voir la page
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+        <FramedPhoto
+          src={trade.photo.src}
+          alt={trade.photo.alt}
+          tone="butter"
+          ratio="aspect-[4/5]"
+          sizes="(min-width: 1024px) 560px, 100vw"
+          className="mx-auto w-full max-w-[560px]"
+        />
+      </Container>
+    </Section>
+  )
+}
+
+/* ─── Avant / après ─── */
+export function BeforeAfterBand() {
+  const trade = TRADES.find((t) => t.priority) ?? TRADES[0]
+  return (
+    <Section tone="paper" aria-labelledby="avant-apres-heading">
+      <Container>
+        <SectionHeading id="avant-apres-heading" eyebrow="Au quotidien" title="Votre semaine, avant et après" align="center" />
+        <div className="mx-auto mt-12 grid max-w-[1040px] gap-5 md:grid-cols-2">
+          <div className="rounded-lg bg-peach p-7 sm:p-10" data-animate="">
+            <p className="type-h3 text-ink">À la main</p>
+            <ul className="mt-6 flex flex-col gap-4">
+              {trade.before.map((item) => (
+                <li key={item} className="flex gap-3 text-[15.5px] leading-[1.6] text-ink/80">
+                  <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ink/40" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-lg bg-sage p-7 sm:p-10" data-animate="" data-delay="100">
+            <p className="type-h3 text-ink">Avec Mobem</p>
+            <ul className="mt-6 flex flex-col gap-4">
+              {trade.after.map((item) => (
+                <li key={item} className="flex gap-3 text-[15.5px] leading-[1.6] text-ink">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="type-caption mx-auto mt-5 max-w-[1040px] text-center text-ink-3">
+          Exemple d&apos;un organisme de formation. Le temps gagné se mesure chez vous, avant et après.
+        </p>
       </Container>
     </Section>
   )
@@ -181,47 +301,48 @@ export function TradeRows() {
 /* ─── Démo ────────────────────────────────────────── */
 const DEMO_NICHES = ["Organismes de formation", "Courtiers en assurance", "Cabinets comptables", "Votre cas"]
 
-/** Section démonstration : l'échange de 20 minutes et une démonstration concrète d'un flux. */
 export function DemoBand() {
   return (
-    <Section tone="sand" aria-labelledby="demo-heading">
-      <Container>
-        <SectionHeading
-          id="demo-heading"
-          eyebrow="Échange gratuit · 20 minutes"
-          title="Voyez-le tourner, avant de décider."
-          text="Un échange de 20 min, en visio, sur votre métier : nous vous montrons les relances et suivis automatisés en direct et nous répondons à vos questions."
-          align="center"
-        />
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6">
-          <BookingButton className="max-sm:w-full" />
-          <a href="#exemples" className="link-arrow min-h-[46px] text-[15px]">
-            Voir les exemples
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
-        <BookingNotice className="mx-auto max-w-[56ch] text-center" />
-        <ul className="mx-auto mt-7 flex max-w-[620px] flex-wrap justify-center gap-2" aria-label="Démos possibles">
-          {DEMO_NICHES.map((niche) => (
-            <li key={niche} className="badge bg-paper/70 text-[12.5px] text-ink">
-              {niche}
-            </li>
-          ))}
-        </ul>
-        <Photo
+    <Section tone="cream" aria-labelledby="demo-heading">
+      <Container className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <FramedPhoto
           src="/images/demo.jpg"
-          alt="Deux personnes travaillent côte à côte sur un bureau, ordinateurs portables et documents annotés"
-          ratio="aspect-[4/3] sm:aspect-[21/9]"
-          sizes="(min-width: 1200px) 1136px, 100vw"
-          className="mt-12 sm:mt-16"
+          alt="Deux personnes travaillent côte à côte, ordinateurs portables et documents annotés"
+          tone="sky"
+          ratio="aspect-[5/4]"
+          sizes="(min-width: 1024px) 600px, 100vw"
+          className="max-lg:order-2"
         />
+        <div>
+          <SectionHeading
+            id="demo-heading"
+            eyebrow="Échange gratuit · 20 minutes"
+            title="Voyez-le tourner, avant de décider."
+            text="Un échange de 20 min, en visio, sur votre métier : nous vous montrons les relances et suivis automatisés en direct et nous répondons à vos questions."
+          />
+          <ul className="mt-7 flex flex-wrap gap-2" aria-label="Démos possibles">
+            {DEMO_NICHES.map((niche, i) => (
+              <li key={niche} className={cn("rounded-full px-4 py-2 text-[14px] font-semibold text-ink", ["bg-butter", "bg-lavender", "bg-peach", "bg-sage"][i])}>
+                {niche}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+            <BookingButton className="max-sm:w-full" />
+            <a href="#exemples" className="link-arrow min-h-[48px] justify-center text-[15px]">
+              Voir les exemples
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+          <BookingNotice className="max-w-[56ch]" />
+        </div>
       </Container>
     </Section>
   )
 }
 
 /* ─── Méthode ─────────────────────────────────────── */
-export function Method({ tone = "cream" }: { tone?: "cream" | "paper" }) {
+export function Method({ tone = "paper" }: { tone?: "cream" | "paper" }) {
   return (
     <Section id="methode" tone={tone} aria-labelledby="methode-heading">
       <Container>
@@ -243,63 +364,67 @@ export function Method({ tone = "cream" }: { tone?: "cream" | "paper" }) {
   )
 }
 
-/* ─── Confiance ───────────────────────────────────── */
-export function Trust({ tone = "paper" }: { tone?: "cream" | "paper" }) {
+/* ─── Confiance : bloc aubergine ─── */
+export function Trust({ tone = "cream" }: { tone?: "cream" | "paper" }) {
   return (
-    <Section tone={tone} aria-labelledby="trust-heading">
-      <Container>
-        <SectionHeading
-          id="trust-heading"
-          eyebrow="Confiance"
-          title="Vos outils restent les vôtres."
-          text="Votre automatisation est hébergée en Europe, chez nous ou chez vous : c'est vous qui choisissez."
-        />
-        <TrustHosting />
-      </Container>
-    </Section>
+    <section className={cn("px-3 py-6 sm:px-5 lg:py-10", tone === "paper" ? "bg-paper" : "bg-cream")} aria-labelledby="trust-heading">
+      <div className="mx-auto max-w-[1360px] rounded-[32px] bg-plum py-[72px] text-white sm:py-20 lg:py-[104px]">
+        <Container>
+          <SectionHeading
+            id="trust-heading"
+            eyebrow="Confiance"
+            title="Vos outils restent les vôtres."
+            text="Votre automatisation est hébergée en Europe, chez nous ou chez vous : c'est vous qui choisissez."
+            inverted
+          />
+          <TrustHosting />
+        </Container>
+      </div>
+    </section>
   )
 }
 
 /* ─── Tarifs ──────────────────────────────────────── */
-/** Carte d'une formule. La formule d'entrée (échange découverte) porte un filet bordeaux et le bouton de réservation. */
+const PLAN_TONES: Record<Plan["icon"], string> = {
+  decouverte: "bg-butter",
+  pilote: "bg-peach",
+  pack: "bg-lavender",
+  maintenance: "bg-sage",
+}
+
+/** Carte d'une formule : en-tête pastel avec le prix, puis le détail sur fond blanc. */
 export function PlanCard({ plan, className }: { plan: Plan; className?: string }) {
   return (
-    <div
-      className={cn(
-        "card relative flex w-full flex-col p-6 transition-[border-color,box-shadow] duration-300 hover:border-line-2 hover:shadow-md sm:p-7",
-        plan.featured && "border-brand/40 shadow-md hover:border-brand/60",
-        className
-      )}
-    >
-      {plan.featured && <span className="absolute inset-x-0 top-0 h-[3px] rounded-t-md bg-brand" aria-hidden="true" />}
-      <div className="flex items-center justify-between gap-3">
-        <PricingIcon name={plan.icon} />
-        {plan.featured && <span className="badge border-brand/30 text-brand">Pour commencer</span>}
+    <div className={cn("flex w-full flex-col overflow-hidden rounded-lg bg-paper shadow-sm ring-1 ring-ink/5 transition-[translate,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-md", className)}>
+      <div className={cn("p-6 sm:p-7", PLAN_TONES[plan.icon])}>
+        <h3 className="font-sans text-[16px] font-semibold text-ink">{plan.name}</h3>
+        <p className="mt-6 whitespace-nowrap font-display text-[44px] font-[420] leading-none tracking-[-0.03em] text-ink">{plan.price}</p>
+        <p className="mt-2 text-[14px] text-ink/70">{plan.unit}</p>
       </div>
-      <h3 className="type-feature mt-6 text-ink">{plan.name}</h3>
-      <p className="mt-3 whitespace-nowrap font-display text-[34px] font-bold leading-none tracking-[-0.035em] text-ink">{plan.price}</p>
-      <p className="mt-2 text-[14px] text-ink-3">{plan.unit}</p>
-      <p className="mt-5 text-[15px] leading-[1.6] text-ink-2">{plan.text}</p>
-      <ul className="mt-6 flex flex-col gap-2.5 border-t border-line pt-5">
-        {plan.items.map((item) => (
-          <li key={item} className="flex items-start gap-2.5 text-[14px] leading-[1.5] text-ink">
-            <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
-            {item}
-          </li>
-        ))}
-      </ul>
-      <div className="mt-auto flex flex-col gap-2 pt-7">
-        {plan.featured && <BookingButton className="w-full">Réserver un échange</BookingButton>}
-        <Link href={plan.href} className={cn("w-full", plan.featured ? "btn text-ink hover:text-brand" : "btn-secondary")}>
-          Voir le détail
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        {plan.featured && <p className="mb-3 text-[13px] font-semibold text-brand">Pour commencer</p>}
+        <p className="text-[15px] leading-[1.6] text-ink-2">{plan.text}</p>
+        <ul className="mt-6 flex flex-col gap-2.5">
+          {plan.items.map((item) => (
+            <li key={item} className="flex items-start gap-2.5 text-[14.5px] leading-[1.5] text-ink">
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
+              {item}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-auto flex flex-col gap-2 pt-8">
+          {plan.featured && <BookingButton className="w-full">Réserver un échange</BookingButton>}
+          <Link href={plan.href} className={cn("w-full", plan.featured ? "btn text-ink hover:text-brand" : "btn-secondary")}>
+            Voir le détail
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </div>
   )
 }
 
-export function Pricing({ tone = "paper" }: { tone?: "cream" | "paper" }) {
+export function Pricing({ tone = "cream" }: { tone?: "cream" | "paper" }) {
   return (
     <Section id="tarifs" tone={tone} aria-labelledby="tarifs-heading">
       <Container>
@@ -310,7 +435,7 @@ export function Pricing({ tone = "paper" }: { tone?: "cream" | "paper" }) {
           text="Le premier échange est gratuit. Ensuite, un pilote sur une seule tâche permet de vérifier le gain avant d'aller plus loin."
           align="center"
         />
-        <ul className="mt-12 grid gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
           {PRICING.map((plan, i) => (
             <li key={plan.name} className="flex" data-animate="" data-delay={String(Math.min(i, 3) * 100)}>
               <PlanCard plan={plan} />
@@ -323,7 +448,7 @@ export function Pricing({ tone = "paper" }: { tone?: "cream" | "paper" }) {
         <BookingNotice className="mx-auto max-w-[56ch] text-center" />
 
         {/* Offre secondaire, volontairement discrète */}
-        <div className="mx-auto mt-10 flex max-w-[820px] flex-col items-start gap-4 rounded-md border border-dashed border-line-2 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="mx-auto mt-10 flex max-w-[820px] flex-col items-start gap-4 rounded-lg bg-sand px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:rounded-full sm:px-8 sm:py-4">
           <p className="flex items-start gap-3 text-[15px] leading-[1.55] text-ink-2 sm:items-center">
             <Globe className="mt-0.5 h-5 w-5 shrink-0 text-ink-3 sm:mt-0" strokeWidth={1.75} aria-hidden="true" />
             <span>
@@ -344,11 +469,11 @@ export function Pricing({ tone = "paper" }: { tone?: "cream" | "paper" }) {
 /* ─── Fondateur ──────────────────────────────────── */
 export function Founder() {
   return (
-    <Section id="fondateur" tone="paper" bordered aria-labelledby="fondateur-heading">
+    <Section id="fondateur" tone="paper" aria-labelledby="fondateur-heading">
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div className="relative mx-auto w-full max-w-[380px] lg:mx-0">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-sand">
+          <div className="mx-auto w-full max-w-[400px] rounded-lg bg-lavender p-5 lg:mx-0">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-sand">
               <Image
                 src={FOUNDER.photo}
                 alt={`Portrait de ${FOUNDER.name}`}
@@ -363,7 +488,7 @@ export function Founder() {
             <h2 id="fondateur-heading" className="type-section mt-4 text-ink">
               {FOUNDER.name}
             </h2>
-            <p className="mt-2 text-[16px] font-medium text-ink-2">{FOUNDER.role}</p>
+            <p className="mt-3 text-[16px] font-medium text-ink-2">{FOUNDER.role}</p>
             {FOUNDER.bio.map((p) => (
               <p key={p} className="type-lead mt-6 max-w-[56ch] text-ink-2">
                 {p}
@@ -391,7 +516,7 @@ export function Faq({
   items = FAQ,
   title = "Ce qu'on nous demande avant un premier échange",
   id = "faq",
-  tone = "cream",
+  tone = "paper",
 }: {
   items?: { question: string; answer: string }[]
   title?: string
@@ -403,9 +528,9 @@ export function Faq({
       <Container className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading id={`${id}-heading`} eyebrow="Questions fréquentes" title={title} />
-          <div className="mt-8 hidden border-t border-line pt-6 lg:block">
-            <p className="text-[15px] text-ink-2">Une autre question ?</p>
-            <ContactButton className="link-arrow mt-2 text-[15px]">
+          <div className="mt-8 hidden rounded-lg bg-lavender p-6 lg:block">
+            <p className="type-h3 text-ink">Une autre question ?</p>
+            <ContactButton className="link-arrow mt-3 text-[15px]">
               Nous écrire
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ContactButton>

@@ -65,10 +65,10 @@ export default function AProposPage() {
 
           {/* La devise du studio */}
           <Container className="mt-16 lg:mt-20">
-            <div className="relative overflow-hidden rounded-lg bg-night px-6 py-16 text-white sm:px-14 sm:py-20 lg:py-24">
+            <div className="relative overflow-hidden rounded-[32px] bg-plum px-6 py-16 text-white sm:px-14 sm:py-20 lg:py-24">
               <MobemMark className="absolute -right-10 -top-10 h-64 w-64 text-white/[0.04] sm:h-80 sm:w-80" />
               <p className="eyebrow relative text-white/55">Notre méthode</p>
-              <p className="relative mt-5 max-w-[16ch] font-display text-[36px] font-bold leading-[1.05] tracking-[-0.035em] text-balance sm:text-[56px] lg:text-[64px]">
+              <p className="type-display relative mt-5 max-w-[16ch] text-balance">
                 Diagnostiquer avant de prescrire<span className="text-brand">.</span>
               </p>
             </div>

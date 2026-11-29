@@ -209,7 +209,7 @@ export function ContactModal({ open, onClose, onBook }: { open: boolean; onClose
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 Nous écrire
               </p>
-              <h2 id="contact-title" className="mt-2 font-display text-[24px] font-bold leading-tight tracking-[-0.025em] text-ink sm:text-[28px]">
+              <h2 id="contact-title" className="mt-2 font-display text-[24px] font-[450] leading-tight tracking-[-0.025em] text-ink sm:text-[28px]">
                 {status === "sent" ? "C'est bien reçu." : STEPS[step].title}
               </h2>
               {status !== "sent" && <p className="mt-1 text-[15px] text-ink-2">{STEPS[step].hint}</p>}

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react"
 import { FIGURES } from "@/lib/automation-content"
-import { Eyebrow } from "@/components/home/primitives"
 
 /** Compte jusqu'à `to` quand l'élément entre à l'écran (valeur finale directe si moins d'animations). */
 function CountUp({ from, to, suffix = "" }: { from: number; to: number; suffix?: string }) {
@@ -40,26 +39,28 @@ function CountUp({ from, to, suffix = "" }: { from: number; to: number; suffix?:
   return (
     <span ref={ref}>
       {value}
-      {suffix && <span className="text-brand">{suffix}</span>}
+      {suffix}
     </span>
   )
 }
 
+const TONES = ["bg-lavender", "bg-peach", "bg-sky"]
+
 /** Chiffres de contexte, chacun avec sa source. */
 export function FiguresSection() {
   return (
-    <div className="mt-16 border-t border-line pt-10 lg:mt-24 lg:pt-12" aria-labelledby="figures-heading">
-      <Eyebrow id="figures-heading" accent>
+    <div className="mt-20 lg:mt-28" aria-labelledby="figures-heading">
+      <h3 id="figures-heading" className="type-h3 text-center text-ink">
         Pourquoi s&apos;y mettre maintenant
-      </Eyebrow>
-      <ul className="mt-8 grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-3">
-        {FIGURES.map((f) => (
-          <li key={f.value} className="flex flex-col bg-paper p-6 sm:p-8">
-            <p className="font-display text-[56px] font-bold leading-none tracking-[-0.045em] text-ink tabular-nums sm:text-[68px]">
+      </h3>
+      <ul className="mt-8 grid gap-4 md:grid-cols-3 md:gap-5">
+        {FIGURES.map((f, i) => (
+          <li key={f.value} className={`flex flex-col rounded-lg p-7 sm:p-9 ${TONES[i % TONES.length]}`}>
+            <p className="font-display text-[64px] font-[420] leading-none tracking-[-0.04em] text-ink tabular-nums sm:text-[80px]">
               <CountUp from={f.countFrom} to={f.countTo} suffix={f.suffix} />
             </p>
-            <p className="mt-4 max-w-[26ch] text-[16px] font-medium leading-[1.45] text-ink">{f.label}</p>
-            <p className="type-caption mt-auto pt-6 text-ink-3">Source : {f.source}</p>
+            <p className="mt-5 max-w-[26ch] text-[16px] font-medium leading-[1.45] text-ink">{f.label}</p>
+            <p className="type-caption mt-auto pt-6 text-ink/75">Source : {f.source}</p>
           </li>
         ))}
       </ul>
