@@ -76,6 +76,10 @@ export interface Trade {
   photo: { src: string; alt: string }
   /** Deux illustrations dessinées (public/illustrations) */
   illustrations: [string, string]
+  /** Contenu propre à la page métier : trois éclairages rédigés */
+  details: { title: string; text: string }[]
+  /** Ce qui reste entre les mains de l'équipe */
+  human: string
   metaTitle: string
   metaDescription: string
 }
@@ -160,6 +164,21 @@ export const TRADES: Trade[] = [
     },
     photo: { src: "/images/formation.jpg", alt: "Une salle de formation : un formateur présente devant un groupe de stagiaires" },
     illustrations: ["formation-1", "formation-2"],
+    details: [
+      {
+        title: "Ce que nous regardons en premier",
+        text: "Le parcours d'un stagiaire, de l'inscription au questionnaire à froid. Nous repérons les documents qui partent à la main, ceux qu'on recherche au moment de l'audit, et les relances qui dépendent de la mémoire de quelqu'un.",
+      },
+      {
+        title: "Avec vos outils actuels",
+        text: "Votre logiciel de gestion de formation s'il permet d'en extraire les données, sinon vos tableurs, votre messagerie et votre espace de stockage. Les modèles de convocation et d'attestation restent les vôtres : nous les remplissons, nous ne les réinventons pas.",
+      },
+      {
+        title: "Préparer un audit sans courir",
+        text: "Chaque preuve est rangée par session au moment où elle arrive, et un tableau montre ce qui manque. L'automatisation organise vos preuves ; la conformité Qualiopi reste évaluée par votre certificateur.",
+      },
+    ],
+    human: "Le contenu pédagogique, l'accueil des stagiaires, les réponses aux cas particuliers et les décisions de financement restent chez vous. L'automatisation s'occupe de ce qui se répète.",
     metaTitle: "Automatisation pour organismes de formation Qualiopi | Mobem Solutions",
     metaDescription:
       "Convocations, émargements, preuves d'audit, relances OPCO : vos tâches Qualiopi tournent toutes seules, sur vos propres outils. Échange gratuit de 20 min.",
@@ -242,6 +261,21 @@ export const TRADES: Trade[] = [
     },
     photo: { src: "/images/courtiers.jpg", alt: "Une main signe un document posé sur un bureau" },
     illustrations: ["courtier-1", "courtier-2"],
+    details: [
+      {
+        title: "Ce que nous regardons en premier",
+        text: "Le chemin d'un dossier, de la demande du client à la pièce classée. Nous repérons les échéances suivies de tête, les justificatifs réclamés plusieurs fois et les traces du devoir de conseil qu'il faut reconstituer après coup.",
+      },
+      {
+        title: "Avec vos outils actuels",
+        text: "Votre outil de gestion de cabinet quand il le permet, votre messagerie et votre stockage de documents. La liste des pièces attendues suit vos propres règles, par type de contrat.",
+      },
+      {
+        title: "Une trace qui existe déjà",
+        text: "Les recueils de besoins et les documents remis sont horodatés et archivés au moment où ils partent. Le jour où l'on vous demande ce qui a été remis, et quand, la réponse est dans le dossier.",
+      },
+    ],
+    human: "Le conseil, le choix des garanties et la relation avec vos clients restent entre vos mains. L'automatisation vous évite de chercher où en est chaque dossier.",
     metaTitle: "Automatisation pour courtiers en assurance | Mobem Solutions",
     metaDescription:
       "Collecte de pièces, relances d'échéances, traçabilité du devoir de conseil : automatisées sur vos propres outils. Échange gratuit de 20 min.",
@@ -324,6 +358,21 @@ export const TRADES: Trade[] = [
     },
     photo: { src: "/images/comptables.jpg", alt: "Factures, formulaires et calculatrice étalés sur un bureau" },
     illustrations: ["comptable-1", "comptable-2"],
+    details: [
+      {
+        title: "Ce que nous regardons en premier",
+        text: "La fin de période : qui manque, qu'est-ce qui manque, et combien de relances il a fallu. Puis la boîte mail partagée, et ce que vos collaborateurs trient chaque matin avant de commencer à produire.",
+      },
+      {
+        title: "Avec vos outils actuels",
+        text: "Votre messagerie, votre espace de stockage et vos tableaux de suivi. Les factures reçues sont renommées et classées selon vos conventions, dans les dossiers que vos collaborateurs utilisent déjà.",
+      },
+      {
+        title: "Prêt pour la facture électronique",
+        text: "Organiser dès maintenant le flux des factures reçues rend le passage à votre plateforme agréée plus simple. Les échéances exactes dépendent de la taille de vos clients et de la réglementation en vigueur.",
+      },
+    ],
+    human: "La saisie comptable, la révision et le conseil restent le cœur de votre métier. L'automatisation vous rend le temps passé à réclamer et à trier.",
     metaTitle: "Automatisation pour cabinets d'expertise comptable | Mobem Solutions",
     metaDescription:
       "Relance des pièces manquantes, tri de la boîte mail, onboarding client, factures reçues : automatisés sur vos propres outils. Échange gratuit de 20 min.",

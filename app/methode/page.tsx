@@ -119,7 +119,26 @@ export default function MethodePage() {
           </Container>
         </Section>
 
-        <Trust tone="cream" />
+        <Section tone="cream" aria-labelledby="principes-heading">
+          <Container className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <SectionHeading id="principes-heading" eyebrow="Ce que nous ne faisons pas" title="Pas d'automatisation pour le plaisir d'automatiser" />
+            <div className="flex flex-col gap-4 text-[16px] leading-[1.7] text-ink-2">
+              <p>
+                Si une tâche prend dix minutes par mois, nous vous le disons : l&apos;automatiser coûterait plus cher que de continuer à la
+                faire à la main. Le diagnostic sert aussi à écarter ce qui ne vaut pas la peine.
+              </p>
+              <p>
+                Nous ne remplaçons pas vos outils et nous ne vous enfermons pas dans un abonnement. Ce qui est installé est documenté, et
+                vous pouvez retirer nos accès à tout moment.
+              </p>
+              <p>
+                Nous ne promettons pas de chiffre avant d&apos;avoir mesuré. Les volumes affichés sur ce site sont des exemples types ; les
+                vôtres se mesurent chez vous, avant et après.
+              </p>
+            </div>
+          </Container>
+        </Section>
+        <Trust tone="paper" />
         <Section tone="paper" tight aria-labelledby="methode-tarifs">
           <Container className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>

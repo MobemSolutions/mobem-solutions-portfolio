@@ -132,6 +132,26 @@ export default async function PlanPage({ params }: { params: Promise<{ slug: str
         </Section>
 
         {/* Les autres formules */}
+        <Section tone="cream" aria-labelledby="choisir-heading">
+          <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <SectionHeading id="choisir-heading" eyebrow="Comment choisir" title="Quelle formule pour quelle situation ?" />
+            <dl className="divide-y divide-ink/10 border-y border-ink/10">
+              {[
+                ["Vous ne savez pas encore quoi automatiser", "L'échange découverte : 20 minutes pour repérer ce qui vaut la peine d'être automatisé."],
+                ["Une tâche précise vous coûte du temps chaque semaine", "Le pilote : une automatisation, mesurée avant et après, pour vérifier le gain."],
+                ["Plusieurs tâches d'un même métier s'enchaînent", "Le pack métier : les automatisations clés de votre métier, pensées ensemble."],
+                ["Tout un processus mobilise plusieurs outils et plusieurs personnes", "Le déploiement global : un processus complet, avec intégrations, tests et accompagnement."],
+                ["Vos automatisations tournent déjà", "La maintenance : surveillance, alertes et ajustements quand vos outils évoluent."],
+              ].map(([q, a]) => (
+                <div key={q} className="grid gap-2 py-5 sm:grid-cols-[1fr_1.2fr] sm:gap-8">
+                  <dt className="text-[16px] font-semibold text-ink">{q}</dt>
+                  <dd className="text-[15.5px] leading-[1.65] text-ink-2">{a}</dd>
+                </div>
+              ))}
+            </dl>
+          </Container>
+        </Section>
+
         <Section tone="paper" tight aria-labelledby="autres-formules">
           <Container>
             <Eyebrow as="h2" id="autres-formules">

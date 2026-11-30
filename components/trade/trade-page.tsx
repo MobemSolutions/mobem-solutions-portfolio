@@ -122,6 +122,24 @@ export function TradePage({ trade }: { trade: Trade }) {
           </Container>
         </Section>
 
+        <Section tone="cream" aria-labelledby="detail-heading">
+          <Container>
+            <SectionHeading id="detail-heading" eyebrow="En détail" title={`Ce que nous faisons pour les ${trade.audience.toLowerCase()}`} />
+            <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+              {trade.details.map((d) => (
+                <div key={d.title} className="border-t border-ink/10 pt-6" data-animate="">
+                  <h3 className="type-h3 text-ink">{d.title}</h3>
+                  <p className="mt-4 text-[16px] leading-[1.7] text-ink-2">{d.text}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-12 rounded-lg bg-lavender p-7 sm:p-10">
+              <p className="type-h3 text-ink">Ce qui reste entre vos mains</p>
+              <p className="mt-3 max-w-[70ch] text-[16px] leading-[1.7] text-ink/80">{trade.human}</p>
+            </div>
+          </Container>
+        </Section>
+
         <Section id="taches" aria-labelledby="taches-heading">
           <Container>
             <SectionHeading
