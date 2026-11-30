@@ -152,7 +152,7 @@ export function Benefits() {
             <p className="mt-5 text-[14px] text-ink/75">En complément : des sites vitrines reliés à vos automatisations, sur devis.</p>
           </article>
           <div className="relative min-h-[300px] overflow-hidden rounded-lg bg-peach md:col-span-2" data-animate="" data-delay="200">
-            <Illustration name="rab-1" className="absolute inset-0 m-auto aspect-auto h-full w-full" sizes="380px" />
+            <Illustration name="avant-2" className="absolute inset-0 m-auto aspect-auto h-full w-full" sizes="380px" />
           </div>
         </div>
         <FiguresSection />
@@ -233,7 +233,7 @@ export function BeforeAfterBand() {
         <SectionHeading id="avant-apres-heading" eyebrow="Au quotidien" title="Votre semaine, avant et après" align="center" />
         <div className="mx-auto mt-12 grid max-w-[1040px] gap-5 md:grid-cols-2">
           <div className="rounded-lg bg-peach p-7 sm:p-10" data-animate="">
-            <Illustration name="mesurer-2" className="mx-auto -mt-2 mb-4 w-[220px]" sizes="220px" />
+            <Illustration name="avant-1" className="mx-auto -mt-2 mb-4 w-[220px]" sizes="220px" />
             <p className="type-h3 text-ink">À la main</p>
             <ul className="mt-6 flex flex-col gap-4">
               {trade.before.map((item) => (
@@ -245,7 +245,7 @@ export function BeforeAfterBand() {
             </ul>
           </div>
           <div className="rounded-lg bg-sage p-7 sm:p-10" data-animate="" data-delay="100">
-            <Illustration name="maintenir-1" className="mx-auto -mt-2 mb-4 w-[220px]" sizes="220px" />
+            <Illustration name="apres-2" className="mx-auto -mt-2 mb-4 w-[220px]" sizes="220px" />
             <p className="type-h3 text-ink">Avec Mobem</p>
             <ul className="mt-6 flex flex-col gap-4">
               {trade.after.map((item) => (

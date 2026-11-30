@@ -152,7 +152,7 @@ export function TradePage({ trade }: { trade: Trade }) {
 
         <Section tone="paper" tight aria-labelledby="demarrage-heading">
           <Container className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-16">
-            <Illustration name="diagnostiquer-2" className="mx-auto w-full max-w-[360px]" sizes="360px" />
+            <Illustration name="automatiser-2" className="mx-auto w-full max-w-[360px]" sizes="360px" />
             <div>
               <h2 id="demarrage-heading" className="type-section text-ink">Comment on démarre</h2>
               <p className="type-lead mt-5 text-ink-2">

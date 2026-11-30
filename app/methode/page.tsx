@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 }
 
 /** Une illustration par étape */
-const STEP_ILLUS = ["diagnostiquer-1", "rab-2", "mesurer-1", "maintenir-1"]
+const STEP_ILLUS = ["diagnostiquer-1", "automatiser-1", "mesurer-1", "maintenir-1"]
 const STEP_PHOTOS = [
   { src: "/images/diagnostiquer.jpg", alt: "Prise de notes à la main pendant un échange" },
   { src: "/images/automatiser.jpg", alt: "Mains sur le clavier d'un ordinateur portable affichant un tableau" },
