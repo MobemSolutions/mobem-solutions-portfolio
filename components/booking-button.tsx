@@ -7,6 +7,7 @@ import { CircleCheck, Clock, MonitorPlay, X } from "lucide-react"
 import { InlineWidget } from "react-calendly"
 import { cn } from "@/lib/utils"
 import { BOOKING_URL } from "@/lib/automation-content"
+import { Illustration } from "@/components/ui/photo"
 
 /** Le seul rendez-vous réservable : un échange de 20 minutes, avec démo sur le métier du visiteur. */
 const BOOKING = {
@@ -58,33 +59,34 @@ export function BookingModal({ open, onClose, email }: BookingModalProps) {
       aria-labelledby="booking-modal-title"
     >
       <div className="absolute inset-0 bg-night/70 backdrop-blur-md animate-in fade-in-0 duration-300" onClick={onClose} aria-hidden="true" />
-      <div className="relative grid max-h-[94vh] w-full max-w-[1040px] overflow-hidden rounded-lg border border-line bg-paper shadow-lg animate-in fade-in-0 zoom-in-95 slide-in-from-bottom-4 duration-500 md:grid-cols-[300px_1fr]">
-        <button ref={closeRef} type="button" onClick={onClose} className="icon-control absolute right-3 top-3 z-20" aria-label="Fermer">
+      <div className="relative grid max-h-[94vh] w-full max-w-[1040px] overflow-hidden rounded-[28px] bg-cream shadow-lg animate-in fade-in-0 zoom-in-95 slide-in-from-bottom-4 duration-500 md:grid-cols-[320px_1fr]">
+        <button ref={closeRef} type="button" onClick={onClose} className="icon-control absolute right-3 top-3 z-20 rounded-full" aria-label="Fermer">
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
 
         {/* Récapitulatif : ce que la personne réserve et ce qui se passe ensuite */}
-        <aside className="flex flex-col gap-5 bg-night p-5 text-white sm:p-7">
-          <span className="eyebrow text-white/55">{booking.chip}</span>
-          <h2 id="booking-modal-title" className="font-display text-[24px] font-[450] leading-[1.15] tracking-[-0.025em]">
+        <aside className="flex flex-col gap-5 bg-butter p-5 text-ink sm:p-7">
+          <span className="w-fit rounded-full bg-paper px-3 py-1 text-[12.5px] font-semibold text-brand">{booking.chip}</span>
+          <h2 id="booking-modal-title" className="font-display text-[26px] font-[420] leading-[1.1] tracking-[-0.02em] sm:text-[30px]">
             {booking.title}
           </h2>
           <ul className="hidden flex-col gap-3 text-[15px] md:flex">
             {booking.points.map(({ Icon, text }) => (
               <li key={text} className="flex items-center gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-white/10 text-white" aria-hidden="true">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-paper text-brand" aria-hidden="true">
                   <Icon className="h-4 w-4" strokeWidth={2} />
                 </span>
                 {text}
               </li>
             ))}
           </ul>
-          <div className="mt-auto hidden border-t border-white/10 pt-5 md:block">
-            <p className="eyebrow text-white/55">Ensuite</p>
-            <ol className="mt-3 flex flex-col gap-2 text-[14px] leading-[1.5] text-white/85">
+          <Illustration name="diagnostiquer-1" className="mx-auto hidden w-[190px] md:block" sizes="190px" />
+          <div className="mt-auto hidden border-t border-ink/10 pt-5 md:block">
+            <p className="text-[14px] font-semibold text-ink">Ensuite</p>
+            <ol className="mt-3 flex flex-col gap-2 text-[14px] leading-[1.5] text-ink/80">
               {booking.next.map((step, i) => (
                 <li key={step} className="flex gap-2.5">
-                  <span className="type-data mt-[3px] text-brand-tint/80">0{i + 1}</span>
+                  <span className="font-display text-[16px] leading-[1.3] text-brand">{i + 1}</span>
                   {step}
                 </li>
               ))}
@@ -93,12 +95,12 @@ export function BookingModal({ open, onClose, email }: BookingModalProps) {
         </aside>
 
         {/* Agenda Calendly, avec un écran d'attente tant qu'il charge */}
-        <div className="relative min-h-[560px] overflow-y-auto">
+        <div className="relative min-h-[560px] overflow-y-auto bg-cream">
           <InlineWidget
             url={BOOKING_URL}
             prefill={email ? { email } : undefined}
             styles={{ height: "650px", minWidth: "300px" }}
-            pageSettings={{ hideGdprBanner: true, primaryColor: "b91e2b", textColor: "261b07" }}
+            pageSettings={{ hideGdprBanner: true, hideEventTypeDetails: true, backgroundColor: "fbf7f0", primaryColor: "b91e2b", textColor: "2b211a" }}
             iframeTitle={booking.iframeTitle}
             LoadingSpinner={CalendarLoading}
           />
@@ -112,9 +114,9 @@ export function BookingModal({ open, onClose, email }: BookingModalProps) {
 /** Écran d'attente pendant le chargement de Calendly : marque animée, message explicite, squelette d'agenda. */
 function CalendarLoading() {
   return (
-    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-8 bg-paper px-6" role="status" aria-live="polite">
+    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-8 bg-cream px-6" role="status" aria-live="polite">
       <div className="flex flex-col items-center gap-4 text-center">
-        <svg viewBox="0 0 48 48" fill="none" className="h-14 w-14 text-ink" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" className="h-14 w-14 text-brand" aria-hidden="true">
           <g stroke="currentColor" strokeWidth="5" strokeLinecap="round" opacity="0.15">
             <path d="M33 12.5L9 26.5M9 26.5L28.5 40M28.5 40L33 12.5" />
           </g>
