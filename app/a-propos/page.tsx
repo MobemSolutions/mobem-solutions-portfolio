@@ -6,8 +6,9 @@ import { Container, Section, SectionHeading, Eyebrow } from "@/components/home/p
 import { BookingButton, BookingNotice } from "@/components/booking-button"
 import { ContactButton } from "@/components/contact-form"
 import { ClosingBand } from "@/components/home/closing-band"
-import { Founder, Trust } from "@/components/home/sections"
+import { Founder } from "@/components/home/sections"
 import { MobemMark } from "@/components/ui/mobem-logo"
+import { Illustration } from "@/components/ui/photo"
 
 export const metadata: Metadata = {
   title: "À propos | Mobem Solutions",
@@ -46,6 +47,7 @@ export default function AProposPage() {
       <main id="main-content">
         <section className="bg-cream pb-16 pt-28 sm:pt-36 lg:pb-24 lg:pt-40" aria-labelledby="apropos-heading">
           <Container>
+            <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
             <div className="max-w-[860px] animate-in fade-in-0 slide-in-from-bottom-3 duration-700 fill-mode-both">
               <Eyebrow accent>À propos</Eyebrow>
               <h1 id="apropos-heading" className="type-display mt-5 max-w-[17ch] text-ink text-balance">
@@ -60,6 +62,8 @@ export default function AProposPage() {
                 <ContactButton className="btn-secondary">Nous écrire</ContactButton>
               </div>
               <BookingNotice className="max-w-[56ch]" />
+            </div>
+            <Illustration name="rab-1" className="mx-auto w-full max-w-[380px]" sizes="380px" priority />
             </div>
           </Container>
 
@@ -95,8 +99,28 @@ export default function AProposPage() {
           </Container>
         </Section>
 
+        <Section tone="cream" aria-labelledby="facon-heading">
+          <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+            <Illustration name="rab-2" className="mx-auto w-full max-w-[420px] max-lg:order-2" sizes="420px" />
+            <div>
+              <SectionHeading id="facon-heading" eyebrow="Notre façon de travailler" title="Un seul interlocuteur, du premier échange à la maintenance" />
+              <div className="mt-6 flex flex-col gap-4 text-[16px] leading-[1.7] text-ink-2">
+                <p>
+                  Mobem Solutions est une petite structure, et c&apos;est voulu. La personne qui vous écoute pendant le premier échange est celle
+                  qui construit l&apos;automatisation, la met en service, puis la surveille.
+                </p>
+                <p>
+                  Nous partons toujours de ce que vous faites déjà : vos tableurs, votre messagerie, votre logiciel métier. Pas de nouvel outil
+                  à apprendre, pas d&apos;abonnement imposé. Ce que nous livrons tourne chez vous ou dans un espace dédié en Europe, et reste
+                  documenté pour que vous gardiez la main.
+                </p>
+                <p>Nous commençons petit, par une seule tâche, et nous mesurons. Le reste se décide sur des chiffres, pas sur une promesse.</p>
+              </div>
+            </div>
+          </Container>
+        </Section>
+
         <Founder />
-        <Trust tone="cream" />
         <ClosingBand />
       </main>
       <Footer />

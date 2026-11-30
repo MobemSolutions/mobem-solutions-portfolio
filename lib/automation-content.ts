@@ -74,6 +74,8 @@ export interface Trade {
   board: TradeBoard
   /** Photo d'illustration (Unsplash, licence libre), dans public/images */
   photo: { src: string; alt: string }
+  /** Deux illustrations dessinées (public/illustrations) */
+  illustrations: [string, string]
   metaTitle: string
   metaDescription: string
 }
@@ -157,6 +159,7 @@ export const TRADES: Trade[] = [
       notice: "Preuve rangée dans « Session 14 mars »",
     },
     photo: { src: "/images/formation.jpg", alt: "Une salle de formation : un formateur présente devant un groupe de stagiaires" },
+    illustrations: ["formation-1", "formation-2"],
     metaTitle: "Automatisation pour organismes de formation Qualiopi | Mobem Solutions",
     metaDescription:
       "Convocations, émargements, preuves d'audit, relances OPCO : vos tâches Qualiopi tournent toutes seules, sur vos propres outils. Échange gratuit de 20 min.",
@@ -238,6 +241,7 @@ export const TRADES: Trade[] = [
       notice: "Dossier SARL Leroy complet",
     },
     photo: { src: "/images/courtiers.jpg", alt: "Une main signe un document posé sur un bureau" },
+    illustrations: ["courtier-1", "courtier-2"],
     metaTitle: "Automatisation pour courtiers en assurance | Mobem Solutions",
     metaDescription:
       "Collecte de pièces, relances d'échéances, traçabilité du devoir de conseil : automatisées sur vos propres outils. Échange gratuit de 20 min.",
@@ -319,6 +323,7 @@ export const TRADES: Trade[] = [
       notice: "Dossier Garnier complet",
     },
     photo: { src: "/images/comptables.jpg", alt: "Factures, formulaires et calculatrice étalés sur un bureau" },
+    illustrations: ["comptable-1", "comptable-2"],
     metaTitle: "Automatisation pour cabinets d'expertise comptable | Mobem Solutions",
     metaDescription:
       "Relance des pièces manquantes, tri de la boîte mail, onboarding client, factures reçues : automatisés sur vos propres outils. Échange gratuit de 20 min.",

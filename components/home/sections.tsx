@@ -11,7 +11,7 @@ import { MethodSteps } from "@/components/home/method-steps"
 import { FiguresSection } from "@/components/home/figures"
 import { TOOL_LOGOS, ToolLogo } from "@/components/home/tool-logos"
 import { ContactButton } from "@/components/contact-form"
-import { FramedPhoto, Photo } from "@/components/ui/photo"
+import { Illustration } from "@/components/ui/photo"
 
 /* ─── Hero ────────────────────────────────────────── */
 /** Titre centré, puis une bande de trois cadres colorés : celui du milieu au premier plan, les deux autres qui dépassent. */
@@ -49,32 +49,10 @@ export function Hero() {
       </Container>
 
       {/* Bande de cadres colorés */}
-      <div className="relative mt-16 flex items-center justify-center gap-5 pb-20 sm:mt-20 lg:gap-7 lg:pb-28" aria-hidden="true">
-        <FramedPhoto
-          src="/images/formation.jpg"
-          alt=""
-          tone="peach"
-          className="hidden w-[30vw] max-w-[420px] shrink-0 -translate-y-6 md:block"
-          ratio="aspect-[4/5]"
-          sizes="30vw"
-        />
-        <FramedPhoto
-          src="/images/hero.jpg"
-          alt=""
-          tone="lavender"
-          className="w-[86vw] max-w-[620px] shrink-0 md:w-[46vw]"
-          ratio="aspect-[4/3]"
-          sizes="(min-width: 768px) 620px, 86vw"
-          priority
-        />
-        <FramedPhoto
-          src="/images/comptables.jpg"
-          alt=""
-          tone="butter"
-          className="hidden w-[30vw] max-w-[420px] shrink-0 translate-y-8 md:block"
-          ratio="aspect-[4/5]"
-          sizes="30vw"
-        />
+      <div className="relative mt-10 flex items-end justify-center gap-2 pb-16 sm:mt-14 lg:gap-6 lg:pb-24" aria-hidden="true">
+        <Illustration name="rab-2" className="hidden w-[24vw] max-w-[320px] shrink-0 md:block" sizes="320px" />
+        <Illustration name="apres-1" className="w-[86vw] max-w-[460px] shrink-0 md:w-[36vw]" sizes="460px" priority />
+        <Illustration name="maintenir-2" className="hidden w-[24vw] max-w-[320px] shrink-0 md:block" sizes="320px" />
       </div>
     </section>
   )
@@ -173,14 +151,8 @@ export function Benefits() {
             </ul>
             <p className="mt-5 text-[14px] text-ink/75">En complément : des sites vitrines reliés à vos automatisations, sur devis.</p>
           </article>
-          <div className="relative min-h-[280px] overflow-hidden rounded-lg md:col-span-2" data-animate="" data-delay="200">
-            <Photo
-              src="/images/maintenir.jpg"
-              alt="Une personne travaille sur son ordinateur portable à un bureau en bois"
-              ratio="absolute inset-0"
-              sizes="(min-width: 768px) 380px, 100vw"
-              className="rounded-lg"
-            />
+          <div className="relative min-h-[300px] overflow-hidden rounded-lg bg-peach md:col-span-2" data-animate="" data-delay="200">
+            <Illustration name="rab-1" className="absolute inset-0 m-auto aspect-auto h-full w-full" sizes="380px" />
           </div>
         </div>
         <FiguresSection />
@@ -246,14 +218,7 @@ export function FeaturedTrade() {
             </Link>
           </div>
         </div>
-        <FramedPhoto
-          src={trade.photo.src}
-          alt={trade.photo.alt}
-          tone="butter"
-          ratio="aspect-[4/5]"
-          sizes="(min-width: 1024px) 560px, 100vw"
-          className="mx-auto w-full max-w-[560px]"
-        />
+        <Illustration name={trade.illustrations[1]} className="mx-auto w-full max-w-[540px]" />
       </Container>
     </Section>
   )
@@ -268,6 +233,7 @@ export function BeforeAfterBand() {
         <SectionHeading id="avant-apres-heading" eyebrow="Au quotidien" title="Votre semaine, avant et après" align="center" />
         <div className="mx-auto mt-12 grid max-w-[1040px] gap-5 md:grid-cols-2">
           <div className="rounded-lg bg-peach p-7 sm:p-10" data-animate="">
+            <Illustration name="mesurer-2" className="mx-auto -mt-2 mb-4 w-[220px]" sizes="220px" />
             <p className="type-h3 text-ink">À la main</p>
             <ul className="mt-6 flex flex-col gap-4">
               {trade.before.map((item) => (
@@ -279,6 +245,7 @@ export function BeforeAfterBand() {
             </ul>
           </div>
           <div className="rounded-lg bg-sage p-7 sm:p-10" data-animate="" data-delay="100">
+            <Illustration name="maintenir-1" className="mx-auto -mt-2 mb-4 w-[220px]" sizes="220px" />
             <p className="type-h3 text-ink">Avec Mobem</p>
             <ul className="mt-6 flex flex-col gap-4">
               {trade.after.map((item) => (
@@ -305,14 +272,7 @@ export function DemoBand() {
   return (
     <Section tone="cream" aria-labelledby="demo-heading">
       <Container className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-        <FramedPhoto
-          src="/images/demo.jpg"
-          alt="Deux personnes travaillent côte à côte, ordinateurs portables et documents annotés"
-          tone="sky"
-          ratio="aspect-[5/4]"
-          sizes="(min-width: 1024px) 600px, 100vw"
-          className="max-lg:order-2"
-        />
+        <Illustration name="diagnostiquer-1" alt="Deux personnes échangent autour d'une petite table, l'une prend des notes" className="mx-auto w-full max-w-[520px] max-lg:order-2" />
         <div>
           <SectionHeading
             id="demo-heading"

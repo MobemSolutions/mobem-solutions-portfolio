@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { TRADES, type Trade } from "@/lib/automation-content"
-import { Photo } from "@/components/ui/photo"
+import { Illustration } from "@/components/ui/photo"
 import { cn } from "@/lib/utils"
 
 /** Gain type d'un métier : après, au lieu d'avant. */
@@ -35,14 +35,7 @@ export function TradeCards() {
         <li key={trade.slug} className="w-[84vw] max-w-[400px] shrink-0 snap-start sm:w-[380px]">
           <Link href={trade.href} className="group flex h-full flex-col">
             <div className={cn("rounded-lg p-5", TONES[i % TONES.length])}>
-              <Photo
-                src={trade.photo.src}
-                alt={trade.photo.alt}
-                ratio="aspect-[4/3]"
-                sizes="400px"
-                className="rounded-[16px]"
-                imgClassName="transition-transform duration-700 group-hover:scale-[1.04]"
-              />
+              <Illustration name={trade.illustrations[0]} alt={trade.photo.alt} className="transition-transform duration-700 group-hover:scale-[1.04]" sizes="360px" />
             </div>
             <div className="flex flex-1 flex-col px-1 pt-5">
               <p className="text-[14px] font-semibold text-ink-3">{trade.audience}</p>

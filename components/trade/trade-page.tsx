@@ -6,9 +6,9 @@ import { Container, Section, SectionHeading, Eyebrow, FlowLine } from "@/compone
 import { FLOW_ICONS } from "@/components/automation/flow-icons"
 import { ClosingBand } from "@/components/home/closing-band"
 import { BookingButton, BookingNotice } from "@/components/booking-button"
-import { FramedPhoto } from "@/components/ui/photo"
+import { Illustration } from "@/components/ui/photo"
 import { BeforeAfterFigure } from "@/components/home/trade-cards"
-import { Method, Trust, ToolsStrip, Faq } from "@/components/home/sections"
+import { Trust, ToolsStrip, Faq } from "@/components/home/sections"
 import { FAQ, TRADES, type Trade } from "@/lib/automation-content"
 
 export function TradePage({ trade }: { trade: Trade }) {
@@ -76,15 +76,7 @@ export function TradePage({ trade }: { trade: Trade }) {
               <p className="mt-5 type-meta text-ink-2">20 min en visio · Gratuit et sans engagement</p>
               <BookingNotice className="max-w-[56ch]" />
             </div>
-            <FramedPhoto
-                  tone="butter"
-              src={trade.photo.src}
-              alt={trade.photo.alt}
-              ratio="aspect-[4/3] lg:aspect-[4/5]"
-              sizes="(min-width: 1024px) 560px, 100vw"
-              priority
-              className="animate-in fade-in-0 duration-1000 fill-mode-both delay-150"
-            />
+            <Illustration name={trade.illustrations[0]} alt={trade.photo.alt} priority className="mx-auto w-full max-w-[560px] animate-in fade-in-0 duration-1000 fill-mode-both delay-150" />
           </Container>
         </section>
 
@@ -138,6 +130,7 @@ export function TradePage({ trade }: { trade: Trade }) {
               title="Les tâches qui reviennent chaque semaine"
               text="Nous partons de vos mots et de vos outils. Chaque tâche est reliée à ce que vous utilisez déjà, puis mesurée."
             />
+            <Illustration name={trade.illustrations[1]} className="mx-auto mt-10 w-full max-w-[380px]" sizes="380px" />
             <ul className="mt-12 grid gap-4 sm:grid-cols-2">
               {trade.tasks.map((task, i) => {
                 const Icon = FLOW_ICONS[task.icon]
@@ -157,7 +150,22 @@ export function TradePage({ trade }: { trade: Trade }) {
           </Container>
         </Section>
 
-        <Method tone="paper" />
+        <Section tone="paper" tight aria-labelledby="demarrage-heading">
+          <Container className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-16">
+            <Illustration name="diagnostiquer-2" className="mx-auto w-full max-w-[360px]" sizes="360px" />
+            <div>
+              <h2 id="demarrage-heading" className="type-section text-ink">Comment on démarre</h2>
+              <p className="type-lead mt-5 text-ink-2">
+                Un échange de 20 minutes en visio : vous décrivez une semaine type, nous vous montrons l&apos;automatisation adaptée à
+                votre métier. Si un gain se dessine, nous commençons par un pilote sur une seule tâche, mesuré avant et après.
+              </p>
+              <Link href="/methode" className="link-arrow mt-6 text-[15px]">
+                La méthode en détail
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </Container>
+        </Section>
         <Trust tone="cream" />
         <Faq id="trade-faq" tone="paper" title="Vos questions, avant un premier échange" items={[...trade.faq, ...FAQ.slice(0, 3)]} />
 

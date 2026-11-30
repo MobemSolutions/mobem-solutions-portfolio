@@ -50,3 +50,12 @@ export function FramedPhoto({
     </div>
   )
 }
+
+/** Illustration dessinée (public/illustrations) : fond blanc fondu dans la couleur de la section (multiply). */
+export function Illustration({ name, alt = "", className, sizes = "(min-width: 1024px) 480px, 90vw", priority }: { name: string; alt?: string; className?: string; sizes?: string; priority?: boolean }) {
+  return (
+    <div className={cn("relative aspect-square mix-blend-multiply", className)}>
+      <Image src={`/illustrations/${name}.webp`} alt={alt} fill sizes={sizes} priority={priority} className="object-contain mix-blend-multiply" />
+    </div>
+  )
+}

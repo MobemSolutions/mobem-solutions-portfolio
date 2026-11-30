@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { ArrowLeft, ArrowRight, Check, Loader2, Mail, X, Info } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { SentIllustration } from "@/components/ui/sent-illustration"
+import { RandomIllustration } from "@/components/ui/random-illustration"
+
+const SENT = ["envoye-1", "envoye-2"]
 import { BookingModal, BookingNotice } from "@/components/booking-button"
 import {
   HOURS,
@@ -241,7 +243,7 @@ export function ContactModal({ open, onClose, onBook }: { open: boolean; onClose
         <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-8">
           {status === "sent" ? (
             <div className="flex flex-col items-center py-2 text-center">
-              <SentIllustration className="h-36 w-44 animate-in fade-in-0 zoom-in-90 duration-700" />
+              <RandomIllustration names={SENT} className="w-44 animate-in fade-in-0 zoom-in-90 duration-700" />
               <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.65] text-ink-2">
                 Nous étudions vos réponses et revenons vers vous <strong className="text-ink">sous 24 heures ouvrées</strong>.
                 Un e-mail de confirmation vient de partir à <strong className="text-ink">{data.email}</strong>.

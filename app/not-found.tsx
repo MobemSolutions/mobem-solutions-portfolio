@@ -4,6 +4,9 @@ import { ArrowRight } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Container, Eyebrow } from "@/components/home/primitives"
+import { RandomIllustration } from "@/components/ui/random-illustration"
+
+const LOST = ["404-1", "404-2", "404-3", "404-4"]
 
 export const metadata: Metadata = {
   title: "Page introuvable | Mobem Solutions",
@@ -23,6 +26,7 @@ export default function NotFound() {
       <Header />
       <main id="main-content" className="bg-cream pb-24 pt-32 sm:pt-40">
         <Container className="flex flex-col items-center text-center">
+          <RandomIllustration names={LOST} className="mb-6 w-[240px] sm:w-[300px]" />
           <Eyebrow accent>Erreur 404</Eyebrow>
           <h1 className="type-display mt-5 max-w-[18ch] text-ink text-balance">Cette page n&apos;existe pas, ou plus.</h1>
           <p className="type-lead mt-6 max-w-[56ch] text-ink-2">

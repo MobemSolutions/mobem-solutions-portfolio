@@ -2,11 +2,12 @@ import type { Metadata } from "next"
 import { ArrowRight } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
+import Link from "next/link"
 import { Container, Section, SectionHeading, Eyebrow } from "@/components/home/primitives"
 import { ClosingBand } from "@/components/home/closing-band"
 import { BookingButton, BookingNotice } from "@/components/booking-button"
-import { FramedPhoto } from "@/components/ui/photo"
-import { Trust, Pricing, Faq } from "@/components/home/sections"
+import { Illustration } from "@/components/ui/photo"
+import { Trust, Faq } from "@/components/home/sections"
 import { FAQ, METHOD_STEPS } from "@/lib/automation-content"
 
 export const metadata: Metadata = {
@@ -21,7 +22,8 @@ export const metadata: Metadata = {
   },
 }
 
-/** Une photo par étape (Unsplash, licence libre) */
+/** Une illustration par étape */
+const STEP_ILLUS = ["diagnostiquer-1", "rab-2", "mesurer-1", "maintenir-1"]
 const STEP_PHOTOS = [
   { src: "/images/diagnostiquer.jpg", alt: "Prise de notes à la main pendant un échange" },
   { src: "/images/automatiser.jpg", alt: "Mains sur le clavier d'un ordinateur portable affichant un tableau" },
@@ -76,15 +78,7 @@ export default function MethodePage() {
                 <BookingNotice className="max-w-[56ch]" />
               </div>
             </div>
-            <FramedPhoto
-                  tone="lavender"
-              src="/images/echange.jpg"
-              alt="Deux personnes échangent autour d'une table, un ordinateur portable ouvert devant elles"
-              ratio="aspect-[4/3] sm:aspect-[21/9]"
-              sizes="(min-width: 1200px) 1136px, 100vw"
-              priority
-              className="mt-14"
-            />
+            <Illustration name="diagnostiquer-2" className="mx-auto mt-10 w-full max-w-[420px]" sizes="420px" priority />
           </Container>
         </section>
 
@@ -116,14 +110,7 @@ export default function MethodePage() {
                           </div>
                         </dl>
                       </div>
-                      <FramedPhoto
-                  tone={(["butter", "peach", "lavender", "sage"] as const)[i]}
-                        src={STEP_PHOTOS[i].src}
-                        alt={STEP_PHOTOS[i].alt}
-                        ratio="aspect-[4/3]"
-                        sizes="(min-width: 1024px) 440px, 100vw"
-                        className="lg:mt-10"
-                      />
+                      <Illustration name={STEP_ILLUS[i]} className="mx-auto w-full max-w-[340px] lg:mt-4" sizes="340px" />
                     </div>
                   </li>
                 )
@@ -133,7 +120,15 @@ export default function MethodePage() {
         </Section>
 
         <Trust tone="cream" />
-        <Pricing tone="paper" />
+        <Section tone="paper" tight aria-labelledby="methode-tarifs">
+          <Container className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 id="methode-tarifs" className="type-h3 text-ink">Combien ça coûte ?</h2>
+              <p className="mt-2 max-w-[60ch] text-[15.5px] text-ink-2">Le premier échange est gratuit, le pilote démarre dès 1 080 €. Toutes les formules sont détaillées sur la page d&apos;accueil.</p>
+            </div>
+            <Link href="/#tarifs" className="btn-secondary shrink-0">Voir les tarifs</Link>
+          </Container>
+        </Section>
         <Faq id="methode-faq" title="Avant de se lancer" items={FAQ} />
         <ClosingBand />
       </main>

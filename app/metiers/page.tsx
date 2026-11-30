@@ -5,7 +5,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Container, Section, SectionHeading, Eyebrow, FlowLine } from "@/components/home/primitives"
 import { ClosingBand } from "@/components/home/closing-band"
-import { FramedPhoto } from "@/components/ui/photo"
+import { Illustration } from "@/components/ui/photo"
 import { BeforeAfterFigure } from "@/components/home/trade-cards"
 import { TRADES } from "@/lib/automation-content"
 import { cn } from "@/lib/utils"
@@ -68,14 +68,7 @@ export default function MetiersPage() {
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
-                <FramedPhoto
-                  tone={(["butter", "lavender", "peach"] as const)[i % 3]}
-                  src={trade.photo.src}
-                  alt={trade.photo.alt}
-                  ratio="aspect-[4/3]"
-                  sizes="(min-width: 1024px) 520px, 100vw"
-                  className={cn("self-center", i % 2 === 1 && "lg:order-1")}
-                />
+                <Illustration name={trade.illustrations[i % 2]} alt={trade.photo.alt} className={cn("mx-auto w-full max-w-[460px] self-center", i % 2 === 1 && "lg:order-1")} sizes="460px" />
               </article>
             ))}
 
