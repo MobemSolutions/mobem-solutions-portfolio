@@ -89,7 +89,7 @@ const SECTIONS: LegalSection[] = [
       <LegalTable
         head={["Finalité", "Base légale"]}
         rows={[
-          ["Répondre à vos demandes, organiser et réaliser le diagnostic", "Mesures précontractuelles et intérêt légitime"],
+          ["Répondre à vos demandes, organiser et réaliser l’échange découverte", "Mesures précontractuelles et intérêt légitime"],
           ["Exécuter les missions, facturer, assurer le suivi", "Exécution du contrat"],
           ["Prospection commerciale auprès de professionnels", "Intérêt légitime"],
           ["Mesurer l’audience du site de façon anonyme", "Intérêt légitime"],
@@ -236,7 +236,7 @@ export default function ConfidentialitePage() {
       current="/confidentialite"
       title="Politique de confidentialité"
       intro={<p>Quelles données nous traitons, pourquoi, combien de temps, et comment exercer vos droits.</p>}
-      updated="Dernière mise à jour : 26 octobre 2026"
+      updated="Dernière mise à jour : 30 novembre 2026"
       sections={SECTIONS}
     />
   )

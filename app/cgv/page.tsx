@@ -5,7 +5,7 @@ import { LegalLayout, LegalList, type LegalSection } from "@/components/legal/le
 export const metadata: Metadata = {
   title: "Conditions générales de vente | Mobem Solutions",
   description:
-    "CGV de Mobem Solutions : diagnostic, pilote, pack métier, maintenance et hébergement des automatisations pour les clients professionnels.",
+    "CGV de Mobem Solutions : échange découverte, pilote, pack métier, déploiement global, maintenance et hébergement des automatisations pour les clients professionnels.",
   alternates: { canonical: "https://mobem-solutions.com/cgv" },
 }
 
@@ -45,13 +45,17 @@ const SECTIONS: LegalSection[] = [
         <LegalList
           items={[
             <>
-              <strong>Diagnostic</strong> : échange gratuit d’environ 45 minutes, sans engagement.
+              <strong>Échange découverte</strong> : échange gratuit de 20 minutes en visio, sans engagement.
             </>,
             <>
               <strong>Pilote</strong> : mise en place d’une automatisation sur une tâche, avec mesure avant et après.
             </>,
             <>
               <strong>Pack métier</strong> : plusieurs automatisations reliées couvrant un processus métier.
+            </>,
+            <>
+              <strong>Déploiement global</strong> : transformation d’un processus métier complet, avec plusieurs flux interconnectés,
+              intégrations, documentation, tests et accompagnement au déploiement.
             </>,
             <>
               <strong>Maintenance</strong> : abonnement mensuel de surveillance, correction et ajustement des automatisations
@@ -89,8 +93,9 @@ const SECTIONS: LegalSection[] = [
           maintenance, jusqu’à la date anniversaire suivante.
         </p>
         <p>
-          <strong>Échéancier du pilote et du pack métier.</strong> Un acompte de 50 % à la commande, puis le solde de 50 % à la
-          mise en service. Pour le pack métier, la mise en service s’entend de la dernière automatisation prévue au devis.
+          <strong>Échéancier du pilote, du pack métier et du déploiement global.</strong> Un acompte de 50 % à la commande, puis le
+          solde de 50 % à la mise en service. Pour le pack métier et le déploiement global, la mise en service s’entend de la
+          dernière automatisation prévue au devis.
         </p>
         <p>
           <strong>Maintenance.</strong> Facturée mensuellement, d’avance.
@@ -339,8 +344,8 @@ export default function CgvPage() {
     <LegalLayout
       current="/cgv"
       title="Conditions générales de vente"
-      intro={<p>Comment se déroulent nos missions d’automatisation, du diagnostic gratuit à la maintenance.</p>}
-      updated="En vigueur au 26 octobre 2026"
+      intro={<p>Comment se déroulent nos missions d’automatisation, de l’échange découverte à la maintenance.</p>}
+      updated="En vigueur au 30 novembre 2026"
       sections={SECTIONS}
     />
   )

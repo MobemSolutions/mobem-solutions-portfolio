@@ -608,7 +608,7 @@ export const PRICING: Plan[] = [
     name: "Déploiement global",
     icon: "premium",
     premium: true,
-    price: "7 000 €",
+    price: "dès 7 000 €",
     unit: "un processus complet",
     text: "Non plus une automatisation isolée, mais la transformation d'un processus métier complet : plusieurs flux reliés entre eux, de bout en bout.",
     items: [
