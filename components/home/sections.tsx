@@ -19,12 +19,7 @@ export function Hero() {
   return (
     <section id="hero" className="relative overflow-hidden bg-cream pt-32 sm:pt-40" aria-labelledby="hero-heading">
       <Container className="flex flex-col items-center text-center">
-        <p className="inline-flex max-w-full items-center gap-2.5 rounded-full bg-butter py-1.5 pl-1.5 pr-4 text-[13.5px] font-medium text-ink animate-in fade-in-0 duration-700">
-          <span className="rounded-full bg-paper px-2.5 py-0.5 text-[12px] font-semibold text-brand">Nouveau</span>
-          <span className="truncate sm:hidden">Facture électronique 2027</span>
-          <span className="truncate max-sm:hidden">Facture électronique : nous préparons vos flux pour 2027</span>
-        </p>
-        <h1 id="hero-heading" className="type-display mt-8 max-w-[15ch] text-ink text-balance animate-in fade-in-0 slide-in-from-bottom-2 duration-700">
+        <h1 id="hero-heading" className="type-display max-w-[15ch] text-ink text-balance animate-in fade-in-0 slide-in-from-bottom-2 duration-700">
           Vos tâches administratives tournent toutes seules.
         </h1>
         <p className="type-lead mt-7 max-w-[56ch] text-ink-2">

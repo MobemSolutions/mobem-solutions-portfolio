@@ -101,21 +101,21 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300",
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300",
         isScrolled || isMobileMenuOpen
-          ? "border-line bg-cream/90 shadow-[0_1px_0_rgba(38,27,7,0.02)] backdrop-blur-md"
-          : "border-transparent bg-cream/0"
+          ? "bg-cream/85 shadow-[0_10px_30px_-24px_rgba(43,33,26,0.35)] backdrop-blur-md"
+          : "bg-cream/0"
       )}
       role="banner"
     >
       <nav className="mx-auto max-w-[1200px] px-5 sm:px-8" aria-label="Navigation principale">
-        <div className={cn("flex items-center justify-between gap-6 transition-[height] duration-300", isScrolled ? "h-16" : "h-[72px]")}>
+        <div className={cn("flex items-center justify-between gap-6 transition-[height] duration-300", isScrolled ? "h-[68px]" : "h-20")}>
           <Link href="/" className="flex shrink-0 items-center text-ink" aria-label="Mobem Solutions, retour à l'accueil">
             <MobemLogo />
           </Link>
 
           {/* Desktop */}
-          <div className="hidden lg:flex lg:items-center lg:gap-8">
+          <div className="hidden rounded-full bg-paper/80 p-1.5 shadow-[0_1px_2px_rgba(43,33,26,0.06)] ring-1 ring-ink/5 lg:flex lg:items-center lg:gap-1">
             {navigation.map((item) =>
               item.children ? (
                 <div key={item.name} ref={tradesRef} className="relative">
@@ -125,8 +125,8 @@ export function Header() {
                     aria-expanded={isTradesOpen}
                     aria-controls="trades-menu"
                     className={cn(
-                      "link-underline inline-flex items-center gap-1 py-1.5 type-nav transition-colors hover:text-ink",
-                      isTradesOpen || isActive(item.href) ? "text-ink" : "text-ink-2"
+                      "inline-flex items-center gap-1 rounded-full px-4 py-2 type-nav transition-colors hover:bg-sand hover:text-ink",
+                      isTradesOpen || isActive(item.href) ? "bg-butter text-ink hover:bg-butter" : "text-ink-2"
                     )}
                     aria-current={isActive(item.href) ? "page" : undefined}
                   >
@@ -136,19 +136,20 @@ export function Header() {
                   {isTradesOpen && (
                     <div
                       id="trades-menu"
-                      className="absolute left-1/2 top-[calc(100%+18px)] w-[420px] -translate-x-1/2 overflow-hidden rounded-md border border-line bg-paper shadow-lg animate-in fade-in-0 slide-in-from-top-1 duration-200"
+                      className="absolute left-1/2 top-[calc(100%+16px)] w-[440px] -translate-x-1/2 overflow-hidden rounded-[24px] bg-paper p-2 shadow-lg ring-1 ring-ink/5 animate-in fade-in-0 slide-in-from-top-1 duration-200"
                     >
-                      <ul className="p-2">
-                        {item.children.map((trade) => (
+                      <ul>
+                        {item.children.map((trade, ti) => (
                           <li key={trade.href}>
                             <Link
                               href={trade.href}
-                              className="group flex items-start justify-between gap-4 rounded-sm px-4 py-3.5 transition-colors hover:bg-cream"
+                              className="group flex items-start gap-4 rounded-[18px] px-3 py-3 transition-colors hover:bg-cream"
                             >
-                              <span>
+                              <span className={cn("mt-0.5 h-9 w-9 shrink-0 rounded-full", ["bg-butter", "bg-lavender", "bg-peach"][ti % 3])} aria-hidden="true" />
+                              <span className="flex-1">
                                 <span className="flex items-center gap-2 text-[15px] font-semibold text-ink">
                                   {trade.navLabel}
-                                  {trade.priority && <span className="badge !px-1.5 !py-0.5 !text-[10.5px] text-brand">Priorité</span>}
+                                  {trade.priority && <span className="rounded-full bg-brand-tint px-2 py-0.5 text-[11px] font-semibold text-brand">Priorité</span>}
                                 </span>
                                 <span className="mt-1 block text-[13.5px] leading-[1.45] text-ink-2">{trade.menuText}</span>
                               </span>
@@ -159,7 +160,7 @@ export function Header() {
                       </ul>
                       <Link
                         href={item.href}
-                        className="flex items-center justify-between border-t border-line bg-cream px-6 py-3 type-meta text-ink-2 transition-colors hover:text-ink"
+                        className="mt-1 flex items-center justify-between rounded-[18px] bg-sand px-4 py-3 type-meta text-ink-2 transition-colors hover:text-ink"
                       >
                         Tous les métiers, et les TPE-PME de 2 à 50 personnes
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -173,7 +174,10 @@ export function Header() {
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={cn("link-underline py-1.5 type-nav transition-colors hover:text-ink", isActive(item.href) ? "text-ink" : "text-ink-2")}
+                  className={cn(
+                    "rounded-full px-4 py-2 type-nav transition-colors hover:bg-sand hover:text-ink",
+                    isActive(item.href) ? "bg-butter text-ink hover:bg-butter" : "text-ink-2"
+                  )}
                 >
                   {item.name}
                 </Link>
@@ -182,7 +186,7 @@ export function Header() {
           </div>
 
           <div className="hidden lg:flex lg:items-center lg:gap-5">
-            <ContactButton className="link-underline type-nav text-ink">Nous écrire</ContactButton>
+            <ContactButton className="type-nav rounded-full px-3 py-2 text-ink transition-colors hover:text-brand">Nous écrire</ContactButton>
             <BookingButton className="btn-sm">Réserver un échange</BookingButton>
           </div>
 
@@ -195,7 +199,7 @@ export function Header() {
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu"
               aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-              className="icon-control"
+              className="icon-control rounded-full border-0 bg-paper shadow-[0_1px_2px_rgba(43,33,26,0.08)]"
             >
               {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -207,12 +211,12 @@ export function Header() {
       <div
         id="mobile-menu"
         hidden={!isMobileMenuOpen}
-        className="h-[calc(100dvh-64px)] overflow-y-auto border-t border-line bg-cream lg:hidden"
+        className="h-[calc(100dvh-68px)] overflow-y-auto bg-cream lg:hidden"
       >
         <div className="mx-auto flex min-h-full max-w-[1200px] flex-col px-5 pb-8 pt-4 animate-in fade-in-0 slide-in-from-top-2 duration-300 sm:px-8">
           <ul className="flex flex-col">
             {navigation.map((item) => (
-              <li key={item.name} className="border-b border-line">
+              <li key={item.name} className="border-b border-ink/10">
                 <Link
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
