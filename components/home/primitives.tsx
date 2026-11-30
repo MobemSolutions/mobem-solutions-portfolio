@@ -138,17 +138,26 @@ export function Eyebrow({
   )
 }
 
-/** Enchaînement d'étapes d'un processus, en texte : « Inscription → Convocation → … ». */
+/** Enchaînement d'étapes d'un processus : pastilles numérotées, la flèche reste accrochée à l'étape précédente. */
+const FLOW_TONES = ["bg-butter", "bg-peach", "bg-lavender", "bg-sage", "bg-sky"]
+
 export function FlowLine({ steps, className }: { steps: string[]; className?: string }) {
   return (
-    <p className={cn("flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] font-medium text-ink-2", className)}>
+    <ol className={cn("flex flex-wrap items-center gap-y-2.5", className)} aria-label={steps.join(", puis ")}>
       {steps.map((s, i) => (
-        <span key={s} className="inline-flex items-center gap-2">
-          {i > 0 && <span className="text-ink-4" aria-hidden="true">→</span>}
-          {s}
-        </span>
+        <li key={s} className="flex items-center">
+          <span className={cn("inline-flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3.5 text-[13.5px] font-semibold text-ink", FLOW_TONES[i % FLOW_TONES.length])}>
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-paper text-[12px] font-bold text-brand">{i + 1}</span>
+            {s}
+          </span>
+          {i < steps.length - 1 && (
+            <svg viewBox="0 0 20 10" className="mx-1.5 h-2.5 w-5 text-ink/35" aria-hidden="true">
+              <path d="M1 5h16m-4-4 4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          )}
+        </li>
       ))}
-    </p>
+    </ol>
   )
 }
 
