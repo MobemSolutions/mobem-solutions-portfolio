@@ -503,7 +503,7 @@ export function Founder() {
                 <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {FOUNDER.email}
               </a>
-              <a href={FOUNDER.linkedin} target="_blank" rel="noopener noreferrer" className="btn-secondary max-sm:w-full" aria-label={`LinkedIn de ${FOUNDER.name}`}>
+              <a href={FOUNDER.linkedin} target="_blank" rel="noopener noreferrer" className="btn-secondary max-sm:w-full" aria-label="LinkedIn de Mobem Solutions">
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
                 LinkedIn
               </a>

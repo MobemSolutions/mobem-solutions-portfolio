@@ -77,7 +77,7 @@ export function Footer() {
             <a href="mailto:contact@mobem-solutions.com" className={LINK}>
               contact@mobem-solutions.com
             </a>
-            <a href="https://www.linkedin.com/in/mobem-solutions-136816404/" target="_blank" rel="noopener noreferrer" className={`${LINK} inline-flex items-center gap-1`}>
+            <a href="https://www.linkedin.com/company/mobem-solutions" target="_blank" rel="noopener noreferrer" className={`${LINK} inline-flex items-center gap-1`}>
               LinkedIn <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
             <span className={`${HEAD} mt-5`}>Légal</span>

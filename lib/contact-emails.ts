@@ -50,7 +50,7 @@ function layout(inner: string, preheader: string, footnote = "Vous recevez cet e
         &nbsp;·&nbsp;
         <a href="mailto:${MOBEM_EMAIL}" style="color:${C.ink};text-decoration:none">${MOBEM_EMAIL}</a>
         &nbsp;·&nbsp;
-        <a href="https://www.linkedin.com/in/mobem-solutions-136816404/" style="color:${C.ink};text-decoration:none">LinkedIn</a>
+        <a href="https://www.linkedin.com/company/mobem-solutions" style="color:${C.ink};text-decoration:none">LinkedIn</a>
         <br />Vos outils restent les vôtres. Hébergé en Europe, chez nous ou chez vous.
         <br />${footnote}
       </td></tr></tbody></table>
