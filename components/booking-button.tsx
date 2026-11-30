@@ -116,13 +116,18 @@ function CalendarLoading() {
   return (
     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-8 bg-cream px-6" role="status" aria-live="polite">
       <div className="flex flex-col items-center gap-4 text-center">
-        <svg viewBox="0 0 48 48" fill="none" className="h-14 w-14 text-brand" aria-hidden="true">
-          <g stroke="currentColor" strokeWidth="5" strokeLinecap="round" opacity="0.15">
-            <path d="M33 12.5L9 26.5M9 26.5L28.5 40M28.5 40L33 12.5" />
+        {/* Le trombone Mobem se dessine trait par trait, en boucle */}
+        <svg viewBox="8 6 54 52" fill="none" className="h-14 w-14" aria-hidden="true">
+          <g strokeWidth="8.5" strokeLinecap="round" stroke="#e8dfd2">
+            <path d="M14 50V22a8 8 0 0 1 16 0v22" />
+            <path d="M30 44a5 5 0 0 0 10 0V20" />
+            <path d="M40 20a8 8 0 0 1 16 0v30" />
           </g>
-          <circle className="loading-node" cx="33" cy="12.5" r="9" fill="currentColor" />
-          <circle className="loading-node [animation-delay:200ms]" cx="9" cy="26.5" r="6.5" fill="currentColor" />
-          <circle className="loading-node [animation-delay:400ms]" cx="28.5" cy="40" r="6.5" fill="currentColor" />
+          <g strokeWidth="8.5" strokeLinecap="round">
+            <path className="loading-draw" pathLength="1" d="M14 50V22a8 8 0 0 1 16 0v22" stroke="#e9b99f" />
+            <path className="loading-draw [animation-delay:350ms]" pathLength="1" d="M30 44a5 5 0 0 0 10 0V20" stroke="#c7bdf0" />
+            <path className="loading-draw [animation-delay:700ms]" pathLength="1" d="M40 20a8 8 0 0 1 16 0v30" stroke="#b91e2b" />
+          </g>
         </svg>
         <div>
           <p className="font-display text-[17px] font-[450] text-ink">Chargement de l&apos;agenda…</p>

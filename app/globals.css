@@ -480,8 +480,9 @@ a:hover .logo-mark { transform: rotate(-10deg); }
 .card-link:hover .photo-zoom { transform: scale(1.03); }
 
 /* ─── Chargement de l'agenda ─────────────────────────── */
-@keyframes loading-node { 0%, 100% { opacity: 0.25; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1); } }
-.loading-node { transform-box: fill-box; transform-origin: center; animation: loading-node 1.4s cubic-bezier(.65,0,.35,1) infinite; }
+@keyframes loading-draw { 0% { stroke-dashoffset: 1; } 35%, 75% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+.loading-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: loading-draw 2.1s cubic-bezier(.65,0,.35,1) infinite; }
+@media (prefers-reduced-motion: reduce) { .loading-draw { animation: none; stroke-dashoffset: 0; } }
 @keyframes loading-shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
 .loading-shimmer {
   background: linear-gradient(90deg, #f1ece6 25%, #e7e0d8 50%, #f1ece6 75%);
