@@ -10,7 +10,7 @@ export function MobemMark({ className }: { className?: string }) {
 }
 
 /**
- * Logo complet : le trombone pêche, lavande et bordeaux tient lieu de « m », suivi de « obem » en Fraunces (texte vectorisé).
+ * Logo complet : le trombone pêche, lavande et bordeaux suivi de « mobem » en Fraunces (texte vectorisé).
  * `tone="creme"` pour les fonds sombres. Fichiers sources : brand-kit/ et public/brand/.
  */
 export function MobemLogo({ className, tone = "couleur" }: { className?: string; tone?: "couleur" | "creme" }) {

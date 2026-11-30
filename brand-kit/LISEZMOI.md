@@ -1,6 +1,6 @@
 # Kit de marque Mobem
 
-Logo retenu : le trombone pêche · lavande · bordeaux tient lieu de « m » (à la hauteur du « b », posé sur la même ligne), suivi de « obem » en Fraunces (texte vectorisé, aucune police à installer). La version verticale associe le symbole et le mot « mobem » complet.
+Logo retenu : le symbole trombone pêche · lavande · bordeaux (à la hauteur du « b », posé sur la même ligne), suivi de « mobem » en Fraunces (texte vectorisé, aucune police à installer).
 
 ## Quel fichier pour quel usage
 
