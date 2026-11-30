@@ -111,7 +111,7 @@ export function Header() {
       <nav className="mx-auto max-w-[1200px] px-5 sm:px-8" aria-label="Navigation principale">
         <div className={cn("flex items-center justify-between gap-6 transition-[height] duration-300", isScrolled ? "h-[68px]" : "h-20")}>
           <Link href="/" className="flex shrink-0 items-center text-ink" aria-label="Mobem Solutions, retour à l'accueil">
-            <MobemLogo className="h-6 sm:h-[26px]" />
+            <MobemLogo className="h-[18px] sm:h-[26px]" />
           </Link>
 
           {/* Desktop */}
