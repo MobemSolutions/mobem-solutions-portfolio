@@ -1,28 +1,27 @@
 import { cn } from "@/lib/utils"
 
-/** Marque Mobem : trois nœuds reliés. Hérite de la couleur du texte (currentColor). */
+/** Symbole Mobem : le « m » trombone. Monochrome, hérite de la couleur du texte (currentColor). */
 export function MobemMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" className={cn("shrink-0", className)}>
-      <g stroke="currentColor" strokeWidth="5" strokeLinecap="round">
-        <path d="M33 12.5L9 26.5M9 26.5L28.5 40M28.5 40L33 12.5" />
-      </g>
-      <circle cx="33" cy="12.5" r="9" fill="currentColor" />
-      <circle cx="9" cy="26.5" r="6.5" fill="currentColor" />
-      <circle cx="28.5" cy="40" r="6.5" fill="currentColor" />
+    <svg viewBox="8 6 54 52" fill="none" aria-hidden="true" className={cn("shrink-0", className)}>
+      <path d="M14 50V22a8 8 0 0 1 16 0v22a5 5 0 0 0 10 0V20a8 8 0 0 1 16 0v30" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
 
-/** Logo complet : marque bordeaux + « Mobem / Solutions » sur deux lignes. */
-export function MobemLogo({ className }: { className?: string }) {
+/**
+ * Logo complet : le trombone pêche, lavande et bordeaux suivi de « mobem » en Fraunces (texte vectorisé).
+ * `tone="creme"` pour les fonds sombres. Fichiers sources : brand-kit/ et public/brand/.
+ */
+export function MobemLogo({ className, tone = "couleur" }: { className?: string; tone?: "couleur" | "creme" }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <MobemMark className="logo-mark h-8 w-8 text-brand" />
-      <span className="flex flex-col font-sans leading-none">
-        <span className="text-[18px] font-bold tracking-[-0.03em]">Mobem</span>
-        <span className="mt-[3px] text-[13.5px] font-medium tracking-[-0.01em] opacity-70">Solutions</span>
-      </span>
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/brand/mobem-logo-horizontal-${tone}.svg`}
+      alt=""
+      width={156}
+      height={36}
+      className={cn("h-9 w-auto", className)}
+    />
   )
 }

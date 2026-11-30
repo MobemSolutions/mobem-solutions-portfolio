@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: trade.metaTitle,
     description: trade.metaDescription,
     url: `https://mobem-solutions.com${trade.href}`,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
   },
 }
 

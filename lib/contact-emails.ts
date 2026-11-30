@@ -39,7 +39,7 @@ function layout(inner: string, preheader: string, footnote = "Vous recevez cet e
         <tbody>
           <tr><td align="center" style="padding:32px 32px 4px">
             <a href="${SITE}" style="text-decoration:none">
-              <img src="${SITE}/email/logo-black.png" width="102" height="32" alt="Mobem Solutions" style="display:block;border:0;outline:none;height:32px;width:102px" />
+              <img src="${SITE}/email/logo-black.png" width="138" height="32" alt="Mobem Solutions" style="display:block;border:0;outline:none;height:32px;width:138px" />
             </a>
           </td></tr>
           ${inner}
