@@ -3,7 +3,7 @@ import Link from "next/link"
 import { ArrowRight, Check, Globe, Linkedin, Mail, Plus } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { PRICING, type Plan, FOUNDER, FAQ, SERVICES, TRADES } from "@/lib/automation-content"
-import { Container, Section, SectionHeading, SourceCaption, FaqList, Eyebrow, FlowLine } from "@/components/home/primitives"
+import { Container, Section, SectionHeading, SourceCaption, FaqList, Eyebrow, FlowLine, SCROLL_ROW, SCROLL_ITEM, SwipeHint } from "@/components/home/primitives"
 import { BookingButton, BookingNotice } from "@/components/booking-button"
 import { TrustHosting } from "@/components/home/trust-hosting"
 import { TradeCards, BeforeAfterFigure } from "@/components/home/trade-cards"
@@ -44,9 +44,9 @@ export function Hero() {
       </Container>
 
       {/* Bande de cadres colorés */}
-      <div className="relative mt-10 flex items-end justify-center gap-2 pb-16 sm:mt-14 lg:gap-6 lg:pb-24" aria-hidden="true">
+      <div className="relative mt-8 flex items-end justify-center gap-2 pb-10 sm:mt-14 sm:pb-16 lg:gap-6 lg:pb-24" aria-hidden="true">
         <Illustration name="rab-2" className="hidden w-[24vw] max-w-[320px] shrink-0 md:block" sizes="320px" />
-        <Illustration name="apres-1" className="w-[86vw] max-w-[460px] shrink-0 md:w-[36vw]" sizes="460px" priority />
+        <Illustration name="apres-1" className="w-[62vw] max-w-[460px] shrink-0 md:w-[36vw]" sizes="460px" priority />
         <Illustration name="maintenir-2" className="hidden w-[24vw] max-w-[320px] shrink-0 md:block" sizes="320px" />
       </div>
     </section>
@@ -117,28 +117,35 @@ export function Benefits() {
               Moins de temps perdu, chaque semaine
             </h2>
           </div>
-          {[saisie].map((b) => (
-            <article key={b.title} className={cn("rounded-lg p-7 sm:p-10 md:col-span-4", b.tone)} data-animate="">
+          {/* Mobile : les trois promesses défilent ; au-delà, grille asymétrique */}
+          {[saisie, relances, documents].map((b, i) => (
+            <article
+              key={b.title}
+              className={cn("rounded-lg p-7 sm:p-10 max-md:hidden", i === 0 ? "md:col-span-4" : "md:col-span-3", b.tone)}
+              data-animate=""
+              data-delay={String(i * 100)}
+            >
               <h3 className="type-h3 max-w-[18ch] text-ink">{b.title}</h3>
               <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.65] text-ink/75">{b.text}</p>
             </article>
           ))}
-          {/* Ligne 2 : deux promesses côte à côte */}
-          {[relances, documents].map((b, i) => (
-            <article key={b.title} className={cn("rounded-lg p-7 sm:p-10 md:col-span-3", b.tone)} data-animate="" data-delay={String((i + 1) * 100)}>
-              <h3 className="type-h3 max-w-[18ch] text-ink">{b.title}</h3>
-              <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.65] text-ink/75">{b.text}</p>
-            </article>
-          ))}
+          <div className={cn("md:hidden", SCROLL_ROW)}>
+            {[saisie, relances, documents].map((b) => (
+              <article key={b.title} className={cn("rounded-lg p-6", b.tone, SCROLL_ITEM)}>
+                <h3 className="type-h3 text-ink">{b.title}</h3>
+                <p className="mt-3 text-[15px] leading-[1.6] text-ink/75">{b.text}</p>
+              </article>
+            ))}
+          </div>
           {/* Ligne 3 : la liste des prestations, et une photo */}
-          <article className="rounded-lg bg-butter p-7 sm:p-10 md:col-span-4" data-animate="" data-delay="100">
+          <article className="rounded-lg bg-butter p-6 sm:p-10 md:col-span-4" data-animate="" data-delay="100">
             <h3 className="type-h3 text-ink">Les tâches que nous prenons en charge</h3>
             <p className="mt-3 max-w-[56ch] text-[16px] leading-[1.65] text-ink/75">
               Nous identifions les tâches répétitives, construisons des automatisations adaptées à vos outils existants, puis mesurons le temps gagné.
             </p>
-            <ul className="mt-6 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+            <ul className="mt-5 grid gap-x-6 gap-y-2 sm:mt-6 sm:grid-cols-2 sm:gap-y-2.5">
               {SERVICES.map((s) => (
-                <li key={s} className="flex items-start gap-2.5 text-[15px] leading-[1.5] text-ink">
+                <li key={s} className="flex items-start gap-2.5 text-[14.5px] leading-[1.45] text-ink sm:text-[15px]">
                   <Check className="mt-[3px] h-4 w-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
                   {s}
                 </li>
@@ -146,7 +153,7 @@ export function Benefits() {
             </ul>
             <p className="mt-5 text-[14px] text-ink/75">En complément : des sites vitrines reliés à vos automatisations, sur devis.</p>
           </article>
-          <div className="relative min-h-[300px] overflow-hidden rounded-lg bg-peach md:col-span-2" data-animate="" data-delay="200">
+          <div className="relative min-h-[300px] overflow-hidden rounded-lg bg-peach max-md:hidden md:col-span-2" data-animate="" data-delay="200">
             <Illustration name="avant-2" className="absolute inset-0 m-auto aspect-auto h-full w-full" sizes="380px" />
           </div>
         </div>
@@ -213,7 +220,7 @@ export function FeaturedTrade() {
             </Link>
           </div>
         </div>
-        <Illustration name={trade.illustrations[1]} className="mx-auto w-full max-w-[540px]" />
+        <Illustration name={trade.illustrations[1]} className="mx-auto w-full max-w-[260px] max-lg:order-first sm:max-w-[540px] lg:order-none" />
       </Container>
     </Section>
   )
@@ -226,9 +233,9 @@ export function BeforeAfterBand() {
     <Section tone="paper" aria-labelledby="avant-apres-heading">
       <Container>
         <SectionHeading id="avant-apres-heading" eyebrow="Au quotidien" title="Votre semaine, avant et après" align="center" />
-        <div className="mx-auto mt-12 grid max-w-[1040px] gap-5 md:grid-cols-2">
-          <div className="rounded-lg bg-peach p-7 sm:p-10" data-animate="">
-            <Illustration name="avant-1" className="mx-auto -mt-2 mb-4 w-[220px]" sizes="220px" />
+        <div className={cn("mx-auto mt-8 max-w-[1040px] md:mt-12 md:grid md:grid-cols-2 md:gap-5", SCROLL_ROW)}>
+          <div className={cn("rounded-lg bg-peach p-6 sm:p-10", SCROLL_ITEM)} data-animate="">
+            <Illustration name="avant-1" className="mx-auto -mt-2 mb-3 w-[140px] sm:w-[220px]" sizes="220px" />
             <p className="type-h3 text-ink">À la main</p>
             <ul className="mt-6 flex flex-col gap-4">
               {trade.before.map((item) => (
@@ -239,8 +246,8 @@ export function BeforeAfterBand() {
               ))}
             </ul>
           </div>
-          <div className="rounded-lg bg-sage p-7 sm:p-10" data-animate="" data-delay="100">
-            <Illustration name="apres-2" className="mx-auto -mt-2 mb-4 w-[220px]" sizes="220px" />
+          <div className={cn("rounded-lg bg-sage p-6 sm:p-10", SCROLL_ITEM)} data-animate="" data-delay="100">
+            <Illustration name="apres-2" className="mx-auto -mt-2 mb-3 w-[140px] sm:w-[220px]" sizes="220px" />
             <p className="type-h3 text-ink">Avec Mobem</p>
             <ul className="mt-6 flex flex-col gap-4">
               {trade.after.map((item) => (
@@ -266,8 +273,8 @@ const DEMO_NICHES = ["Organismes de formation", "Courtiers en assurance", "Cabin
 export function DemoBand() {
   return (
     <Section tone="cream" aria-labelledby="demo-heading">
-      <Container className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-        <Illustration name="diagnostiquer-1" alt="Deux personnes échangent autour d'une petite table, l'une prend des notes" className="mx-auto w-full max-w-[520px] max-lg:order-2" />
+      <Container className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <Illustration name="diagnostiquer-1" alt="Deux personnes échangent autour d'une petite table, l'une prend des notes" className="mx-auto w-full max-w-[260px] max-lg:order-2 sm:max-w-[520px]" />
         <div>
           <SectionHeading
             id="demo-heading"
@@ -429,15 +436,16 @@ export function Pricing({ tone = "cream" }: { tone?: "cream" | "paper" }) {
           text="Le premier échange est gratuit. Ensuite, un pilote sur une seule tâche permet de vérifier le gain avant d'aller plus loin."
           align="center"
         />
-        <ul className="mt-12 grid gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
-          {PRICING.filter((p) => !p.premium).map((plan, i) => (
-            <li key={plan.name} className="flex" data-animate="" data-delay={String(Math.min(i, 3) * 100)}>
+        <ul className={cn("mt-8 sm:mt-14 md:grid md:grid-cols-2 md:gap-5 lg:grid-cols-4", SCROLL_ROW)}>
+          {PRICING.map((plan, i) => (
+            <li key={plan.name} className={cn("flex", SCROLL_ITEM, plan.premium && "md:hidden")} data-animate="" data-delay={String(Math.min(i, 3) * 100)}>
               <PlanCard plan={plan} />
             </li>
           ))}
         </ul>
+        <SwipeHint />
         {PRICING.filter((p) => p.premium).map((plan) => (
-          <div key={plan.name} className="mt-5" data-animate="">
+          <div key={plan.name} className="mt-5 max-md:hidden" data-animate="">
             <PremiumPlanCard plan={plan} />
           </div>
         ))}

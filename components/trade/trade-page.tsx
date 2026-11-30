@@ -2,7 +2,8 @@ import Link from "next/link"
 import { ArrowLeft, ArrowRight, Check, Minus } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Container, Section, SectionHeading, Eyebrow, FlowLine } from "@/components/home/primitives"
+import { Container, Section, SectionHeading, Eyebrow, FlowLine, SCROLL_ROW, SCROLL_ITEM, SwipeHint } from "@/components/home/primitives"
+import { cn } from "@/lib/utils"
 import { FLOW_ICONS } from "@/components/automation/flow-icons"
 import { ClosingBand } from "@/components/home/closing-band"
 import { BookingButton, BookingNotice } from "@/components/booking-button"
@@ -125,15 +126,16 @@ export function TradePage({ trade }: { trade: Trade }) {
         <Section tone="cream" aria-labelledby="detail-heading">
           <Container>
             <SectionHeading id="detail-heading" eyebrow="En détail" title={`Ce que nous faisons pour les ${trade.audience.toLowerCase()}`} />
-            <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+            <div className={cn("mt-8 md:mt-12 md:grid md:grid-cols-3 md:gap-8", SCROLL_ROW)}>
               {trade.details.map((d) => (
-                <div key={d.title} className="border-t border-ink/10 pt-6" data-animate="">
+                <div key={d.title} className={cn("border-t border-ink/10 pt-6 max-md:rounded-lg max-md:border-t-0 max-md:bg-paper max-md:p-6", SCROLL_ITEM)} data-animate="">
                   <h3 className="type-h3 text-ink">{d.title}</h3>
                   <p className="mt-4 text-[16px] leading-[1.7] text-ink-2">{d.text}</p>
                 </div>
               ))}
             </div>
-            <div className="mt-12 rounded-lg bg-lavender p-7 sm:p-10">
+            <SwipeHint />
+            <div className="mt-8 rounded-lg bg-lavender p-6 sm:p-10 md:mt-12">
               <p className="type-h3 text-ink">Ce qui reste entre vos mains</p>
               <p className="mt-3 max-w-[70ch] text-[16px] leading-[1.7] text-ink/80">{trade.human}</p>
             </div>
@@ -148,12 +150,12 @@ export function TradePage({ trade }: { trade: Trade }) {
               title="Les tâches qui reviennent chaque semaine"
               text="Nous partons de vos mots et de vos outils. Chaque tâche est reliée à ce que vous utilisez déjà, puis mesurée."
             />
-            <Illustration name={trade.illustrations[1]} className="mx-auto mt-10 w-full max-w-[380px]" sizes="380px" />
-            <ul className="mt-12 grid gap-4 sm:grid-cols-2">
+            <Illustration name={trade.illustrations[1]} className="mx-auto mt-10 w-full max-w-[380px] max-md:hidden" sizes="380px" />
+            <ul className={cn("mt-8 md:mt-12 md:grid md:grid-cols-2 md:gap-4", SCROLL_ROW)}>
               {trade.tasks.map((task, i) => {
                 const Icon = FLOW_ICONS[task.icon]
                 return (
-                  <li key={task.title} className={`flex gap-5 rounded-lg p-6 sm:p-8 ${["bg-butter", "bg-lavender", "bg-sage", "bg-peach"][i % 4]}`} data-animate="" data-delay={String((i % 2) * 100)}>
+                  <li key={task.title} className={cn("flex gap-5 rounded-lg p-6 sm:p-8 max-md:flex-col max-md:gap-4", ["bg-butter", "bg-lavender", "bg-sage", "bg-peach"][i % 4], SCROLL_ITEM)} data-animate="" data-delay={String((i % 2) * 100)}>
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-paper text-brand" aria-hidden="true">
                       <Icon className="h-5 w-5" strokeWidth={1.75} />
                     </span>
@@ -165,12 +167,13 @@ export function TradePage({ trade }: { trade: Trade }) {
                 )
               })}
             </ul>
+            <SwipeHint />
           </Container>
         </Section>
 
         <Section tone="paper" tight aria-labelledby="demarrage-heading">
           <Container className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-16">
-            <Illustration name="automatiser-2" className="mx-auto w-full max-w-[360px]" sizes="360px" />
+            <Illustration name="automatiser-2" className="mx-auto w-full max-w-[200px] lg:max-w-[360px]" sizes="360px" />
             <div>
               <h2 id="demarrage-heading" className="type-section text-ink">Comment on démarre</h2>
               <p className="type-lead mt-5 text-ink-2">

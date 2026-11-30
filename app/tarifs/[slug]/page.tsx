@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight, Check } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Container, Section, SectionHeading, FaqList, Eyebrow } from "@/components/home/primitives"
+import { Container, Section, SectionHeading, FaqList, Eyebrow, SCROLL_ROW, SCROLL_ITEM, SwipeHint } from "@/components/home/primitives"
 import { ClosingBand } from "@/components/home/closing-band"
 import { BookingButton, BookingNotice } from "@/components/booking-button"
 import { PricingIcon } from "@/components/home/pricing-icons"
@@ -157,13 +157,14 @@ export default async function PlanPage({ params }: { params: Promise<{ slug: str
             <Eyebrow as="h2" id="autres-formules">
               Les autres formules
             </Eyebrow>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className={cn("mt-6 md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-3", SCROLL_ROW)}>
               {others.map((p) => (
-                <li key={p.slug} className="flex">
+                <li key={p.slug} className={cn("flex", SCROLL_ITEM)}>
                   <PlanCard plan={p} />
                 </li>
               ))}
             </ul>
+            <SwipeHint />
           </Container>
         </Section>
 

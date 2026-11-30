@@ -20,12 +20,12 @@ export function TrustHosting() {
 
   return (
     <>
-      <div className="mt-12 grid gap-6 lg:mt-14 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
+      <div className="mt-8 grid gap-6 lg:mt-14 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
         <div className="flex flex-col">
           <div
             role="radiogroup"
             aria-label="Où héberger votre automatisation"
-            className="grid gap-3 sm:grid-cols-2 sm:gap-4"
+            className="grid grid-cols-2 gap-3 sm:gap-4"
             onKeyDown={(e) => {
               if (["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(e.key)) {
                 e.preventDefault()
@@ -45,7 +45,7 @@ export function TrustHosting() {
                   tabIndex={on ? 0 : -1}
                   onClick={() => setSelected(i)}
                   className={cn(
-                    "flex flex-col rounded-lg p-6 text-left transition-[background-color,color] duration-500 sm:p-7",
+                    "flex flex-col rounded-lg p-4 text-left transition-[background-color,color] duration-500 sm:p-7",
                     on ? "bg-cream text-ink" : "bg-white/[0.06] text-white hover:bg-white/10"
                   )}
                 >
@@ -63,10 +63,10 @@ export function TrustHosting() {
                       <Check className="h-3.5 w-3.5" strokeWidth={3.5} />
                     </span>
                   </span>
-                  <span className={cn("mt-5 text-[13px] font-semibold", on ? "text-brand" : "text-white/65")}>{o.badge}</span>
-                  <span className="mt-1 font-display text-[24px] font-[450] leading-tight">{o.name}</span>
-                  <span className={cn("mt-2 text-[14.5px] leading-[1.6]", on ? "text-ink-2" : "text-white/75")}>{o.text}</span>
-                  <span className={cn("mt-5 flex flex-col gap-2 border-t pt-4", on ? "border-ink/10" : "border-white/10")}>
+                  <span className={cn("mt-4 text-[12.5px] font-semibold sm:mt-5 sm:text-[13px]", on ? "text-brand" : "text-white/65")}>{o.badge}</span>
+                  <span className="mt-1 font-display text-[19px] font-[450] leading-tight sm:text-[24px]">{o.name}</span>
+                  <span className={cn("mt-2 text-[14.5px] leading-[1.6] max-sm:hidden", on ? "text-ink-2" : "text-white/75")}>{o.text}</span>
+                  <span className={cn("mt-5 flex flex-col gap-2 border-t pt-4 max-sm:hidden", on ? "border-ink/10" : "border-white/10")}>
                     {o.items.map((item) => (
                       <span key={item} className="flex items-start gap-2.5 text-[14px]">
                         <Check className={cn("mt-0.5 h-4 w-4 shrink-0", on ? "text-brand" : "text-white/65")} strokeWidth={2.5} aria-hidden="true" />
@@ -78,13 +78,25 @@ export function TrustHosting() {
               )
             })}
           </div>
+          {/* Mobile : le détail de l'option choisie, sous les deux cartes compactes */}
+          <div key={`m-${selected}`} className="mt-3 rounded-lg bg-white/[0.06] p-4 text-white animate-in fade-in-0 duration-500 sm:hidden">
+            <p className="text-[14px] leading-[1.55] text-white/80">{option.text}</p>
+            <ul className="mt-3 flex flex-col gap-1.5">
+              {option.items.map((item) => (
+                <li key={item} className="flex items-start gap-2 text-[13.5px]">
+                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-butter" strokeWidth={2.5} aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
           {/* Ce que l'option choisie veut dire, en une phrase */}
           <p key={selected} aria-live="polite" className="mt-5 text-[15px] leading-[1.6] text-white/75 animate-in fade-in-0 duration-500">
             <span className="font-semibold text-white">{option.name}&nbsp;:</span> {option.note}
           </p>
         </div>
 
-        <div className="flex flex-col">
+        <div className="flex flex-col max-lg:hidden">
           <FramedPhoto
             src="/images/confiance.jpg"
             alt="Un bureau clair près d'une fenêtre, ordinateur et écran posés sur la table"
@@ -103,9 +115,9 @@ export function TrustHosting() {
       </div>
 
       {/* Ce qui vaut dans les deux cas */}
-      <div className="mt-16 border-t border-white/10 pt-10">
+      <div className="mt-10 border-t border-white/10 pt-8 sm:mt-16 sm:pt-10">
         <p className="type-h3 text-white">Dans les deux cas</p>
-        <ul className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-6 sm:mt-8 sm:gap-x-8 sm:gap-y-8 lg:grid-cols-4">
           {TRUST_POINTS.map((p, i) => {
             const Icon = TRUST_ICONS[i]
             return (
@@ -114,7 +126,7 @@ export function TrustHosting() {
                   <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
                 </span>
                 <span className="text-[16px] font-semibold text-white">{p.title}</span>
-                <span className="text-[14.5px] leading-[1.6] text-white/75">{p.text}</span>
+                <span className="text-[13.5px] leading-[1.55] text-white/75 sm:text-[14.5px] sm:leading-[1.6]">{p.text}</span>
               </li>
             )
           })}

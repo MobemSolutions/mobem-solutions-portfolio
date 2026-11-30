@@ -1,6 +1,16 @@
 import { Plus } from "lucide-react"
 import { cn } from "@/lib/utils"
 
+/** Sur mobile : rangée de cartes qui défile horizontalement (avec un aperçu de la suivante). Grille à partir de md. */
+export const SCROLL_ROW =
+  "max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-3 max-md:overflow-x-auto max-md:scroll-px-5 max-md:px-5 max-md:pb-2 scrollbar-none"
+export const SCROLL_ITEM = "max-md:w-[82%] max-md:shrink-0 max-md:snap-start"
+
+/** Indication « faites glisser », visible seulement sur mobile. */
+export function SwipeHint({ className }: { className?: string }) {
+  return <p className={cn("mt-3 text-[13px] text-ink-3 md:hidden", className)}>Faites glisser pour voir la suite →</p>
+}
+
 /** Conteneur commun : 1200 px au plus, marges latérales selon l'écran. */
 export function Container({ className, children }: { className?: string; children: React.ReactNode }) {
   return <div className={cn("mx-auto w-full max-w-[1200px] px-5 sm:px-8", className)}>{children}</div>

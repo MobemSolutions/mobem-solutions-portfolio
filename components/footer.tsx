@@ -40,8 +40,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:py-14 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+          <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="inline-flex items-center" aria-label="Mobem Solutions, retour à l'accueil">
               <MobemLogo />
             </Link>
@@ -71,7 +71,7 @@ export function Footer() {
             ))}
           </nav>
 
-          <div className="flex flex-col gap-3">
+          <div className="col-span-2 flex flex-col gap-3 sm:col-span-1">
             <span className={HEAD}>Contact</span>
             <ContactButton className={`${LINK} text-left`}>Formulaire de contact</ContactButton>
             <a href="mailto:contact@mobem-solutions.com" className={LINK}>

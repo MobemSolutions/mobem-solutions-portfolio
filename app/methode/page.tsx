@@ -90,11 +90,11 @@ export default function MethodePage() {
               <span className="absolute bottom-10 left-[19px] top-10 w-px bg-line" aria-hidden="true" />
               {METHOD_STEPS.map((step, i) => {
                 return (
-                  <li key={step.num} className="relative grid grid-cols-[40px_1fr] gap-5 pb-14 last:pb-0 sm:gap-8" data-animate="">
+                  <li key={step.num} className="relative grid grid-cols-[40px_1fr] gap-5 pb-10 last:pb-0 sm:gap-8 sm:pb-14" data-animate="">
                     <span className="relative z-10 grid h-10 w-10 place-items-center rounded-full border border-brand bg-paper font-display text-[14px] font-[450] text-brand" aria-hidden="true">
                       {i + 1}
                     </span>
-                    <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
+                    <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12 max-lg:flex max-lg:flex-col-reverse">
                       <div>
                         <p className="pt-2 text-[14px] font-semibold text-ink-3">Étape {i + 1}</p>
                         <h3 className="type-section mt-2 text-ink">{step.title}</h3>
@@ -110,7 +110,7 @@ export default function MethodePage() {
                           </div>
                         </dl>
                       </div>
-                      <Illustration name={STEP_ILLUS[i]} className="mx-auto w-full max-w-[340px] lg:mt-4" sizes="340px" />
+                      <Illustration name={STEP_ILLUS[i]} className="w-full max-w-[150px] lg:mx-auto lg:mt-4 lg:max-w-[340px] max-lg:-mt-4" sizes="340px" />
                     </div>
                   </li>
                 )
