@@ -2,6 +2,8 @@
 const isDev = process.env.NODE_ENV === 'development'
 
 const nextConfig = {
+  // Polices et logo lus par les images de partage (lib/og.tsx)
+  outputFileTracingIncludes: { '/**/*': ['./assets/og/**', './public/brand/mobem-logo-horizontal-couleur.svg'] },
   images: {
     qualities: [75, 90],
   },
@@ -20,7 +22,7 @@ const nextConfig = {
       // L'ancien « diagnostic gratuit » est devenu l'échange découverte de 20 minutes
       { source: '/tarifs/diagnostic', destination: '/tarifs/echange-decouverte', permanent: true },
       // Ancien blog et newsletter
-      { source: '/blog/:path*', destination: '/', permanent: true },
+      { source: '/blog/:path*', destination: '/ressources', permanent: true },
       { source: '/newsletter/:path*', destination: '/', permanent: true },
       { source: '/studio/:path*', destination: '/', permanent: true },
     ]

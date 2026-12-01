@@ -6,6 +6,8 @@ import { Container, Section, SectionHeading, Eyebrow, FlowLine, SCROLL_ROW, SCRO
 import { cn } from "@/lib/utils"
 import { FLOW_ICONS } from "@/components/automation/flow-icons"
 import { ClosingBand } from "@/components/home/closing-band"
+import { CalculatorSection } from "@/components/calculator/calculator-section"
+import { ChecklistOffer } from "@/components/checklist/checklist-offer"
 import { BookingButton, BookingNotice } from "@/components/booking-button"
 import { Illustration } from "@/components/ui/photo"
 import { BeforeAfterFigure } from "@/components/home/trade-cards"
@@ -125,6 +127,8 @@ export function TradePage({ trade }: { trade: Trade }) {
           </Container>
         </Section>
 
+        <CalculatorSection trade={trade.slug} tone="sand" />
+
         <Section tone="cream" aria-labelledby="detail-heading">
           <Container>
             <SectionHeading id="detail-heading" eyebrow="En détail" title={`Ce que nous faisons pour les ${trade.audience.toLowerCase()}`} />
@@ -191,6 +195,12 @@ export function TradePage({ trade }: { trade: Trade }) {
         </Section>
         <Trust tone="cream" />
         <Faq id="trade-faq" tone="paper" title="Vos questions, avant un premier échange" items={[...trade.faq, ...FAQ.slice(0, 3)]} />
+
+        <Section tone="cream" tight aria-label="Checklist à télécharger">
+          <Container>
+            <ChecklistOffer trade={trade.slug} />
+          </Container>
+        </Section>
 
         {articlesForTrade(trade.slug).length > 0 && (
           <Section tone="cream" tight aria-labelledby="guides-heading">

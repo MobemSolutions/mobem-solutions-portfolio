@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer"
 import { Container, Section, SectionHeading, Eyebrow, SCROLL_ROW, SCROLL_ITEM, SwipeHint } from "@/components/home/primitives"
 import { ClosingBand } from "@/components/home/closing-band"
 import { ArticleCard } from "@/components/resources/article-card"
+import { ChecklistOffer } from "@/components/checklist/checklist-offer"
 import { TRADES } from "@/lib/automation-content"
 import { articlesForTrade } from "@/lib/articles"
 import { TOOL_PAGES } from "@/lib/tools-content"
@@ -77,6 +78,12 @@ export default function RessourcesPage() {
             </Section>
           )
         })}
+
+        <Section tone="cream" tight aria-label="Checklist à télécharger">
+          <Container>
+            <ChecklistOffer />
+          </Container>
+        </Section>
 
         <Section tone="sand" tight aria-labelledby="outils-guides-heading">
           <Container>

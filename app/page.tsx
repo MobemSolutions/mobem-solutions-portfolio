@@ -1,4 +1,7 @@
 import type { Metadata } from "next"
+import { CalculatorSection } from "@/components/calculator/calculator-section"
+import { ChecklistOffer } from "@/components/checklist/checklist-offer"
+import { Container, Section } from "@/components/home/primitives"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Hero, ToolsStrip, Benefits, TradeRows, FeaturedTrade, BeforeAfterBand, DemoBand, Method, Trust, Pricing, Faq } from "@/components/home/sections"
@@ -119,10 +122,16 @@ export default function HomePage() {
         <FeaturedTrade />
         <BeforeAfterBand />
         <DemoBand />
+        <CalculatorSection />
         <Pricing tone="paper" />
         <Method tone="cream" />
         <Trust />
         <Faq />
+        <Section tone="cream" tight aria-label="Checklist à télécharger">
+          <Container>
+            <ChecklistOffer />
+          </Container>
+        </Section>
         <ClosingBand />
       </main>
       <Footer />

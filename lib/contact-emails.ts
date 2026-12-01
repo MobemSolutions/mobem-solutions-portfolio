@@ -151,3 +151,43 @@ export function confirmationEmail(d: ContactPayload) {
         </td></tr>
       `, `Merci ${firstName}, nous revenons vers vous sous 24 heures ouvrées.`)
 }
+
+/* ─── Checklist téléchargeable ─────────────────────────── */
+
+/** E-mail envoyé avec la checklist (lien vers le PDF). */
+export function checklistEmail(c: { title: string; file: string }) {
+  const url = `${SITE}${c.file}`
+  return layout(`
+        <tr><td align="center" style="padding:24px 40px 0">
+          <p style="margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:${C.muted}">Votre checklist</p>
+          <h1 style="margin:0;font-size:26px;font-weight:700;line-height:1.2;color:${C.ink};letter-spacing:-0.6px">${esc(c.title)}</h1>
+          <p style="margin:14px 0 0;font-size:15px;line-height:1.7;color:${C.charcoal}">
+            La voici. Cochez les tâches qui vous ressemblent : à partir de trois, il y a presque toujours du temps à récupérer.
+          </p>
+          <p style="margin:22px 0 0"><a href="${url}" style="display:inline-block;background:${C.blue};color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;padding:12px 22px;border-radius:999px">Télécharger la checklist (PDF)</a></p>
+        </td></tr>
+        <tr><td style="padding:28px 32px 32px">
+          <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${C.canvas};border-radius:12px"><tbody><tr><td style="padding:20px 22px">
+            <p style="margin:0;font-size:15px;font-weight:700;color:${C.ink}">Et ensuite ?</p>
+            <p style="margin:8px 0 16px;font-size:14px;line-height:1.65;color:${C.charcoal}">
+              Si vous voulez savoir ce que ces tâches vous coûtent et ce qu'on peut automatiser chez vous, réservez un échange de 20 minutes en visio. Gratuit et sans engagement.
+            </p>
+            <a href="${BOOKING_URL}" style="display:inline-block;background:${C.tint};color:${C.blue};text-decoration:none;font-size:14px;font-weight:600;padding:10px 18px;border-radius:999px">Réserver un échange</a>
+          </td></tr></tbody></table>
+        </td></tr>
+      `, "Votre checklist en PDF, et ce qu'elle peut vous faire gagner.", "Vous recevez cet e-mail parce que vous avez demandé une checklist sur mobem-solutions.com.")
+}
+
+/** Notification interne : quelqu'un a téléchargé une checklist. */
+export function checklistInternalEmail(d: { email: string; title: string; page: string }) {
+  return layout(`
+        <tr><td style="padding:24px 32px 28px">
+          <p style="margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:${C.muted}">Checklist téléchargée</p>
+          <h1 style="margin:0;font-size:22px;font-weight:700;color:${C.ink}">${esc(d.email)}</h1>
+          <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:12px"><tbody>
+            ${row("Checklist", esc(d.title))}
+            ${row("Page", esc(d.page || "Non précisée"))}
+          </tbody></table>
+        </td></tr>
+      `, `Checklist : ${esc(d.title)}`, "Notification interne · checklist de mobem-solutions.com")
+}

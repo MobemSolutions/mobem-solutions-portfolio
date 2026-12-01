@@ -8,6 +8,7 @@ import { Container, Section, FaqList, Eyebrow, SCROLL_ROW, SCROLL_ITEM, SwipeHin
 import { ClosingBand } from "@/components/home/closing-band"
 import { BookingButton } from "@/components/booking-button"
 import { ArticleCard } from "@/components/resources/article-card"
+import { ChecklistOffer } from "@/components/checklist/checklist-offer"
 import { getTrade, FOUNDER } from "@/lib/automation-content"
 import { ARTICLES, getArticle, readingTime, formatDate } from "@/lib/articles"
 import { getToolPage } from "@/lib/tools-content"
@@ -166,6 +167,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   Réserver un échange
                 </BookingButton>
               </div>
+              <ChecklistOffer trade={a.trade} compact />
               <Link href={trade.href} className="card-link flex items-center justify-between gap-3 rounded-lg bg-cream p-5 text-[15px] font-semibold text-ink">
                 Automatisations pour les {trade.navLabel.toLowerCase()}
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />

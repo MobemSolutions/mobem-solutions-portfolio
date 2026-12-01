@@ -41,7 +41,6 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Mobem Solutions — Automatisation des tâches administratives | Nantes',
     description: 'Vos tâches administratives tournent toutes seules. Vous récupérez vos heures.',
-    images: ['/opengraph-image.png'],
   },
   icons: {
     icon: [

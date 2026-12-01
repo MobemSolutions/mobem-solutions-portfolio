@@ -6,7 +6,7 @@ import { track } from "@vercel/analytics"
  * Événements de conversion envoyés à Vercel Analytics (onglet « Events »).
  * Chaque événement porte la page d'origine et le bouton cliqué, pour savoir ce qui convertit.
  */
-export type ConversionEvent = "Réservation ouverte" | "Rendez-vous réservé" | "Contact ouvert" | "Message envoyé"
+export type ConversionEvent = "Réservation ouverte" | "Rendez-vous réservé" | "Contact ouvert" | "Message envoyé" | "Checklist demandée"
 
 export function trackConversion(event: ConversionEvent, data: { source?: string } = {}) {
   try {
