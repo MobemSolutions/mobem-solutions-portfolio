@@ -65,7 +65,7 @@ export function BookingModal({ open, onClose, email }: BookingModalProps) {
         </button>
 
         {/* Récapitulatif : ce que la personne réserve et ce qui se passe ensuite */}
-        <aside className="flex flex-col gap-5 bg-butter p-5 text-ink sm:p-7">
+        <aside className="flex min-h-0 flex-col gap-5 overflow-y-auto bg-butter p-5 pb-7 text-ink sm:p-7 sm:pb-8 md:[@media(max-height:820px)]:gap-4">
           <span className="w-fit rounded-full bg-paper px-3 py-1 text-[12.5px] font-semibold text-brand">{booking.chip}</span>
           <h2 id="booking-modal-title" className="font-display text-[26px] font-[420] leading-[1.1] tracking-[-0.02em] sm:text-[30px]">
             {booking.title}
@@ -80,8 +80,8 @@ export function BookingModal({ open, onClose, email }: BookingModalProps) {
               </li>
             ))}
           </ul>
-          <Illustration name="diagnostiquer-1" className="mx-auto hidden w-[190px] md:block" sizes="190px" />
-          <div className="mt-auto hidden border-t border-ink/10 pt-5 md:block">
+          <Illustration name="diagnostiquer-1" className="mx-auto hidden w-[190px] md:block [@media(max-height:820px)]:!hidden" sizes="190px" />
+          <div className="mt-auto hidden border-t border-ink/10 pt-5 md:block md:[@media(max-height:820px)]:pt-4">
             <p className="text-[14px] font-semibold text-ink">Ensuite</p>
             <ol className="mt-3 flex flex-col gap-2 text-[14px] leading-[1.5] text-ink/80">
               {booking.next.map((step, i) => (
