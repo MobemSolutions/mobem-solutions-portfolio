@@ -3,7 +3,7 @@ const isDev = process.env.NODE_ENV === 'development'
 
 const nextConfig = {
   // Polices et logo lus par les images de partage (lib/og.tsx)
-  outputFileTracingIncludes: { '/**/*': ['./assets/og/**', './public/brand/mobem-logo-horizontal-couleur.svg'] },
+  outputFileTracingIncludes: { '/**/*': ['./assets/og/**', './public/brand/mobem-logo-horizontal-couleur.svg', './public/checklists/**'] },
   images: {
     qualities: [75, 90],
   },

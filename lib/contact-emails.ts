@@ -162,9 +162,9 @@ export function checklistEmail(c: { title: string; file: string }) {
           <p style="margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:${C.muted}">Votre checklist</p>
           <h1 style="margin:0;font-size:26px;font-weight:700;line-height:1.2;color:${C.ink};letter-spacing:-0.6px">${esc(c.title)}</h1>
           <p style="margin:14px 0 0;font-size:15px;line-height:1.7;color:${C.charcoal}">
-            La voici. Cochez les tâches qui vous ressemblent : à partir de trois, il y a presque toujours du temps à récupérer.
+            La voici en pièce jointe. Cochez les tâches qui vous ressemblent : à partir de trois, il y a presque toujours du temps à récupérer.
           </p>
-          <p style="margin:22px 0 0"><a href="${url}" style="display:inline-block;background:${C.blue};color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;padding:12px 22px;border-radius:999px">Télécharger la checklist (PDF)</a></p>
+          <p style="margin:22px 0 0"><a href="${url}" style="display:inline-block;background:${C.blue};color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;padding:12px 22px;border-radius:999px">Ouvrir la checklist (PDF)</a></p>
         </td></tr>
         <tr><td style="padding:28px 32px 32px">
           <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${C.canvas};border-radius:12px"><tbody><tr><td style="padding:20px 22px">

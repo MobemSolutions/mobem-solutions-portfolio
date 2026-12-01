@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react"
 import Link from "next/link"
-import { ArrowRight, Check, Download, FileText } from "lucide-react"
+import { ArrowRight, Check, FileText } from "lucide-react"
 import { CHECKLISTS, getChecklist } from "@/lib/checklists"
 import { getTrade } from "@/lib/automation-content"
 import { trackConversion } from "@/lib/track"
@@ -19,7 +19,7 @@ export function ChecklistOffer({ trade, compact, className }: { trade?: string; 
   const [email, setEmail] = useState("")
   const [trap, setTrap] = useState("")
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle")
-  const [sent, setSent] = useState(false)
+  const [sentTo, setSentTo] = useState("")
   const [error, setError] = useState("")
   const emailId = useId()
   const c = getChecklist(chosen)!
@@ -36,14 +36,15 @@ export function ChecklistOffer({ trade, compact, className }: { trade?: string; 
         body: JSON.stringify({ email: email.trim(), trade: chosen, page: window.location.pathname, url: trap }),
       })
       const json = await res.json().catch(() => ({}))
-      if (res.status === 400 || res.status === 429) {
+      if (!res.ok) {
         setStatus("idle")
-        return setError(json.error || "Vérifiez votre adresse e-mail.")
+        return setError(json.error || "L'envoi n'a pas fonctionné. Réessayez dans un instant.")
       }
-      setSent(!!json.sent)
     } catch {
-      setSent(false)
+      setStatus("idle")
+      return setError("L'envoi n'a pas fonctionné. Vérifiez votre connexion et réessayez.")
     }
+    setSentTo(email.trim())
     trackConversion("Checklist demandée", { source: c.title })
     setStatus("done")
   }
@@ -53,12 +54,11 @@ export function ChecklistOffer({ trade, compact, className }: { trade?: string; 
       <div className="flex flex-col gap-4" role="status">
         <p className="flex items-start gap-2.5 text-[15.5px] leading-[1.55] text-ink">
           <Check className="mt-0.5 h-5 w-5 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
-          {sent ? "C'est envoyé. Vous pouvez aussi la télécharger tout de suite :" : "La voici, à télécharger tout de suite :"}
+          <span>
+            C&apos;est envoyé à <strong className="font-semibold">{sentTo}</strong>. La checklist arrive dans quelques instants ; pensez à regarder vos
+            indésirables.
+          </span>
         </p>
-        <a href={c.file} download className="btn-primary self-start max-sm:w-full">
-          <Download className="h-4 w-4" aria-hidden="true" />
-          Télécharger le PDF
-        </a>
       </div>
     ) : (
       <form onSubmit={submit} noValidate className="flex flex-col gap-3">

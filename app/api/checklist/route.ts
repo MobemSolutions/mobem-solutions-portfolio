@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
 import { NextRequest, NextResponse } from "next/server"
 import { Resend } from "resend"
 import { z } from "zod"
@@ -22,7 +24,19 @@ function rateLimited(ip: string) {
   return recent.length > 5
 }
 
-/** Envoie la checklist par e-mail et prévient Mobem. Le PDF reste téléchargeable même si l'envoi échoue. */
+/** Lit le PDF de la checklist (chemins écrits en entier pour que le fichier soit embarqué au déploiement). */
+function readPdf(trade: string) {
+  switch (trade) {
+    case "organismes-de-formation":
+      return readFile(join(process.cwd(), "public", "checklists", "10-taches-a-automatiser-organisme-de-formation.pdf"))
+    case "courtiers-assurance":
+      return readFile(join(process.cwd(), "public", "checklists", "10-taches-a-automatiser-cabinet-de-courtage.pdf"))
+    default:
+      return readFile(join(process.cwd(), "public", "checklists", "10-taches-a-automatiser-cabinet-comptable.pdf"))
+  }
+}
+
+/** Envoie la checklist par e-mail (PDF en pièce jointe) et prévient Mobem. */
 export async function POST(req: NextRequest) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local"
   if (rateLimited(ip)) return NextResponse.json({ error: "Trop de demandes. Réessayez dans quelques minutes." }, { status: 429 })
@@ -34,21 +48,33 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Requête invalide." }, { status: 400 })
   }
   // Champ piège rempli : réponse neutre, rien n'est envoyé.
-  if (body && typeof body === "object" && "url" in body && (body as { url?: unknown }).url) return NextResponse.json({ success: true, sent: false })
+  if (body && typeof body === "object" && "url" in body && (body as { url?: unknown }).url) return NextResponse.json({ success: true })
 
   const parsed = Schema.safeParse(body)
   if (!parsed.success) return NextResponse.json({ error: "Indiquez une adresse e-mail valide." }, { status: 400 })
   const d = parsed.data
   const c = getChecklist(d.trade)!
 
+  const FAILED = { error: "L'envoi n'a pas fonctionné. Réessayez dans un instant ou écrivez-nous à contact@mobem-solutions.com." }
   if (!process.env.RESEND_API_KEY) {
     console.error("Checklist: RESEND_API_KEY manquante")
-    return NextResponse.json({ success: true, sent: false })
+    return NextResponse.json(FAILED, { status: 503 })
   }
 
   const resend = new Resend(process.env.RESEND_API_KEY)
-  const sent = await resend.emails.send({ from: FROM_EMAIL, to: d.email, replyTo: MOBEM_EMAIL, subject: c.title, html: checklistEmail(c) })
-  if (sent.error) console.error("Checklist: envoi au prospect échoué", sent.error)
+  const pdf = await readPdf(d.trade)
+  const sent = await resend.emails.send({
+    from: FROM_EMAIL,
+    to: d.email,
+    replyTo: MOBEM_EMAIL,
+    subject: c.title,
+    html: checklistEmail(c),
+    attachments: [{ filename: c.file.split("/").pop(), content: pdf }],
+  })
+  if (sent.error) {
+    console.error("Checklist: envoi au prospect échoué", sent.error)
+    return NextResponse.json(FAILED, { status: 502 })
+  }
   const internal = await resend.emails.send({
     from: FROM_EMAIL,
     to: [MOBEM_EMAIL],
@@ -58,5 +84,5 @@ export async function POST(req: NextRequest) {
   })
   if (internal.error) console.error("Checklist: notification interne échouée", internal.error)
 
-  return NextResponse.json({ success: true, sent: !sent.error })
+  return NextResponse.json({ success: true })
 }
