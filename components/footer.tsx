@@ -2,7 +2,6 @@ import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { MobemLogo } from "@/components/ui/mobem-logo"
 import { ContactButton } from "@/components/contact-form"
-import { BookingButton, BookingNotice } from "@/components/booking-button"
 import { TRADES, TRUST_LINE } from "@/lib/automation-content"
 
 const navStudio = [
@@ -29,18 +28,11 @@ export function Footer() {
   return (
     <footer className="bg-paper text-ink" aria-label="Pied de page">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        {/* Signature */}
-        <div className="flex flex-col gap-8 border-b border-line py-14 lg:flex-row lg:items-end lg:justify-between lg:py-16">
+        {/* Signature (le rendez-vous est proposé juste au-dessus, dans le bloc final de chaque page) */}
+        <div className="border-b border-line py-12 lg:py-14">
           <p className="type-section max-w-[16ch] text-balance">
             Diagnostiquer avant de prescrire<span className="text-brand">.</span>
           </p>
-          <div className="lg:max-w-[420px]">
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <BookingButton />
-              <ContactButton className="btn-secondary">Nous écrire</ContactButton>
-            </div>
-            <BookingNotice />
-          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:py-14 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">

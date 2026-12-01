@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { MobemLogo } from "@/components/ui/mobem-logo"
 import { getTrade } from "@/lib/automation-content"
 import { CHECKLISTS, getChecklist } from "@/lib/checklists"
+import { cn } from "@/lib/utils"
 
 // Gabarit A4 imprimé en PDF par scripts/build-checklists.mjs. Non indexé.
 export const metadata: Metadata = { robots: { index: false, follow: false } }
@@ -18,43 +19,59 @@ export default async function ChecklistPrint({ params }: { params: Promise<{ tra
   if (!c) notFound()
   const trade = getTrade(c.trade)!
   return (
-    <main className="mx-auto flex h-[296mm] w-[210mm] flex-col overflow-hidden bg-cream px-[16mm] py-[12mm] text-ink [print-color-adjust:exact]">
-      <header className="flex items-center justify-between">
-        <MobemLogo className="h-[26px]" />
-        <span className="text-[11px] font-semibold text-ink-3">mobem-solutions.com</span>
+    <main className="mx-auto flex h-[296mm] w-[210mm] flex-col overflow-hidden bg-cream px-[14mm] py-[11mm] text-ink [print-color-adjust:exact]">
+      {/* En-tête : le grand 10 et le titre */}
+      <header className="flex items-end justify-between">
+        <p className="font-display text-[118px] font-[400] leading-[0.78] tracking-[-0.05em]">10</p>
+        <div className="flex flex-col items-end gap-2 pb-1">
+          <MobemLogo className="h-[24px]" />
+          <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-brand">Checklist · {trade.navLabel}</span>
+        </div>
       </header>
-      <p className="eyebrow mt-[9mm] text-brand">Checklist · {trade.navLabel}</p>
-      <h1 className="mt-3 max-w-[22ch] font-display text-[34px] font-[430] leading-[1.08] tracking-[-0.02em]">{c.title}</h1>
-      <p className="mt-3 max-w-[60ch] text-[13.5px] leading-[1.55] text-ink-2">{c.subtitle} Cochez celles qui vous ressemblent : ce sont vos meilleures candidates.</p>
+      <h1 className="mt-4 max-w-[24ch] font-display text-[29px] font-[430] leading-[1.1] tracking-[-0.015em]">{c.title.replace(/^10\s+/, "")}</h1>
+      <p className="mt-2 max-w-[70ch] text-[12.5px] leading-[1.5] text-ink-2">{c.subtitle} Cochez celles qui vous ressemblent : ce sont vos meilleures candidates.</p>
 
-      <ol className="mt-[7mm] flex flex-col gap-[2.4mm]">
+      {/* Les dix tâches, en cartes de couleur */}
+      <ol className="mt-[6mm] grid grid-cols-2 gap-[2.6mm]">
         {c.items.map((item, i) => (
-          <li key={item.task} className="flex items-start gap-4 rounded-[14px] bg-paper px-4 py-[2.3mm] ring-1 ring-ink/5 [break-inside:avoid]">
-            <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full font-display text-[15px] ${TONES[i % TONES.length]}`}>{i + 1}</span>
-            <span className="flex-1">
-              <span className="block text-[13.5px] font-semibold leading-[1.35]">{item.task}</span>
-              <span className="mt-0.5 block text-[12px] leading-[1.45] text-ink-2">
-                <span className="font-semibold text-ink/70">Le signe : </span>
-                {item.sign}
-              </span>
+          <li key={item.task} className={cn("flex flex-col rounded-[14px] px-4 py-[3mm] [break-inside:avoid]", TONES[i % TONES.length])}>
+            <span className="flex items-start justify-between gap-3">
+              <span className="font-display text-[19px] leading-none text-brand">{i + 1}</span>
+              <span className="h-[18px] w-[18px] shrink-0 rounded-[5px] border-2 border-ink/35 bg-paper/70" aria-hidden="true" />
             </span>
-            <span className="mt-1 h-5 w-5 shrink-0 rounded-[5px] border-2 border-ink/25" aria-hidden="true" />
+            <span className="mt-1.5 text-[13px] font-semibold leading-[1.3]">{item.task}</span>
+            <span className="mt-1 text-[11px] leading-[1.4] text-ink/70">
+              <span className="font-semibold text-ink/80">Le signe : </span>
+              {item.sign}
+            </span>
           </li>
         ))}
       </ol>
 
+      {/* Bandeau final */}
       <footer className="mt-auto pt-[6mm]">
-        <div className="flex items-center justify-between gap-6 rounded-[18px] bg-butter px-6 py-5">
-          <div>
-            <p className="font-display text-[19px] font-[450] leading-tight">Trois cases cochées ou plus ?</p>
-            <p className="mt-1 text-[12.5px] leading-[1.5] text-ink/75">
-              Réservez un échange gratuit de 20 minutes : nous passons vos tâches en revue et estimons le temps récupérable.
-            </p>
+        <div className="relative overflow-hidden rounded-[20px] bg-night px-7 py-6 text-white">
+          <span className="absolute -right-10 -top-14 h-40 w-40 rounded-full bg-white/[0.06]" aria-hidden="true" />
+          <span className="absolute -bottom-16 right-36 h-32 w-32 rounded-full bg-white/[0.04]" aria-hidden="true" />
+          <div className="relative flex items-center justify-between gap-6">
+            <div className="flex items-center gap-5">
+              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-butter font-display text-[26px] text-ink">3+</span>
+              <div>
+                <p className="font-display text-[22px] font-[430] leading-[1.15]">
+                  Trois cases cochées <span className="italic text-butter">ou plus</span> ?
+                </p>
+                <p className="mt-1 text-[12px] leading-[1.5] text-white/70">
+                  Il y a du temps à récupérer. En 20 minutes de visio, nous passons vos tâches en revue et l&apos;estimons avec vous.
+                </p>
+              </div>
+            </div>
+            <a href="https://mobem-solutions.com/#echange" className="shrink-0 rounded-full bg-brand px-5 py-3 text-[13px] font-semibold text-white">
+              Réserver 20 minutes →
+            </a>
           </div>
-          <a href="https://mobem-solutions.com/#echange" className="shrink-0 rounded-full bg-brand px-5 py-2.5 text-[13px] font-semibold text-white">Réserver un échange</a>
         </div>
-        <p className="mt-4 text-center text-[10.5px] text-ink-3">
-          Mobem Solutions · Automatisation des tâches administratives · contact@mobem-solutions.com · Vos outils restent les vôtres. Hébergé en Europe.
+        <p className="mt-3 text-center text-[10px] text-ink-3">
+          Mobem Solutions · mobem-solutions.com · contact@mobem-solutions.com · Vos outils restent les vôtres. Hébergé en Europe.
         </p>
       </footer>
     </main>

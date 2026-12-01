@@ -126,12 +126,12 @@ export default function HomePage() {
         <Pricing tone="paper" />
         <Method tone="cream" />
         <Trust />
-        <Faq />
         <Section tone="cream" tight aria-label="Checklist à télécharger">
           <Container>
             <ChecklistOffer />
           </Container>
         </Section>
+        <Faq />
         <ClosingBand />
       </main>
       <Footer />
