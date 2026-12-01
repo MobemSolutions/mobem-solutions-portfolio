@@ -8,6 +8,7 @@ import { Container, Section, SectionHeading, FaqList, Eyebrow, SCROLL_ROW, SCROL
 import { ClosingBand } from "@/components/home/closing-band"
 import { BookingButton, BookingNotice } from "@/components/booking-button"
 import { ArticleCard } from "@/components/resources/article-card"
+import { ToolMark } from "@/components/resources/tool-mark"
 import { getTrade, TRUST_LINE } from "@/lib/automation-content"
 import { articlesForTool } from "@/lib/articles"
 import { TOOL_PAGES, getToolPage } from "@/lib/tools-content"
@@ -85,7 +86,8 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
               </div>
             </div>
             <div className={cn("rounded-lg p-6 sm:p-8", t.tone)}>
-              <p className="text-[13px] font-semibold text-ink/65">{t.kind}</p>
+              <ToolMark tool={t} size="lg" />
+              <p className="mt-6 text-[13px] font-semibold text-ink/65">{t.kind}</p>
               <p className="mt-2 font-display text-[34px] font-[450] leading-none text-ink">{t.name}</p>
               <p className="mt-5 border-t border-ink/10 pt-5 text-[15px] leading-[1.6] text-ink/80">{TRUST_LINE}</p>
             </div>

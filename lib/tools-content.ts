@@ -17,6 +17,8 @@ export interface ToolPage {
   connection: string
   faq: { question: string; answer: string }[]
   tone: "bg-butter" | "bg-peach" | "bg-lavender" | "bg-sage" | "bg-sky"
+  /** Logo de l'outil dans public/tools (SVG ou PNG). Sans logo, un pictogramme neutre s'affiche. */
+  logo?: string
 }
 
 export const TOOL_PAGES: ToolPage[] = [
@@ -47,6 +49,7 @@ export const TOOL_PAGES: ToolPage[] = [
       { question: "Peut-on retirer l'accès à tout moment ?", answer: "Oui. L'autorisation se retire depuis la console d'administration Google, et l'automatisation s'arrête." },
     ],
     tone: "bg-sky",
+    logo: "/tools/google-workspace.svg",
   },
   {
     slug: "microsoft-365",
@@ -152,6 +155,7 @@ export const TOOL_PAGES: ToolPage[] = [
       { question: "L'intégration voit-elle tout notre espace ?", answer: "Non. Une intégration Notion n'accède qu'aux pages que vous partagez explicitement avec elle." },
     ],
     tone: "bg-butter",
+    logo: "/tools/notion.svg",
   },
 ]
 

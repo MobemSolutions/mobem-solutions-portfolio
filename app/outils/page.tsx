@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer"
 import { Container, Section, SectionHeading } from "@/components/home/primitives"
 import { ClosingBand } from "@/components/home/closing-band"
 import { TOOL_PAGES } from "@/lib/tools-content"
+import { ToolMark } from "@/components/resources/tool-mark"
 import { cn } from "@/lib/utils"
 
 const URL = "https://mobem-solutions.com/outils"
@@ -40,7 +41,8 @@ export default function OutilsPage() {
             <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {TOOL_PAGES.map((t) => (
                 <li key={t.slug} className={cn("card-link relative flex flex-col rounded-lg p-6 sm:p-8", t.tone)}>
-                  <p className="text-[13px] font-semibold text-ink/65">{t.kind}</p>
+                  <ToolMark tool={t} />
+                  <p className="mt-5 text-[13px] font-semibold text-ink/65">{t.kind}</p>
                   <h2 className="mt-2 font-display text-[26px] font-[450] leading-tight text-ink">
                     <Link href={`/outils/${t.slug}`} className="after:absolute after:inset-0 after:content-['']">
                       {t.name}
