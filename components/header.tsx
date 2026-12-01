@@ -15,6 +15,7 @@ const navigation = [
   { name: "Métiers", href: "/metiers", children: TRADES },
   { name: "Exemples", href: "/#exemples" },
   { name: "Tarifs", href: "/#tarifs" },
+  { name: "Ressources", href: "/ressources" },
   { name: "À propos", href: "/a-propos" },
 ]
 

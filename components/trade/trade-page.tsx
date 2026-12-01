@@ -11,6 +11,8 @@ import { Illustration } from "@/components/ui/photo"
 import { BeforeAfterFigure } from "@/components/home/trade-cards"
 import { Trust, ToolsStrip, Faq } from "@/components/home/sections"
 import { FAQ, TRADES, type Trade } from "@/lib/automation-content"
+import { articlesForTrade } from "@/lib/articles"
+import { ArticleCard } from "@/components/resources/article-card"
 
 export function TradePage({ trade }: { trade: Trade }) {
   const others = TRADES.filter((t) => t.slug !== trade.slug)
@@ -190,7 +192,27 @@ export function TradePage({ trade }: { trade: Trade }) {
         <Trust tone="cream" />
         <Faq id="trade-faq" tone="paper" title="Vos questions, avant un premier échange" items={[...trade.faq, ...FAQ.slice(0, 3)]} />
 
-        <Section tone="cream" tight aria-labelledby="autres-metiers">
+        {articlesForTrade(trade.slug).length > 0 && (
+          <Section tone="cream" tight aria-labelledby="guides-heading">
+            <Container>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <SectionHeading id="guides-heading" eyebrow="Guides pratiques" title="Pour aller plus loin" />
+                <Link href="/ressources" className="link-arrow inline-flex items-center gap-1.5 text-[15px] font-semibold text-ink hover:text-brand">
+                  Toutes les ressources
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+              <div className={cn("mt-8 md:grid md:grid-cols-3 md:gap-4", SCROLL_ROW)}>
+                {articlesForTrade(trade.slug).map((a) => (
+                  <ArticleCard key={a.slug} article={a} className={SCROLL_ITEM} />
+                ))}
+              </div>
+              <SwipeHint />
+            </Container>
+          </Section>
+        )}
+
+        <Section tone="cream" tight bordered aria-labelledby="autres-metiers">
           <Container>
             <Eyebrow as="h2" id="autres-metiers">
               Autres métiers

@@ -54,6 +54,16 @@ export function Hero() {
 }
 
 /* ─── Outils compatibles : des pastilles colorées ─── */
+/** Chaque pastille mène à la page de l'outil (ou à la liste des outils compatibles). */
+const TOOL_LINKS: Record<string, string> = {
+  Gmail: "/outils/google-workspace",
+  "Google Sheets": "/outils/google-workspace",
+  "Google Drive": "/outils/google-workspace",
+  Outlook: "/outils/microsoft-365",
+  Excel: "/outils/microsoft-365",
+  Notion: "/outils/notion",
+}
+
 const TOOL_TONES = ["bg-peach", "bg-sky", "bg-sage", "bg-butter", "bg-lavender", "bg-ink text-white", "bg-peach", "bg-sage"]
 
 export function ToolsStrip({ tone = "sand" }: { tone?: "sand" | "paper" | "cream" }) {
@@ -65,18 +75,24 @@ export function ToolsStrip({ tone = "sand" }: { tone?: "sand" | "paper" | "cream
         </h2>
         <ul className="mt-8 flex max-w-[900px] flex-wrap justify-center gap-3">
           {TOOL_LOGOS.map((tool, i) => (
-            <li
-              key={tool.name}
-              className={cn(
-                "flex items-center gap-2.5 rounded-full px-5 py-3 text-[15.5px] font-semibold text-ink transition-transform duration-300 hover:-translate-y-0.5",
-                TOOL_TONES[i % TOOL_TONES.length]
-              )}
-            >
-              <ToolLogo tool={tool} className="h-[18px] w-[18px]" />
-              {tool.name}
+            <li key={tool.name}>
+              <Link
+                href={TOOL_LINKS[tool.name] ?? "/outils"}
+                className={cn(
+                  "flex items-center gap-2.5 rounded-full px-5 py-3 text-[15.5px] font-semibold text-ink transition-transform duration-300 hover:-translate-y-0.5",
+                  TOOL_TONES[i % TOOL_TONES.length]
+                )}
+              >
+                <ToolLogo tool={tool} className="h-[18px] w-[18px]" />
+                {tool.name}
+              </Link>
             </li>
           ))}
         </ul>
+        <Link href="/outils" className="link-arrow mt-6 inline-flex items-center gap-1.5 text-[15px] font-semibold text-ink hover:text-brand">
+          Tous les outils compatibles, dont Pennylane et Sellsy
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </Container>
     </Section>
   )

@@ -8,6 +8,7 @@ import { RandomIllustration } from "@/components/ui/random-illustration"
 
 const SENT = ["envoye-1", "envoye-2"]
 import { BookingModal, BookingNotice } from "@/components/booking-button"
+import { trackConversion } from "@/lib/track"
 import {
   HOURS,
   SECTORS,
@@ -136,6 +137,7 @@ export function ContactModal({ open, onClose, onBook }: { open: boolean; onClose
 
   useEffect(() => {
     if (!open) return
+    trackConversion("Contact ouvert")
     document.body.style.overflow = "hidden"
     dialogRef.current?.querySelector<HTMLElement>("input, button")?.focus()
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onCloseRef.current()
@@ -188,6 +190,7 @@ export function ContactModal({ open, onClose, onBook }: { open: boolean; onClose
       const json = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(json.error || "L'envoi a échoué.")
       setStatus("sent")
+      trackConversion("Message envoyé", { source: data.sector })
     } catch (err) {
       setServerError(err instanceof Error ? err.message : "L'envoi a échoué.")
       setStatus("error")
@@ -416,7 +419,7 @@ export function ContactButton({ children = "Nous écrire", className }: { childr
         {children}
       </button>
       <ContactModal open={open} onClose={() => setOpen(false)} onBook={(email) => setBooking(email)} />
-      <BookingModal open={booking !== null} onClose={() => setBooking(null)} email={booking || undefined} />
+      <BookingModal open={booking !== null} onClose={() => setBooking(null)} email={booking || undefined} source="Après le formulaire de contact" />
     </>
   )
 }

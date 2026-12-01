@@ -60,7 +60,7 @@ export function ClosingBand() {
         </div>
       </Container>
       </div>
-      <BookingModal open={open} onClose={() => setOpen(false)} email={email || undefined} />
+      <BookingModal open={open} onClose={() => setOpen(false)} email={email || undefined} source="Bloc final (e-mail)" />
     </section>
   )
 }

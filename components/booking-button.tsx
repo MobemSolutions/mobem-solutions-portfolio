@@ -4,10 +4,11 @@ import { useState, useEffect, useRef } from "react"
 import { createPortal } from "react-dom"
 import Link from "next/link"
 import { CircleCheck, Clock, MonitorPlay, X } from "lucide-react"
-import { InlineWidget } from "react-calendly"
+import { InlineWidget, useCalendlyEventListener } from "react-calendly"
 import { cn } from "@/lib/utils"
 import { BOOKING_URL } from "@/lib/automation-content"
 import { Illustration } from "@/components/ui/photo"
+import { trackConversion, labelOf } from "@/lib/track"
 
 /** Le seul rendez-vous réservable : un échange de 20 minutes, avec démo sur le métier du visiteur. */
 const BOOKING = {
@@ -26,9 +27,11 @@ interface BookingModalProps {
   open: boolean
   onClose: () => void
   email?: string
+  /** Bouton ou bloc d'origine, pour le suivi des conversions */
+  source?: string
 }
 
-export function BookingModal({ open, onClose, email }: BookingModalProps) {
+export function BookingModal({ open, onClose, email, source }: BookingModalProps) {
   const booking = BOOKING
   const [mounted, setMounted] = useState(false)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -37,8 +40,12 @@ export function BookingModal({ open, onClose, email }: BookingModalProps) {
   useEffect(() => { setMounted(true) }, [])
   useEffect(() => { onCloseRef.current = onClose }, [onClose])
 
+  // Rendez-vous confirmé dans Calendly : c'est la conversion qui compte
+  useCalendlyEventListener({ onEventScheduled: () => open && trackConversion("Rendez-vous réservé", { source }) })
+
   useEffect(() => {
     if (!open) return
+    trackConversion("Réservation ouverte", { source })
     document.body.style.overflow = "hidden"
     closeRef.current?.focus()
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onCloseRef.current()
@@ -47,6 +54,7 @@ export function BookingModal({ open, onClose, email }: BookingModalProps) {
       document.body.style.overflow = ""
       document.removeEventListener("keydown", onKey)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
 
   if (!mounted || !open) return null
@@ -158,12 +166,20 @@ const VARIANTS = { primary: "btn-primary", secondary: "btn-secondary", dark: "bt
 /** Bouton de prise de rendez-vous : ouvre l'agenda de l'échange de 20 minutes. */
 export function BookingButton({ children = "Réserver un échange de 20 min", className, variant = "primary" }: BookingButtonProps) {
   const [open, setOpen] = useState(false)
+  const [source, setSource] = useState<string>()
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={cn(VARIANTS[variant], className)}>
+      <button
+        type="button"
+        onClick={(e) => {
+          setSource(labelOf(e.currentTarget))
+          setOpen(true)
+        }}
+        className={cn(VARIANTS[variant], className)}
+      >
         {children}
       </button>
-      <BookingModal open={open} onClose={() => setOpen(false)} />
+      <BookingModal open={open} onClose={() => setOpen(false)} source={source} />
     </>
   )
 }
