@@ -1,5 +1,5 @@
 // Pages « outils compatibles » : ce que nous automatisons autour de chaque outil, sans promesse d'intégration officielle.
-// Les noms de produits sont des marques de leurs éditeurs ; Mobem Solutions n'est ni partenaire ni affiliée.
+// Les noms et logos de produits sont des marques de leurs éditeurs ; Mobem Solutions n'est ni partenaire ni affiliée.
 
 export interface ToolPage {
   slug: string
@@ -78,6 +78,7 @@ export const TOOL_PAGES: ToolPage[] = [
       { question: "Les fichiers Excel stockés sur un poste local sont-ils utilisables ?", answer: "Il vaut mieux qu'ils soient dans OneDrive ou SharePoint pour que l'automatisation y accède. Nous vous aidons à les déplacer si besoin." },
     ],
     tone: "bg-lavender",
+    logo: "/tools/microsoft-365.svg",
   },
   {
     slug: "pennylane",
