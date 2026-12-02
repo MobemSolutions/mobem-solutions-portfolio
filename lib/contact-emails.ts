@@ -104,52 +104,64 @@ export function internalEmail(d: ContactPayload) {
       `, `${esc(d.sector)} · ${list(d.tasks)}`, "Notification interne · formulaire de contact de mobem-solutions.com")
 }
 
-/** Confirmation envoyée au prospect. */
+/**
+ * Confirmation envoyée au prospect.
+ * Volontairement écrite comme un e-mail personnel (pas d'image, pas de bouton, pas de mise en page en blocs) :
+ * c'est ce qui aide Gmail à la classer dans la boîte principale plutôt que dans « Promotions ».
+ */
+const firstNameOf = (d: ContactPayload) => d.name.trim().split(/\s+/)[0] || ""
+
+export function confirmationSubject(d: ContactPayload) {
+  const first = firstNameOf(d)
+  return first ? `${first}, votre demande est bien arrivée` : "Votre demande est bien arrivée"
+}
+
+function recap(d: ContactPayload) {
+  const lines: [string, string][] = [["Métier", d.sector || ""], ["Tâches", d.tasks.join(", ")], ["Temps passé par semaine", d.hours || ""]]
+  return lines.filter(([, v]) => v)
+}
+
 export function confirmationEmail(d: ContactPayload) {
-  const firstName = esc(d.name.split(" ")[0])
-  return layout(`
-        <tr><td align="center" style="padding:20px 32px 0">
-          <img src="${SITE}/email/sent.png" width="200" height="160" alt="" style="display:block;border:0;height:160px;width:200px" />
-        </td></tr>
-        <tr><td align="center" style="padding:8px 40px 0">
-          <h1 style="margin:0;font-size:30px;font-weight:700;line-height:1.15;color:${C.ink};letter-spacing:-0.8px">C'est bien reçu, ${firstName}.</h1>
-          <p style="margin:14px 0 0;font-size:15px;line-height:1.7;color:${C.charcoal}">
-            Nous étudions votre demande et revenons vers vous <strong style="color:${C.ink}">sous 24 heures ouvrées</strong>,
-            avec une première idée des tâches que nous pouvons automatiser chez vous.
-          </p>
-        </td></tr>
+  const first = esc(firstNameOf(d))
+  const P = `margin:0 0 16px`
+  const items = recap(d)
+    .map(([k, v]) => `<li style="margin:0 0 4px"><span style="color:${C.muted}">${k} :</span> ${esc(v)}</li>`)
+    .join("")
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
+<body style="margin:0;padding:0">
+<div style="max-width:560px;padding:24px 20px;font-family:${FONT};font-size:15px;line-height:1.65;color:${C.ink}">
+  <p style="${P}">Bonjour${first ? ` ${first}` : ""},</p>
+  <p style="${P}">Merci pour votre message, je l'ai bien reçu. Je le lis en détail et je reviens vers vous <strong>sous 24&nbsp;heures ouvrées</strong>, avec une première idée de ce que l'on pourrait automatiser chez vous.</p>
+  <p style="${P}">Si vous préférez en parler de vive voix, vous pouvez aussi choisir directement un créneau de 20&nbsp;minutes en visio : <a href="${BOOKING_URL}" style="color:${C.blue}">réserver un échange</a>. Je vous montrerai une automatisation adaptée à votre métier.</p>
+  ${items ? `<p style="margin:0 0 6px">Pour mémoire, voici ce que vous m'avez indiqué :</p><ul style="margin:0 0 16px;padding-left:20px">${items}</ul>` : ""}
+  <p style="${P}">Un détail à ajouter ? Répondez simplement à ce message, il arrive directement chez moi.</p>
+  <p style="margin:24px 0 0">À très vite,</p>
+  <p style="margin:4px 0 0"><strong>Arnaud Clavier</strong><br>
+  <span style="color:${C.muted};font-size:13.5px">Mobem Solutions · Automatisation des tâches administratives<br>
+  <a href="${SITE}" style="color:${C.muted}">mobem-solutions.com</a></span></p>
+</div>
+</body></html>`
+}
 
-        <!-- Encadré : aller plus vite -->
-        <tr><td style="padding:28px 32px 0">
-          <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${C.paper};border:1px solid ${C.border};border-radius:12px"><tbody><tr><td style="padding:20px 22px">
-            <table cellpadding="0" cellspacing="0" role="presentation"><tbody><tr>
-              <td style="vertical-align:middle;padding-right:10px">
-                <div style="width:20px;height:20px;border-radius:10px;border:2px solid ${C.ink};text-align:center;font-size:12px;font-weight:700;line-height:20px;color:${C.ink};font-family:Georgia,serif">i</div>
-              </td>
-              <td style="vertical-align:middle;font-size:15px;font-weight:700;color:${C.ink}">Envie d'aller plus vite ?</td>
-            </tr></tbody></table>
-            <p style="margin:10px 0 16px;font-size:14px;line-height:1.65;color:${C.charcoal}">
-              Choisissez directement un créneau pour un échange de 20 minutes en visio. Nous vous montrons l'automatisation adaptée à votre métier et nous voyons ensemble ce qui peut être automatisé chez vous.
-            </p>
-            <a href="${BOOKING_URL}" style="display:inline-block;background:${C.tint};color:${C.blue};text-decoration:none;font-size:14px;font-weight:600;padding:10px 18px;border-radius:999px">Réserver un échange</a>
-          </td></tr></tbody></table>
-        </td></tr>
-
-        <!-- Récapitulatif -->
-        <tr><td style="padding:24px 32px 0">
-          <p style="margin:0 0 4px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:${C.muted}">Votre demande</p>
-          <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tbody>
-            ${row("Métier", esc(d.sector))}
-            ${row("Tâches", list(d.tasks))}
-            ${row("Temps perdu / semaine", orDash(d.hours))}
-          </tbody></table>
-        </td></tr>
-
-        <tr><td align="center" style="padding:28px 32px 32px">
-          <p style="margin:0;font-size:14px;color:${C.ink}">Une question ? <a href="mailto:${MOBEM_EMAIL}" style="color:${C.blue};text-decoration:none;font-weight:600">Répondez simplement à cet e-mail</a></p>
-          <p style="margin:20px 0 0;font-size:14px;color:${C.charcoal}">À très vite,<br /><strong style="color:${C.ink}">Mobem Solutions</strong></p>
-        </td></tr>
-      `, `Merci ${firstName}, nous revenons vers vous sous 24 heures ouvrées.`)
+/** Version texte de la confirmation (envoyée avec la version HTML). */
+export function confirmationText(d: ContactPayload) {
+  const first = firstNameOf(d)
+  const items = recap(d).map(([k, v]) => `- ${k} : ${v}`).join("\n")
+  return [
+    `Bonjour${first ? ` ${first}` : ""},`,
+    "",
+    "Merci pour votre message, je l'ai bien reçu. Je le lis en détail et je reviens vers vous sous 24 heures ouvrées, avec une première idée de ce que l'on pourrait automatiser chez vous.",
+    "",
+    `Si vous préférez en parler de vive voix, vous pouvez aussi choisir directement un créneau de 20 minutes en visio : ${BOOKING_URL}`,
+    ...(items ? ["", "Pour mémoire, voici ce que vous m'avez indiqué :", items] : []),
+    "",
+    "Un détail à ajouter ? Répondez simplement à ce message, il arrive directement chez moi.",
+    "",
+    "À très vite,",
+    "Arnaud Clavier",
+    "Mobem Solutions · Automatisation des tâches administratives",
+    SITE.replace(/^https?:\/\//, ""),
+  ].join("\n")
 }
 
 /* ─── Checklist téléchargeable ─────────────────────────── */

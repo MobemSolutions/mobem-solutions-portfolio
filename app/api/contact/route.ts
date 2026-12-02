@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { Resend } from "resend"
 import { z } from "zod"
 import { HOURS, SECTORS, TASKS, TEAM_SIZES, TIMINGS, TOOLS } from "@/lib/contact-options"
-import { MOBEM_EMAIL, confirmationEmail, internalEmail } from "@/lib/contact-emails"
+import { MOBEM_EMAIL, confirmationEmail, confirmationSubject, confirmationText, internalEmail } from "@/lib/contact-emails"
 
 const ContactSchema = z.object({
   name: z.string().trim().min(1).max(200),
@@ -22,6 +22,10 @@ const ContactSchema = z.object({
 })
 
 const FROM_EMAIL = process.env.FROM_EMAIL ?? "Mobem Solutions <noreply@mobem-solutions.com>"
+// La confirmation part au nom d'une personne, depuis une vraie adresse : un expéditeur « noreply »
+// est l'un des signaux qui envoient un e-mail dans l'onglet « Promotions » de Gmail.
+const PERSONAL_FROM = process.env.PERSONAL_FROM_EMAIL ?? "Arnaud Clavier <arnaud.clavier@mobem-solutions.com>"
+const PERSONAL_REPLY_TO = process.env.PERSONAL_REPLY_TO ?? "arnaud.clavier@mobem-solutions.com"
 
 // Limite simple par IP (au mieux par instance) : 5 envois par tranche de 10 minutes.
 const hits = new Map<string, number[]>()
@@ -80,11 +84,12 @@ export async function POST(req: NextRequest) {
 
     // ── Confirmation au prospect ───────────────────────────────────────
     const confirmation = await resend.emails.send({
-      from: FROM_EMAIL,
+      from: PERSONAL_FROM,
       to: d.email,
-      replyTo: MOBEM_EMAIL,
-      subject: "C'est bien reçu — Mobem Solutions",
+      replyTo: PERSONAL_REPLY_TO,
+      subject: confirmationSubject(d),
       html: confirmationEmail(d),
+      text: confirmationText(d),
     })
 
     // La demande est déjà arrivée chez nous : un échec de la confirmation n'est pas bloquant.
