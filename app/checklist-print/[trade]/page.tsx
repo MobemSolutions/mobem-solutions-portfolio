@@ -50,7 +50,7 @@ export default async function ChecklistPrint({ params }: { params: Promise<{ tra
           <li key={item.task} className={cn("flex flex-col rounded-[14px] px-4 py-[2.6mm] [break-inside:avoid]", TONES[i % TONES.length])}>
             <span className="flex items-start justify-between gap-3">
               <span className="font-display text-[19px] leading-none text-brand">{i + 1}</span>
-              <span className="h-[18px] w-[18px] shrink-0 rounded-[5px] border-2 border-ink/35 bg-paper/70" aria-hidden="true" />
+              <span data-check="" className="h-[18px] w-[18px] shrink-0 rounded-[5px] border-2 border-ink/35 bg-paper/70" aria-hidden="true" />
             </span>
             <span className="mt-1.5 text-[13px] font-semibold leading-[1.3]">{item.task}</span>
             <span className="mt-1 text-[11px] leading-[1.4] text-ink/70">
