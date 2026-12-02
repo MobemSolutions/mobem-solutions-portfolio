@@ -113,7 +113,7 @@ const firstNameOf = (d: ContactPayload) => d.name.trim().split(/\s+/)[0] || ""
 
 export function confirmationSubject(d: ContactPayload) {
   const first = firstNameOf(d)
-  return first ? `${first}, votre demande est bien arrivée` : "Votre demande est bien arrivée"
+  return first ? `${first}, votre demande s\u2019est bien envolée` : "Votre demande s\u2019est bien envolée"
 }
 
 function recap(d: ContactPayload) {
@@ -133,70 +133,84 @@ export function receiptMeta(now = new Date()) {
 }
 
 export function confirmationEmail(d: ContactPayload, meta = receiptMeta()) {
-  // Récépissé : carte en pointillés, détails en grille, titres en Georgia (Fraunces n'existe pas dans les messageries).
-  const K = { cream: "#fbf7f0", ink: "#2b211a", ink2: "#5f5348", ink3: "#8a8175", dash: "#cdbfae", brand: "#b91e2b", butter: "#fbf0cf" }
+  // Récépissé aux couleurs de la nouvelle direction artistique : sphères pastel en fond (image, avec un crème uni
+  // pour les messageries qui ignorent les fonds), illustration de l'avion en papier, cases pastel, signature manuscrite.
+  const K = { cream: "#fbf7f0", ink: "#2b211a", ink2: "#5f5348", ink3: "#8a8175", dash: "#d9cbb8", brand: "#b91e2b", butter: "#f7e4a6", peach: "#f6cdb7", lavender: "#ddd6f6", sage: "#d2e3c8" }
   const SERIF = "Georgia,'Times New Roman',serif"
   const first = esc(firstNameOf(d))
-  const cell = (label: string, value: string, left: boolean) =>
-    `<td width="50%" style="padding:14px ${left ? "14px" : "0"} 14px ${left ? "0" : "14px"};border-top:1px dashed ${K.dash};vertical-align:top">
-      <p style="margin:0;font-family:${FONT};font-size:12px;color:${K.ink3}">${label}</p>
-      <p style="margin:4px 0 0;font-family:${SERIF};font-size:16.5px;line-height:1.3;color:${K.ink}">${value}</p>
+  const tile = (label: string, value: string, bg: string) =>
+    `<td width="50%" style="padding:5px;vertical-align:top">
+      <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td style="background:${bg};border-radius:16px;padding:14px 16px 15px">
+        <p style="margin:0;font-family:${FONT};font-size:12px;color:${K.ink2}">${label}</p>
+        <p style="margin:5px 0 0;font-family:${SERIF};font-size:17px;line-height:1.25;color:${K.ink}">${value}</p>
+      </td></tr></table>
     </td>`
-  const fields: [string, string][] = [
-    ["Reçue le", esc(meta.when)],
-    ["Métier", esc(d.sector || "Non précisé")],
-    ["Tâche", esc(d.tasks.join(", ") || "Non précisée")],
-    ["Temps perdu", esc(d.hours ? `${d.hours} par semaine` : "Non précisé")],
+  const tiles: [string, string, string][] = [
+    ["Reçue le", esc(meta.when), K.butter],
+    ["Votre métier", esc(d.sector || "Non précisé"), K.peach],
+    ["La tâche", esc(d.tasks.join(", ") || "Non précisée"), K.lavender],
+    ["Temps perdu", esc(d.hours ? `${d.hours} par semaine` : "Non précisé"), K.sage],
   ]
-  const grid = [0, 2].map((i) => `<tr>${cell(...fields[i], true)}${cell(...fields[i + 1], false)}</tr>`).join("")
+  const grid = [0, 2].map((i) => `<tr>${tile(...tiles[i])}${tile(...tiles[i + 1])}</tr>`).join("")
+  const BG = `${SITE}/email/fond-spheres.jpg`
 
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>Demande bien déposée</title></head>
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>Votre demande s'est bien envolée</title></head>
 <body style="margin:0;padding:0;background:${K.cream}">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">Merci${first ? ` ${first}` : ""}, réponse sous 24 heures ouvrées.</div>
-<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${K.cream}"><tr><td align="center" style="padding:40px 14px">
-  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width:480px;background:#ffffff;border:1px dashed ${K.dash}"><tr><td style="padding:30px 30px 28px">
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation" background="${BG}" bgcolor="${K.cream}" style="background:${K.cream} url('${BG}') center top / cover no-repeat"><tr><td align="center" style="padding:44px 14px 36px">
+
+  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width:500px;background:#ffffff;border:1.5px dashed ${K.dash};border-radius:24px"><tr><td style="padding:26px 26px 30px">
 
     <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr>
-      <td><a href="${SITE}" style="text-decoration:none"><img src="${SITE}/email/logo-couleur.png" width="96" height="19" alt="mobem" style="display:block;border:0;width:96px;height:19px"></a></td>
-      <td align="right" style="font-family:${FONT};font-size:12px;color:${K.ink3}">Demande n°&nbsp;${esc(meta.number)}</td>
+      <td style="padding:0 5px"><a href="${SITE}" style="text-decoration:none"><img src="${SITE}/email/logo-couleur.png" width="96" height="19" alt="mobem" style="display:block;border:0;width:96px;height:19px"></a></td>
+      <td align="right" style="padding:0 5px"><span style="display:inline-block;background:${K.cream};border-radius:999px;padding:5px 11px;font-family:${FONT};font-size:12px;color:${K.ink2}">n°&nbsp;${esc(meta.number)}</span></td>
     </tr></table>
 
-    <p style="margin:28px 0 18px;font-family:${SERIF};font-size:27px;line-height:1.15;color:${K.ink}">Demande bien déposée.</p>
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td align="center" style="padding:14px 0 0">
+      <img src="${SITE}/email/envole.png" width="190" height="190" alt="" style="display:block;border:0;width:190px;height:190px">
+    </td></tr></table>
+
+    <p style="margin:4px 5px 0;text-align:center;font-family:${SERIF};font-size:30px;line-height:1.15;color:${K.ink}">Votre demande s'est bien <i style="color:${K.brand}">envolée</i>.</p>
+    <p style="margin:10px 5px 22px;text-align:center;font-family:${FONT};font-size:15px;line-height:1.6;color:${K.ink2}">Elle vient d'atterrir chez moi. Voici ce que j'ai bien noté&nbsp;:</p>
 
     <table width="100%" cellpadding="0" cellspacing="0" role="presentation">${grid}</table>
 
-    <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:4px 0 0;background:${K.butter};border-radius:4px"><tr>
-      <td style="padding:13px 16px;font-family:${FONT};font-size:13.5px;color:${K.ink2}">Ma réponse</td>
-      <td align="right" style="padding:13px 16px;font-family:${SERIF};font-size:17px;color:${K.brand}">sous 24&nbsp;h ouvrées</td>
-    </tr></table>
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:10px 0 0"><tr><td style="padding:0 5px">
+      <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${K.ink};border-radius:16px"><tr>
+        <td style="padding:15px 18px;font-family:${FONT};font-size:14px;color:#efe7dc">Ma réponse arrive</td>
+        <td align="right" style="padding:15px 18px;font-family:${SERIF};font-size:18px;color:${K.butter}"><i>sous 24&nbsp;h ouvrées</i></td>
+      </tr></table>
+    </td></tr></table>
 
-    <p style="margin:24px 0 0;font-family:${FONT};font-size:15px;line-height:1.65;color:${K.ink}">Merci${first ? ` ${first}` : ""}. Je lis votre demande et je reviens vers vous avec une première piste. D'ici là, <a href="${BOOKING_URL}" style="color:${K.brand}">un créneau de 20&nbsp;minutes</a> est possible si vous êtes pressé.</p>
-    <p style="margin:18px 0 0;font-family:${FONT};font-size:14.5px;color:${K.ink}">Arnaud Clavier, Mobem Solutions</p>
-    <p style="margin:4px 0 0;font-family:${FONT};font-size:13px;color:${K.ink3}">Une précision&nbsp;? Répondez simplement à ce message.</p>
+    <p style="margin:24px 5px 0;font-family:${FONT};font-size:15px;line-height:1.7;color:${K.ink}">Merci${first ? ` ${first}` : ""}&nbsp;! Je lis tout ça et je reviens vers vous avec une première piste. Si vous êtes pressé, <a href="${BOOKING_URL}" style="color:${K.brand}">prenez directement 20&nbsp;minutes dans mon agenda</a>&nbsp;: je vous montrerai une automatisation sur votre métier.</p>
+
+    <p style="margin:22px 5px 0;font-family:${SERIF};font-size:28px;line-height:1;color:${K.brand}"><i>Arnaud</i></p>
+    <p style="margin:6px 5px 0;font-family:${FONT};font-size:13.5px;color:${K.ink3}">Arnaud Clavier, Mobem Solutions · répondez simplement à ce message</p>
 
   </td></tr></table>
-  <p style="margin:18px 0 0;font-family:${FONT};font-size:12px;color:${K.ink3}"><a href="${SITE}" style="color:${K.ink3};text-decoration:none">mobem-solutions.com</a></p>
+
+  <p style="margin:20px 0 0;font-family:${FONT};font-size:12px;color:${K.ink2}"><a href="${SITE}" style="color:${K.ink2};text-decoration:none;font-weight:600">mobem-solutions.com</a></p>
 </td></tr></table>
 </body></html>`
 }
 
 /** Version texte de la confirmation (envoyée avec la version HTML). */
-export function confirmationText(d: ContactPayload) {
+export function confirmationText(d: ContactPayload, meta = receiptMeta()) {
   const first = firstNameOf(d)
-  const items = recap(d).map(([k, v]) => `- ${k} : ${v}`).join("\n")
   return [
-    `Bonjour${first ? ` ${first}` : ""},`,
+    `Votre demande s'est bien envolée (n° ${meta.number}, reçue le ${meta.when}).`,
     "",
-    "Merci pour votre message, je l'ai bien reçu. Je le lis en détail et je reviens vers vous sous 24 heures ouvrées, avec une première idée de ce que l'on pourrait automatiser chez vous.",
+    "Ce que j'ai bien noté :",
+    `- Votre métier : ${d.sector || "non précisé"}`,
+    `- La tâche : ${d.tasks.join(", ") || "non précisée"}`,
+    `- Temps perdu : ${d.hours ? `${d.hours} par semaine` : "non précisé"}`,
     "",
-    `Si vous préférez en parler de vive voix, vous pouvez aussi choisir directement un créneau de 20 minutes en visio : ${BOOKING_URL}`,
-    ...(items ? ["", "Pour mémoire, voici ce que vous m'avez indiqué :", items] : []),
+    "Ma réponse arrive sous 24 h ouvrées.",
     "",
-    "Un détail à ajouter ? Répondez simplement à ce message, il arrive directement chez moi.",
+    `Merci${first ? ` ${first}` : ""} ! Je lis tout ça et je reviens vers vous avec une première piste. Si vous êtes pressé, prenez directement 20 minutes dans mon agenda : ${BOOKING_URL}`,
     "",
-    "À très vite,",
-    "Arnaud Clavier",
-    "Mobem Solutions · Automatisation des tâches administratives",
+    "Arnaud",
+    "Arnaud Clavier, Mobem Solutions · répondez simplement à ce message",
     SITE.replace(/^https?:\/\//, ""),
   ].join("\n")
 }

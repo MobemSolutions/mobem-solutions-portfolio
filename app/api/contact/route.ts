@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { Resend } from "resend"
 import { z } from "zod"
 import { HOURS, SECTORS, TASKS, TEAM_SIZES, TIMINGS, TOOLS } from "@/lib/contact-options"
-import { MOBEM_EMAIL, confirmationEmail, confirmationSubject, confirmationText, internalEmail } from "@/lib/contact-emails"
+import { MOBEM_EMAIL, confirmationEmail, confirmationSubject, confirmationText, internalEmail, receiptMeta } from "@/lib/contact-emails"
 
 const ContactSchema = z.object({
   name: z.string().trim().min(1).max(200),
@@ -83,13 +83,14 @@ export async function POST(req: NextRequest) {
     if (internal.error) throw internal.error
 
     // ── Confirmation au prospect ───────────────────────────────────────
+    const meta = receiptMeta()
     const confirmation = await resend.emails.send({
       from: PERSONAL_FROM,
       to: d.email,
       replyTo: PERSONAL_REPLY_TO,
       subject: confirmationSubject(d),
-      html: confirmationEmail(d),
-      text: confirmationText(d),
+      html: confirmationEmail(d, meta),
+      text: confirmationText(d, meta),
     })
 
     // La demande est déjà arrivée chez nous : un échec de la confirmation n'est pas bloquant.
