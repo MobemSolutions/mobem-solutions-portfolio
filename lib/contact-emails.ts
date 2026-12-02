@@ -122,24 +122,70 @@ function recap(d: ContactPayload) {
 }
 
 export function confirmationEmail(d: ContactPayload) {
+  // Palette Mobem ; Fraunces n'existe pas dans les messageries : Georgia prend le relais pour les titres.
+  const K = { cream: "#fbf7f0", sand: "#f3ebe0", ink: "#2b211a", ink2: "#5f5348", ink3: "#8a8175", line: "#e8dfd2", brand: "#b91e2b", peach: "#e9b99f", lavender: "#c7bdf0", butter: "#f7e4a6" }
+  const SERIF = "'Fraunces',Georgia,'Times New Roman',serif"
   const first = esc(firstNameOf(d))
-  const P = `margin:0 0 16px`
-  const items = recap(d)
-    .map(([k, v]) => `<li style="margin:0 0 4px"><span style="color:${C.muted}">${k} :</span> ${esc(v)}</li>`)
+  const rows = recap(d)
+    .map(([k, v], i) => `<tr>
+      <td style="padding:${i ? "12px" : "4px"} 0 12px;border-bottom:1px solid ${K.line};font-family:${FONT};font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:${K.ink3};width:42%;vertical-align:top">${k}</td>
+      <td style="padding:${i ? "12px" : "4px"} 0 12px;border-bottom:1px solid ${K.line};font-family:${FONT};font-size:14.5px;color:${K.ink};vertical-align:top">${esc(v)}</td></tr>`)
     .join("")
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
-<body style="margin:0;padding:0">
-<div style="max-width:560px;padding:24px 20px;font-family:${FONT};font-size:15px;line-height:1.65;color:${C.ink}">
-  <p style="${P}">Bonjour${first ? ` ${first}` : ""},</p>
-  <p style="${P}">Merci pour votre message, je l'ai bien reçu. Je le lis en détail et je reviens vers vous <strong>sous 24&nbsp;heures ouvrées</strong>, avec une première idée de ce que l'on pourrait automatiser chez vous.</p>
-  <p style="${P}">Si vous préférez en parler de vive voix, vous pouvez aussi choisir directement un créneau de 20&nbsp;minutes en visio : <a href="${BOOKING_URL}" style="color:${C.blue}">réserver un échange</a>. Je vous montrerai une automatisation adaptée à votre métier.</p>
-  ${items ? `<p style="margin:0 0 6px">Pour mémoire, voici ce que vous m'avez indiqué :</p><ul style="margin:0 0 16px;padding-left:20px">${items}</ul>` : ""}
-  <p style="${P}">Un détail à ajouter ? Répondez simplement à ce message, il arrive directement chez moi.</p>
-  <p style="margin:24px 0 0">À très vite,</p>
-  <p style="margin:4px 0 0"><strong>Arnaud Clavier</strong><br>
-  <span style="color:${C.muted};font-size:13.5px">Mobem Solutions · Automatisation des tâches administratives<br>
-  <a href="${SITE}" style="color:${C.muted}">mobem-solutions.com</a></span></p>
-</div>
+  const dot = (c: string) => `<td style="padding:0 3px"><div style="width:9px;height:9px;border-radius:9px;background:${c};font-size:0;line-height:0">&nbsp;</div></td>`
+
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>Votre demande est bien arrivée</title></head>
+<body style="margin:0;padding:0;background:${K.cream}">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">Merci${first ? ` ${first}` : ""}, je reviens vers vous sous 24 heures ouvrées.</div>
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${K.cream}"><tr><td align="center" style="padding:36px 14px">
+  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width:560px">
+    <!-- En-tête : logo et pastilles de la marque -->
+    <tr><td style="padding:0 6px 22px">
+      <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr>
+        <td><a href="${SITE}" style="text-decoration:none"><img src="${SITE}/email/logo-couleur.png" width="124" height="24" alt="mobem" style="display:block;border:0;width:124px;height:24px"></a></td>
+        <td align="right"><table cellpadding="0" cellspacing="0" role="presentation"><tr>${dot(K.peach)}${dot(K.lavender)}${dot(K.brand)}</tr></table></td>
+      </tr></table>
+    </td></tr>
+
+    <!-- Carte -->
+    <tr><td style="background:#ffffff;border:1px solid ${K.line};border-radius:22px;padding:38px 34px 32px">
+      <p style="margin:0;font-family:${FONT};font-size:11.5px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:${K.brand}">Demande reçue</p>
+      <h1 style="margin:12px 0 0;font-family:${SERIF};font-size:32px;line-height:1.12;font-weight:400;letter-spacing:-0.5px;color:${K.ink}">Bien reçu${first ? `, ${first}` : ""}<span style="color:${K.brand}">.</span></h1>
+      <p style="margin:18px 0 0;font-family:${FONT};font-size:15.5px;line-height:1.7;color:${K.ink2}">Merci pour votre message. Je le lis en détail et je reviens vers vous <strong style="color:${K.ink}">sous 24&nbsp;heures ouvrées</strong>, avec une première idée de ce que l'on pourrait automatiser chez vous.</p>
+
+      ${rows ? `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:26px 0 0;background:${K.cream};border-radius:16px"><tr><td style="padding:20px 22px 8px">
+        <p style="margin:0 0 10px;font-family:${SERIF};font-size:17px;color:${K.ink}">Ce que vous m'avez indiqué</p>
+        <table width="100%" cellpadding="0" cellspacing="0" role="presentation">${rows}</table>
+      </td></tr></table>` : ""}
+
+      <!-- Aller plus vite : un seul bouton -->
+      <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:28px 0 0;border-top:1px solid ${K.line}"><tr><td style="padding:24px 0 0">
+        <p style="margin:0;font-family:${SERIF};font-size:19px;line-height:1.3;color:${K.ink}">Envie d'aller plus vite&nbsp;?</p>
+        <p style="margin:8px 0 18px;font-family:${FONT};font-size:14.5px;line-height:1.65;color:${K.ink2}">Choisissez directement un créneau de 20&nbsp;minutes en visio : je vous montre une automatisation adaptée à votre métier.</p>
+        <table cellpadding="0" cellspacing="0" role="presentation"><tr><td style="border-radius:999px;background:${K.brand}">
+          <a href="${BOOKING_URL}" style="display:inline-block;padding:12px 24px;font-family:${FONT};font-size:14.5px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:999px">Réserver un échange &rarr;</a>
+        </td></tr></table>
+      </td></tr></table>
+
+      <!-- Signature -->
+      <table cellpadding="0" cellspacing="0" role="presentation" style="margin:32px 0 0"><tr>
+        <td style="vertical-align:middle;padding-right:14px">
+          <div style="width:44px;height:44px;border-radius:44px;background:${K.lavender};text-align:center;line-height:44px;font-family:${SERIF};font-size:17px;color:${K.ink}">AC</div>
+        </td>
+        <td style="vertical-align:middle;font-family:${FONT}">
+          <p style="margin:0;font-size:14.5px;font-weight:600;color:${K.ink}">Arnaud Clavier</p>
+          <p style="margin:2px 0 0;font-size:13px;color:${K.ink3}">Fondateur, Mobem Solutions</p>
+        </td>
+      </tr></table>
+      <p style="margin:18px 0 0;font-family:${FONT};font-size:13.5px;line-height:1.6;color:${K.ink2}">Un détail à ajouter&nbsp;? Répondez simplement à ce message, il arrive directement chez moi.</p>
+    </td></tr>
+
+    <!-- Pied -->
+    <tr><td align="center" style="padding:22px 10px 0;font-family:${FONT};font-size:12px;line-height:1.7;color:${K.ink3}">
+      Automatisation des tâches administratives, près de Nantes<br>
+      <a href="${SITE}" style="color:${K.ink2};text-decoration:none;font-weight:600">mobem-solutions.com</a>
+    </td></tr>
+  </table>
+</td></tr></table>
 </body></html>`
 }
 
