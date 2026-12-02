@@ -217,28 +217,87 @@ export function confirmationText(d: ContactPayload, meta = receiptMeta()) {
 
 /* ─── Checklist téléchargeable ─────────────────────────── */
 
-/** E-mail envoyé avec la checklist (lien vers le PDF). */
+/** Partie du titre de la checklist à mettre en avant : « un cabinet comptable », « un organisme de formation »… */
+const checklistAudience = (title: string) => title.replace(/^10 tâches à automatiser dans\s+/, "")
+
+/** E-mail envoyé avec la checklist (PDF en pièce jointe), dans le même univers que la confirmation de contact. */
 export function checklistEmail(c: { title: string; file: string }) {
-  const url = `${SITE}${c.file}`
-  return layout(`
-        <tr><td align="center" style="padding:24px 40px 0">
-          <p style="margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:${C.muted}">Votre checklist</p>
-          <h1 style="margin:0;font-size:26px;font-weight:700;line-height:1.2;color:${C.ink};letter-spacing:-0.6px">${esc(c.title)}</h1>
-          <p style="margin:14px 0 0;font-size:15px;line-height:1.7;color:${C.charcoal}">
-            La voici en pièce jointe. Cochez les tâches qui vous ressemblent : à partir de trois, il y a presque toujours du temps à récupérer.
-          </p>
-          <p style="margin:22px 0 0"><a href="${url}" style="display:inline-block;background:${C.blue};color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;padding:12px 22px;border-radius:999px">Ouvrir la checklist (PDF)</a></p>
-        </td></tr>
-        <tr><td style="padding:28px 32px 32px">
-          <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${C.canvas};border-radius:12px"><tbody><tr><td style="padding:20px 22px">
-            <p style="margin:0;font-size:15px;font-weight:700;color:${C.ink}">Et ensuite ?</p>
-            <p style="margin:8px 0 16px;font-size:14px;line-height:1.65;color:${C.charcoal}">
-              Si vous voulez savoir ce que ces tâches vous coûtent et ce qu'on peut automatiser chez vous, réservez un échange de 20 minutes en visio. Gratuit et sans engagement.
-            </p>
-            <a href="${BOOKING_URL}" style="display:inline-block;background:${C.tint};color:${C.blue};text-decoration:none;font-size:14px;font-weight:600;padding:10px 18px;border-radius:999px">Réserver un échange</a>
-          </td></tr></tbody></table>
-        </td></tr>
-      `, "Votre checklist en PDF, et ce qu'elle peut vous faire gagner.", "Vous recevez cet e-mail parce que vous avez demandé une checklist sur mobem-solutions.com.")
+  const K = { cream: "#fbf7f0", ink: "#2b211a", ink2: "#5f5348", ink3: "#8a8175", dash: "#d9cbb8", brand: "#b91e2b", butter: "#f7e4a6", peach: "#f6cdb7", lavender: "#ddd6f6", sage: "#d2e3c8" }
+  const SERIF = "Georgia,'Times New Roman',serif"
+  const BG = `${SITE}/email/fond-spheres.jpg`
+  const audience = esc(checklistAudience(c.title))
+  const step = (n: string, text: string, bg: string) =>
+    `<td width="33%" style="padding:5px;vertical-align:top">
+      <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td style="background:${bg};border-radius:16px;padding:14px 14px 16px">
+        <p style="margin:0;font-family:${SERIF};font-size:22px;line-height:1;color:${K.brand}">${n}</p>
+        <p style="margin:8px 0 0;font-family:${FONT};font-size:13.5px;line-height:1.45;color:${K.ink}">${text}</p>
+      </td></tr></table>
+    </td>`
+
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>Votre checklist est arrivée</title></head>
+<body style="margin:0;padding:0;background:${K.cream}">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">Elle est en pièce jointe : 10 tâches à cocher, une page.</div>
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation" background="${BG}" bgcolor="${K.cream}" style="background:${K.cream} url('${BG}') center top / cover no-repeat"><tr><td align="center" style="padding:44px 14px 36px">
+
+  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width:500px;background:#ffffff;border:1.5px dashed ${K.dash};border-radius:24px"><tr><td style="padding:26px 26px 30px">
+
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr>
+      <td style="padding:0 5px"><a href="${SITE}" style="text-decoration:none"><img src="${SITE}/email/logo-couleur.png" width="96" height="19" alt="mobem" style="display:block;border:0;width:96px;height:19px"></a></td>
+      <td align="right" style="padding:0 5px"><span style="display:inline-block;background:${K.cream};border-radius:999px;padding:5px 11px;font-family:${FONT};font-size:12px;color:${K.ink2}">Checklist · PDF</span></td>
+    </tr></table>
+
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td align="center" style="padding:12px 0 0">
+      <img src="${SITE}/email/apres.png" width="190" height="190" alt="" style="display:block;border:0;width:190px;height:190px">
+    </td></tr></table>
+
+    <p style="margin:4px 5px 0;text-align:center;font-family:${SERIF};font-size:30px;line-height:1.15;color:${K.ink}">Votre checklist est <i style="color:${K.brand}">arrivée</i>.</p>
+    <p style="margin:10px 5px 22px;text-align:center;font-family:${FONT};font-size:15px;line-height:1.6;color:${K.ink2}">Les 10 tâches à automatiser dans ${audience}, sur une page, en pièce jointe.</p>
+
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr>
+      ${step("1", "Cochez les tâches qui vous ressemblent.", K.butter)}
+      ${step("2", "Comptez vos cases cochées.", K.peach)}
+      ${step("3", "Trois ou plus&nbsp;? Il y a du temps à récupérer.", K.lavender)}
+    </tr></table>
+
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:10px 0 0"><tr><td style="padding:0 5px">
+      <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${K.ink};border-radius:16px"><tr>
+        <td style="padding:15px 18px;font-family:${FONT};font-size:14px;color:#efe7dc">On en parle&nbsp;?</td>
+        <td align="right" style="padding:15px 18px;font-family:${SERIF};font-size:18px;white-space:nowrap"><a href="${BOOKING_URL}" style="color:${K.butter};text-decoration:none"><i>20&nbsp;minutes en visio&nbsp;&rarr;</i></a></td>
+      </tr></table>
+    </td></tr></table>
+
+    <p style="margin:24px 5px 0;font-family:${FONT};font-size:15px;line-height:1.7;color:${K.ink}">La pièce jointe ne s'ouvre pas&nbsp;? <a href="${SITE}${c.file}" style="color:${K.brand}">La checklist est aussi ici</a>. Et si une tâche de votre quotidien n'y figure pas, répondez à ce message&nbsp;: ça m'intéresse.</p>
+
+    <p style="margin:22px 5px 0;font-family:${SERIF};font-size:28px;line-height:1;color:${K.brand}"><i>Arnaud</i></p>
+    <p style="margin:6px 5px 0;font-family:${FONT};font-size:13.5px;color:${K.ink3}">Arnaud Clavier, Mobem Solutions</p>
+
+  </td></tr></table>
+
+  <p style="margin:20px 0 0;font-family:${FONT};font-size:12px;line-height:1.7;color:${K.ink2}"><a href="${SITE}" style="color:${K.ink2};text-decoration:none;font-weight:600">mobem-solutions.com</a><br>
+  <span style="color:${K.ink3}">Vous recevez ce message parce que vous avez demandé cette checklist. Pas de newsletter.</span></p>
+</td></tr></table>
+</body></html>`
+}
+
+/** Version texte du mail de la checklist. */
+export function checklistText(c: { title: string; file: string }) {
+  return [
+    "Votre checklist est arrivée.",
+    "",
+    `${c.title} : elle est en pièce jointe, sur une page.`,
+    "",
+    "1. Cochez les tâches qui vous ressemblent.",
+    "2. Comptez vos cases cochées.",
+    "3. Trois ou plus ? Il y a du temps à récupérer.",
+    "",
+    `On en parle ? 20 minutes en visio : ${BOOKING_URL}`,
+    "",
+    `La pièce jointe ne s'ouvre pas ? La checklist est aussi ici : ${SITE}${c.file}`,
+    "Et si une tâche de votre quotidien n'y figure pas, répondez à ce message : ça m'intéresse.",
+    "",
+    "Arnaud",
+    "Arnaud Clavier, Mobem Solutions",
+  ].join("\n")
 }
 
 /** Notification interne : quelqu'un a téléchargé une checklist. */
