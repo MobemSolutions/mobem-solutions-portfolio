@@ -54,7 +54,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         mainEntityOfPage: url,
         url,
         image: `${BASE}/opengraph-image.png`,
-        author: { "@type": "Person", name: FOUNDER.name, url: `${BASE}/a-propos` },
+        author: { "@type": "Person", name: FOUNDER.name, url: `${BASE}/a-propos`, sameAs: [FOUNDER.linkedin] },
         publisher: { "@id": `${BASE}/#organization` },
         about: trade.audience,
       },

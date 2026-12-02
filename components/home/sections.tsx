@@ -520,7 +520,7 @@ export function Founder() {
             ))}
             <div className="mt-14 flex flex-wrap gap-3">
               <CopyEmailButton email={FOUNDER.email} />
-              <a href={FOUNDER.linkedin} target="_blank" rel="noopener noreferrer" className="btn-secondary max-sm:w-full" aria-label="LinkedIn de Mobem Solutions">
+              <a href={FOUNDER.linkedin} target="_blank" rel="noopener noreferrer" className="btn-secondary max-sm:w-full" aria-label="Profil LinkedIn d’Arnaud Clavier">
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
                 LinkedIn
               </a>

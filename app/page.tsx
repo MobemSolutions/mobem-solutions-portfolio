@@ -64,7 +64,7 @@ const jsonLd = {
       logo: { "@type": "ImageObject", url: "https://mobem-solutions.com/logo.png" },
       sameAs: ["https://www.linkedin.com/company/mobem-solutions"],
       description: "Automatisation des tâches administratives pour TPE et PME, près de Nantes.",
-      founder: { "@type": "Person", name: "Arnaud Clavier", jobTitle: "Concepteur-développeur en automatisation" },
+      founder: { "@type": "Person", name: "Arnaud Clavier", jobTitle: "Concepteur-développeur en automatisation", sameAs: ["https://www.linkedin.com/in/arnaud-clvr/"] },
     },
     {
       "@type": "ProfessionalService",

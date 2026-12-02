@@ -683,7 +683,7 @@ export const FOUNDER = {
   bio: [
     "Mobem Solutions conçoit chaque automatisation de bout en bout : analyse, construction, mise en service et suivi. Un seul interlocuteur, du premier appel à la maintenance.",
   ],
-  linkedin: "https://www.linkedin.com/company/mobem-solutions",
+  linkedin: "https://www.linkedin.com/in/arnaud-clvr/",
   email: "arnaud.clavier@mobem-solutions.com",
   photo: "/team/arnaud.jpg",
 }
