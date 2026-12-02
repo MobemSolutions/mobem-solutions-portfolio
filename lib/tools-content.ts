@@ -103,6 +103,7 @@ export const TOOL_PAGES: ToolPage[] = [
       { question: "Pouvez-vous modifier des écritures ?", answer: "Nous évitons de toucher aux écritures comptables : l'automatisation lit, relance et dépose des pièces. Les décisions comptables restent les vôtres." },
     ],
     tone: "bg-sage",
+    logo: "/tools/pennylane.png",
   },
   {
     slug: "sellsy",
@@ -129,6 +130,7 @@ export const TOOL_PAGES: ToolPage[] = [
       { question: "Les relances partent-elles depuis Sellsy ou depuis notre messagerie ?", answer: "Au choix. Beaucoup préfèrent la messagerie de la personne qui suit le client, pour que les réponses lui reviennent directement." },
     ],
     tone: "bg-peach",
+    logo: "/tools/sellsy.png",
   },
   {
     slug: "notion",
