@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Check, Globe, Linkedin, Mail, Plus } from "lucide-react"
+import { ArrowRight, Check, Globe, Linkedin, Plus } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { PRICING, type Plan, FOUNDER, FAQ, SERVICES, TRADES } from "@/lib/automation-content"
 import { Container, Section, SectionHeading, SourceCaption, FaqList, Eyebrow, FlowLine, SCROLL_ROW, SCROLL_ITEM, SwipeHint } from "@/components/home/primitives"
@@ -12,6 +12,7 @@ import { FiguresSection } from "@/components/home/figures"
 import { TOOL_LOGOS, ToolLogo } from "@/components/home/tool-logos"
 import { ContactButton } from "@/components/contact-form"
 import { Illustration } from "@/components/ui/photo"
+import { CopyEmailButton } from "@/components/ui/copy-email-button"
 
 /* ─── Hero ────────────────────────────────────────── */
 /** Titre centré, puis une bande de trois cadres colorés : celui du milieu au premier plan, les deux autres qui dépassent. */
@@ -517,11 +518,8 @@ export function Founder() {
                 {p}
               </p>
             ))}
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={`mailto:${FOUNDER.email}`} className="btn-secondary max-sm:w-full max-sm:whitespace-normal">
-                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {FOUNDER.email}
-              </a>
+            <div className="mt-14 flex flex-wrap gap-3">
+              <CopyEmailButton email={FOUNDER.email} />
               <a href={FOUNDER.linkedin} target="_blank" rel="noopener noreferrer" className="btn-secondary max-sm:w-full" aria-label="LinkedIn de Mobem Solutions">
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
                 LinkedIn
