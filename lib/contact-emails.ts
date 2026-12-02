@@ -139,27 +139,40 @@ export function confirmationEmail(d: ContactPayload, meta = receiptMeta()) {
   const SERIF = "Georgia,'Times New Roman',serif"
   const first = esc(firstNameOf(d))
   const tile = (label: string, value: string, bg: string) =>
-    `<td width="50%" style="padding:5px;vertical-align:top">
-      <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td style="background:${bg};border-radius:16px;padding:14px 16px 15px">
+    `<td width="50%" style="padding:4px;vertical-align:top">
+      <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td class="m-tile" style="background:${bg};border-radius:16px;padding:14px 16px 15px">
         <p style="margin:0;font-family:${FONT};font-size:12px;color:${K.ink2}">${label}</p>
-        <p style="margin:5px 0 0;font-family:${SERIF};font-size:17px;line-height:1.25;color:${K.ink}">${value}</p>
+        <p class="m-val" style="margin:5px 0 0;font-family:${SERIF};font-size:17px;line-height:1.25;color:${K.ink}">${value}</p>
       </td></tr></table>
     </td>`
   const tiles: [string, string, string][] = [
-    ["Reçue le", esc(meta.when), K.butter],
+    ["Reçue le", esc(meta.when).replace(" à ", "&nbsp;à&nbsp;"), K.butter],
     ["Votre métier", esc(d.sector || "Non précisé"), K.peach],
     ["La tâche", esc(d.tasks.join(", ") || "Non précisée"), K.lavender],
-    ["Temps perdu", esc(d.hours ? `${d.hours} par semaine` : "Non précisé"), K.sage],
+    ["Temps perdu", esc(d.hours ? `${d.hours} / sem.` : "Non précisé").replace(/ h /g, "&nbsp;h "), K.sage],
   ]
   const grid = [0, 2].map((i) => `<tr>${tile(...tiles[i])}${tile(...tiles[i + 1])}</tr>`).join("")
   const BG = `${SITE}/email/fond-spheres.jpg`
 
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>Votre demande s'est bien envolée</title></head>
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><style>
+@media only screen and (max-width:520px){
+  .m-wrap{padding:18px 8px 22px !important}
+  .m-card{padding:18px 14px 22px !important}
+  .m-ill{width:128px !important;height:128px !important}
+  .m-h1{font-size:24px !important}
+  .m-lead{font-size:14px !important;margin-bottom:14px !important}
+  .m-tile{padding:11px 12px 12px !important}
+  .m-val{font-size:15px !important}
+  .m-band{padding:12px 14px !important;font-size:13px !important}
+  .m-bandv{padding:12px 14px !important;font-size:15.5px !important}
+  .m-text{font-size:14.5px !important;line-height:1.6 !important}
+}
+</style><title>Votre demande s'est bien envolée</title></head>
 <body style="margin:0;padding:0;background:${K.cream}">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">Merci${first ? ` ${first}` : ""}, réponse sous 24 heures ouvrées.</div>
-<table width="100%" cellpadding="0" cellspacing="0" role="presentation" background="${BG}" bgcolor="${K.cream}" style="background:${K.cream} url('${BG}') center top / cover no-repeat"><tr><td align="center" style="padding:44px 14px 36px">
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation" background="${BG}" bgcolor="${K.cream}" style="background:${K.cream} url('${BG}') center top / cover no-repeat"><tr><td class="m-wrap" align="center" style="padding:44px 14px 36px">
 
-  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width:500px;background:#ffffff;border:1.5px dashed ${K.dash};border-radius:24px"><tr><td style="padding:26px 26px 30px">
+  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width:500px;background:#ffffff;border:1.5px dashed ${K.dash};border-radius:24px"><tr><td class="m-card" style="padding:26px 26px 30px">
 
     <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr>
       <td style="padding:0 5px"><a href="${SITE}" style="text-decoration:none"><img src="${SITE}/email/logo-couleur.png" width="96" height="19" alt="mobem" style="display:block;border:0;width:96px;height:19px"></a></td>
@@ -167,22 +180,22 @@ export function confirmationEmail(d: ContactPayload, meta = receiptMeta()) {
     </tr></table>
 
     <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td align="center" style="padding:14px 0 0">
-      <img src="${SITE}/email/envole.png" width="190" height="190" alt="" style="display:block;border:0;width:190px;height:190px">
+      <img src="${SITE}/email/envole.png" width="190" height="190" alt="" class="m-ill" style="display:block;border:0;width:190px;height:190px">
     </td></tr></table>
 
-    <p style="margin:4px 5px 0;text-align:center;font-family:${SERIF};font-size:30px;line-height:1.15;color:${K.ink}">Votre demande s'est bien <i style="color:${K.brand}">envolée</i>.</p>
-    <p style="margin:10px 5px 22px;text-align:center;font-family:${FONT};font-size:15px;line-height:1.6;color:${K.ink2}">Elle vient d'atterrir chez moi. Voici ce que j'ai bien noté&nbsp;:</p>
+    <p class="m-h1" style="margin:4px 5px 0;text-align:center;font-family:${SERIF};font-size:30px;line-height:1.15;color:${K.ink}">Votre demande s'est bien <i style="color:${K.brand}">envolée</i>.</p>
+    <p class="m-lead" style="margin:10px 5px 22px;text-align:center;font-family:${FONT};font-size:15px;line-height:1.6;color:${K.ink2}">Elle vient d'atterrir chez moi. Voici ce que j'ai bien noté&nbsp;:</p>
 
     <table width="100%" cellpadding="0" cellspacing="0" role="presentation">${grid}</table>
 
-    <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:10px 0 0"><tr><td style="padding:0 5px">
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:8px 0 0"><tr><td style="padding:0 4px">
       <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${K.ink};border-radius:16px"><tr>
-        <td style="padding:15px 18px;font-family:${FONT};font-size:14px;color:#efe7dc">Ma réponse arrive</td>
-        <td align="right" style="padding:15px 18px;font-family:${SERIF};font-size:18px;color:${K.butter}"><i>sous 24&nbsp;h ouvrées</i></td>
+        <td class="m-band" style="padding:15px 18px;font-family:${FONT};font-size:14px;color:#efe7dc;white-space:nowrap">Ma réponse</td>
+        <td class="m-bandv" align="right" style="padding:15px 18px;font-family:${SERIF};font-size:18px;color:${K.butter};white-space:nowrap"><i>sous 24&nbsp;h ouvrées</i></td>
       </tr></table>
     </td></tr></table>
 
-    <p style="margin:24px 5px 0;font-family:${FONT};font-size:15px;line-height:1.7;color:${K.ink}">Merci${first ? ` ${first}` : ""}&nbsp;! Je lis tout ça et je reviens vers vous avec une première piste. Si vous êtes pressé, <a href="${BOOKING_URL}" style="color:${K.brand}">prenez directement 20&nbsp;minutes dans mon agenda</a>&nbsp;: je vous montrerai une automatisation sur votre métier.</p>
+    <p class="m-text" style="margin:22px 5px 0;font-family:${FONT};font-size:15px;line-height:1.7;color:${K.ink}">Merci${first ? ` ${first}` : ""}&nbsp;! Je lis tout ça et je reviens vers vous avec une première piste. Si vous êtes pressé, <a href="${BOOKING_URL}" style="color:${K.brand}">prenez directement 20&nbsp;minutes dans mon agenda</a>&nbsp;: je vous montrerai une automatisation sur votre métier.</p>
 
     <p style="margin:22px 5px 0;font-family:${SERIF};font-size:28px;line-height:1;color:${K.brand}"><i>Arnaud</i></p>
     <p style="margin:6px 5px 0;font-family:${FONT};font-size:13.5px;color:${K.ink3}">Arnaud Clavier, Mobem Solutions · répondez simplement à ce message</p>
@@ -226,20 +239,29 @@ export function checklistEmail(c: { title: string; file: string }) {
   const SERIF = "Georgia,'Times New Roman',serif"
   const BG = `${SITE}/email/fond-spheres.jpg`
   const audience = esc(checklistAudience(c.title))
-  const step = (n: string, text: string, bg: string) =>
-    `<td width="33%" style="padding:5px;vertical-align:top">
-      <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td style="background:${bg};border-radius:16px;padding:14px 14px 16px">
-        <p style="margin:0;font-family:${SERIF};font-size:22px;line-height:1;color:${K.brand}">${n}</p>
-        <p style="margin:8px 0 0;font-family:${FONT};font-size:13.5px;line-height:1.45;color:${K.ink}">${text}</p>
-      </td></tr></table>
-    </td>`
+  const step = (n: string, text: string) =>
+    `<tr><td width="28" style="padding:6px 0;vertical-align:top;font-family:${SERIF};font-size:19px;line-height:1.2;color:${K.brand}">${n}</td>
+      <td style="padding:7px 0;vertical-align:top;font-family:${FONT};font-size:14.5px;line-height:1.45;color:${K.ink}">${text}</td></tr>`
 
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>Votre checklist est arrivée</title></head>
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><style>
+@media only screen and (max-width:520px){
+  .m-wrap{padding:18px 8px 22px !important}
+  .m-card{padding:18px 14px 22px !important}
+  .m-ill{width:128px !important;height:128px !important}
+  .m-h1{font-size:24px !important}
+  .m-lead{font-size:14px !important;margin-bottom:14px !important}
+  .m-tile{padding:11px 12px 12px !important}
+  .m-val{font-size:15px !important}
+  .m-band{padding:12px 14px !important;font-size:13px !important}
+  .m-bandv{padding:12px 14px !important;font-size:15.5px !important}
+  .m-text{font-size:14.5px !important;line-height:1.6 !important}
+}
+</style><title>Votre checklist est arrivée</title></head>
 <body style="margin:0;padding:0;background:${K.cream}">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">Elle est en pièce jointe : 10 tâches à cocher, une page.</div>
-<table width="100%" cellpadding="0" cellspacing="0" role="presentation" background="${BG}" bgcolor="${K.cream}" style="background:${K.cream} url('${BG}') center top / cover no-repeat"><tr><td align="center" style="padding:44px 14px 36px">
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation" background="${BG}" bgcolor="${K.cream}" style="background:${K.cream} url('${BG}') center top / cover no-repeat"><tr><td class="m-wrap" align="center" style="padding:44px 14px 36px">
 
-  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width:500px;background:#ffffff;border:1.5px dashed ${K.dash};border-radius:24px"><tr><td style="padding:26px 26px 30px">
+  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width:500px;background:#ffffff;border:1.5px dashed ${K.dash};border-radius:24px"><tr><td class="m-card" style="padding:26px 26px 30px">
 
     <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr>
       <td style="padding:0 5px"><a href="${SITE}" style="text-decoration:none"><img src="${SITE}/email/logo-couleur.png" width="96" height="19" alt="mobem" style="display:block;border:0;width:96px;height:19px"></a></td>
@@ -247,26 +269,30 @@ export function checklistEmail(c: { title: string; file: string }) {
     </tr></table>
 
     <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td align="center" style="padding:12px 0 0">
-      <img src="${SITE}/email/apres.png" width="190" height="190" alt="" style="display:block;border:0;width:190px;height:190px">
+      <img src="${SITE}/email/apres.png" width="190" height="190" alt="" class="m-ill" style="display:block;border:0;width:190px;height:190px">
     </td></tr></table>
 
-    <p style="margin:4px 5px 0;text-align:center;font-family:${SERIF};font-size:30px;line-height:1.15;color:${K.ink}">Votre checklist est <i style="color:${K.brand}">arrivée</i>.</p>
-    <p style="margin:10px 5px 22px;text-align:center;font-family:${FONT};font-size:15px;line-height:1.6;color:${K.ink2}">Les 10 tâches à automatiser dans ${audience}, sur une page, en pièce jointe.</p>
+    <p class="m-h1" style="margin:4px 5px 0;text-align:center;font-family:${SERIF};font-size:30px;line-height:1.15;color:${K.ink}">Votre checklist est <i style="color:${K.brand}">arrivée</i>.</p>
+    <p class="m-lead" style="margin:10px 5px 22px;text-align:center;font-family:${FONT};font-size:15px;line-height:1.6;color:${K.ink2}">Les 10 tâches à automatiser dans ${audience}, sur une page, en pièce jointe.</p>
 
-    <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr>
-      ${step("1", "Cochez les tâches qui vous ressemblent.", K.butter)}
-      ${step("2", "Comptez vos cases cochées.", K.peach)}
-      ${step("3", "Trois ou plus&nbsp;? Il y a du temps à récupérer.", K.lavender)}
-    </tr></table>
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td style="padding:0 4px">
+      <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${K.butter};border-radius:16px"><tr><td class="m-tile" style="padding:12px 18px">
+        <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+          ${step("1", "Cochez les tâches qui vous ressemblent.")}
+          ${step("2", "Comptez vos cases cochées.")}
+          ${step("3", "Trois ou plus&nbsp;? Il y a du temps à récupérer.")}
+        </table>
+      </td></tr></table>
+    </td></tr></table>
 
-    <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:10px 0 0"><tr><td style="padding:0 5px">
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:8px 0 0"><tr><td style="padding:0 4px">
       <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${K.ink};border-radius:16px"><tr>
-        <td style="padding:15px 18px;font-family:${FONT};font-size:14px;color:#efe7dc">On en parle&nbsp;?</td>
-        <td align="right" style="padding:15px 18px;font-family:${SERIF};font-size:18px;white-space:nowrap"><a href="${BOOKING_URL}" style="color:${K.butter};text-decoration:none"><i>20&nbsp;minutes en visio&nbsp;&rarr;</i></a></td>
+        <td class="m-band" style="padding:15px 18px;font-family:${FONT};font-size:14px;color:#efe7dc;white-space:nowrap">On en parle&nbsp;?</td>
+        <td class="m-bandv" align="right" style="padding:15px 18px;font-family:${SERIF};font-size:18px;white-space:nowrap"><a href="${BOOKING_URL}" style="color:${K.butter};text-decoration:none"><i>20&nbsp;minutes en visio&nbsp;&rarr;</i></a></td>
       </tr></table>
     </td></tr></table>
 
-    <p style="margin:24px 5px 0;font-family:${FONT};font-size:15px;line-height:1.7;color:${K.ink}">La pièce jointe ne s'ouvre pas&nbsp;? <a href="${SITE}${c.file}" style="color:${K.brand}">La checklist est aussi ici</a>. Et si une tâche de votre quotidien n'y figure pas, répondez à ce message&nbsp;: ça m'intéresse.</p>
+    <p class="m-text" style="margin:22px 5px 0;font-family:${FONT};font-size:15px;line-height:1.7;color:${K.ink}">La pièce jointe ne s'ouvre pas&nbsp;? <a href="${SITE}${c.file}" style="color:${K.brand}">La checklist est aussi ici</a>. Et si une tâche de votre quotidien n'y figure pas, répondez à ce message&nbsp;: ça m'intéresse.</p>
 
     <p style="margin:22px 5px 0;font-family:${SERIF};font-size:28px;line-height:1;color:${K.brand}"><i>Arnaud</i></p>
     <p style="margin:6px 5px 0;font-family:${FONT};font-size:13.5px;color:${K.ink3}">Arnaud Clavier, Mobem Solutions</p>
