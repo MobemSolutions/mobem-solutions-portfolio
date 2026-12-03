@@ -6,7 +6,8 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Hero, ToolsStrip, Benefits, TradeRows, FeaturedTrade, BeforeAfterBand, DemoBand, Method, Trust, Pricing, Faq } from "@/components/home/sections"
 import { ClosingBand } from "@/components/home/closing-band"
-import { FAQ, PRICING } from "@/lib/automation-content"
+import { BOOKING_URL, FAQ, PRICING } from "@/lib/automation-content"
+import { plain } from "@/lib/rich"
 
 const TITLE = "Mobem Solutions"
 const SHARE_TITLE = "Mobem Solutions — Vos tâches administratives tournent toutes seules"
@@ -62,8 +63,16 @@ const jsonLd = {
       name: "Mobem Solutions",
       url: "https://mobem-solutions.com",
       logo: { "@type": "ImageObject", url: "https://mobem-solutions.com/logo.png" },
-      sameAs: ["https://www.linkedin.com/company/mobem-solutions"],
+      sameAs: ["https://www.linkedin.com/company/mobem-solutions", "https://www.linkedin.com/in/arnaud-clvr/"],
       description: "Automatisation des tâches administratives pour TPE et PME, près de Nantes.",
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        email: "contact@mobem-solutions.com",
+        url: "https://mobem-solutions.com/#echange",
+        availableLanguage: ["French"],
+        areaServed: "FR",
+      },
       founder: { "@type": "Person", name: "Arnaud Clavier", jobTitle: "Concepteur-développeur en automatisation", sameAs: ["https://www.linkedin.com/in/arnaud-clvr/"] },
     },
     {
@@ -86,6 +95,8 @@ const jsonLd = {
         addressCountry: "FR",
       },
       areaServed: "FR",
+      // Lien de réservation de l'échange de 20 minutes (Calendly)
+      potentialAction: { "@type": "ReserveAction", name: "Réserver un échange de 20 minutes", target: BOOKING_URL },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Automatisation des tâches administratives",
@@ -97,7 +108,7 @@ const jsonLd = {
       mainEntity: FAQ.map((f) => ({
         "@type": "Question",
         name: f.question,
-        acceptedAnswer: { "@type": "Answer", text: f.answer },
+        acceptedAnswer: { "@type": "Answer", text: plain(f.answer) },
       })),
     },
   ],

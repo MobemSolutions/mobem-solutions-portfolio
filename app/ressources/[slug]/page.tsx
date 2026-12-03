@@ -13,6 +13,7 @@ import { getTrade, FOUNDER } from "@/lib/automation-content"
 import { ARTICLES, getArticle, readingTime, formatDate } from "@/lib/articles"
 import { getToolPage } from "@/lib/tools-content"
 import { cn } from "@/lib/utils"
+import { Rich, plain } from "@/lib/rich"
 
 const BASE = "https://mobem-solutions.com"
 const anchor = (i: number) => `partie-${i + 1}`
@@ -68,7 +69,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       },
       {
         "@type": "FAQPage",
-        mainEntity: a.faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+        mainEntity: a.faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: plain(f.answer) } })),
       },
     ],
   }
@@ -93,7 +94,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </Link>
             </Eyebrow>
             <h1 className="type-title mt-4 text-ink text-balance">{a.title}</h1>
-            <p className="type-lead mt-6 text-ink-2">{a.intro}</p>
+            <p className="type-lead mt-6 text-ink-2"><Rich text={a.intro} /></p>
             <p className="mt-6 text-[14px] text-ink-3">
               Par {FOUNDER.name} · <time dateTime={a.date}>{formatDate(a.date)}</time> · {readingTime(a)} min de lecture
             </p>
@@ -109,7 +110,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   <h2 className="font-display text-[26px] font-[450] leading-[1.2] tracking-[-0.015em] text-ink sm:text-[30px]">{s.heading}</h2>
                   {s.paragraphs.map((p) => (
                     <p key={p.slice(0, 40)} className="mt-4 text-[17px] leading-[1.75] text-ink-2">
-                      {p}
+                      <Rich text={p} />
                     </p>
                   ))}
                   {s.list && (
@@ -117,7 +118,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                       {s.list.map((item) => (
                         <li key={item} className="flex gap-3 text-[16.5px] leading-[1.65] text-ink-2">
                           <Check className="mt-1 h-4 w-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
-                          {item}
+                          <Rich text={item} />
                         </li>
                       ))}
                     </ul>
@@ -127,7 +128,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
               <div className="mt-12 rounded-lg bg-lavender p-6 sm:p-8">
                 <p className="type-h3 text-ink">Ce qui reste entre vos mains</p>
-                <p className="mt-3 text-[16px] leading-[1.7] text-ink/80">{a.human}</p>
+                <p className="mt-3 text-[16px] leading-[1.7] text-ink/80"><Rich text={a.human} /></p>
               </div>
 
               <div className="mt-4 rounded-lg bg-butter p-6 sm:p-8">
@@ -136,7 +137,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   {a.takeaways.map((t) => (
                     <li key={t} className="flex gap-3 text-[16px] leading-[1.6] text-ink">
                       <Check className="mt-1 h-4 w-4 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
-                      {t}
+                      <Rich text={t} />
                     </li>
                   ))}
                 </ul>

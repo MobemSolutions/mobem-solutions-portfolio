@@ -37,19 +37,19 @@ export const ARTICLES: Article[] = [
       "Convocations, émargements, évaluations, questionnaires : comment faire en sorte que chaque preuve Qualiopi se range d'elle-même, sans changer de logiciel.",
     date: "2026-12-01",
     intro:
-      "Un audit Qualiopi se prépare rarement la veille. Il se prépare session après session, à condition que chaque preuve soit produite, datée et rangée au moment où elle existe. C'est précisément le genre de travail qu'une automatisation fait mieux qu'une personne pressée.",
+      "Un audit Qualiopi se prépare rarement la veille. Il se prépare session après session, à condition que chaque preuve soit produite, datée et rangée au moment où elle existe. ==C'est précisément le genre de travail qu'une automatisation fait mieux qu'une personne pressée.==",
     sections: [
       {
         heading: "Pourquoi les preuves se perdent entre deux audits",
         paragraphs: [
           "Le référentiel national qualité compte 7 critères et 32 indicateurs. Une bonne partie d'entre eux se prouve avec des documents très ordinaires : une convocation envoyée, une feuille d'émargement signée, une évaluation des acquis, un questionnaire de satisfaction, un échange avec un financeur.",
-          "Le problème n'est pas de savoir produire ces documents. C'est qu'ils naissent à des endroits différents (la messagerie, un outil de signature, un formulaire en ligne, un tableur) et que personne n'a le temps de les rassembler au fil de l'eau. Quelques mois plus tard, à l'approche de l'audit de surveillance, il faut tout retrouver.",
+          "**Le problème n'est pas de savoir produire ces documents.** C'est qu'ils naissent à des endroits différents (la messagerie, un outil de signature, un formulaire en ligne, un tableur) et que personne n'a le temps de les rassembler au fil de l'eau. Quelques mois plus tard, à l'approche de l'audit de surveillance, il faut tout retrouver.",
         ],
       },
       {
         heading: "Ce qu'on peut automatiser, et ce qu'on ne doit pas automatiser",
         paragraphs: [
-          "L'automatisation sert à déclencher, collecter et ranger. Elle ne remplace pas le jugement pédagogique : c'est toujours le formateur qui évalue, et l'équipe qui décide quoi faire d'une réclamation.",
+          "L'automatisation sert à **déclencher, collecter et ranger**. Elle ne remplace pas le jugement pédagogique : c'est toujours le formateur qui évalue, et l'équipe qui décide quoi faire d'une réclamation.",
         ],
         list: [
           "L'envoi de la convocation et du programme dès l'inscription, avec un rappel la veille.",
@@ -63,7 +63,7 @@ export const ARTICLES: Article[] = [
         heading: "Un dossier par session, rangé par indicateur",
         paragraphs: [
           "La structure compte autant que l'automatisation. Nous partons d'une arborescence simple, un dossier par session avec des sous-dossiers par étape, dans votre propre espace de stockage (Google Drive, SharePoint ou un serveur de fichiers). Chaque document reçu y est déposé et renommé selon une règle fixe : date, session, type de pièce.",
-          "Le jour de l'audit, vous n'ouvrez pas dix outils : vous ouvrez le dossier de la session tirée au sort et le tableau qui montre qu'il est complet.",
+          "Le jour de l'audit, vous n'ouvrez pas dix outils : vous ouvrez ==le dossier de la session tirée au sort et le tableau qui montre qu'il est complet==.",
         ],
       },
       {
@@ -75,7 +75,7 @@ export const ARTICLES: Article[] = [
       {
         heading: "Par où commencer",
         paragraphs: [
-          "Inutile de tout automatiser d'un coup. Nous conseillons de commencer par la tâche la plus répétitive et la plus facile à mesurer, souvent les questionnaires ou les émargements, sur une seule formation. Une fois que le gain est mesuré, on étend aux autres sessions.",
+          "Inutile de tout automatiser d'un coup. Nous conseillons de commencer par **la tâche la plus répétitive et la plus facile à mesurer**, souvent les questionnaires ou les émargements, sur une seule formation. Une fois que le gain est mesuré, on étend aux autres sessions.",
         ],
       },
     ],
@@ -126,8 +126,8 @@ export const ARTICLES: Article[] = [
       {
         heading: "Déclencher la convocation dès l'inscription",
         paragraphs: [
-          "Le point de départ d'une bonne automatisation est un événement clair : une nouvelle ligne dans le tableau des inscrits, un formulaire rempli, un e-mail reçu. À partir de là, la convocation se compose avec les bonnes informations de la session et part immédiatement. Le rappel est programmé pour la veille, sans que personne n'ait à y penser.",
-          "Si une information manque (adresse, financeur, date de naissance demandée par l'OPCO), c'est l'équipe qui reçoit une alerte, pas le stagiaire un document incomplet.",
+          "Le point de départ d'une bonne automatisation est **un événement clair** : une nouvelle ligne dans le tableau des inscrits, un formulaire rempli, un e-mail reçu. À partir de là, la convocation se compose avec les bonnes informations de la session et part immédiatement. Le rappel est programmé pour la veille, sans que personne n'ait à y penser.",
+          "Si une information manque (adresse, financeur, date de naissance demandée par l'OPCO), ==c'est l'équipe qui reçoit une alerte, pas le stagiaire un document incomplet==.",
         ],
       },
       {
@@ -145,7 +145,7 @@ export const ARTICLES: Article[] = [
       {
         heading: "Mesurer avant de généraliser",
         paragraphs: [
-          "Avant de démarrer, nous chronométrons avec vous le traitement d'une session à la main. Après mise en route, nous refaisons la mesure. C'est la seule façon honnête de savoir si l'automatisation vaut ce qu'elle coûte.",
+          "Avant de démarrer, nous chronométrons avec vous le traitement d'une session à la main. Après mise en route, nous refaisons la mesure. C'est ==la seule façon honnête de savoir si l'automatisation vaut ce qu'elle coûte==.",
         ],
       },
     ],
@@ -179,7 +179,7 @@ export const ARTICLES: Article[] = [
       "Envoyer le bon questionnaire au bon moment, relancer les retardataires et consolider les réponses : une automatisation simple, utile pour Qualiopi.",
     date: "2026-12-01",
     intro:
-      "Le questionnaire à chaud part souvent bien : on le distribue le dernier jour. Le questionnaire à froid, envoyé plusieurs semaines plus tard, est celui qui se perd. C'est pourtant lui qui renseigne le mieux sur l'utilité réelle d'une formation.",
+      "Le questionnaire à chaud part souvent bien : on le distribue le dernier jour. **Le questionnaire à froid, envoyé plusieurs semaines plus tard, est celui qui se perd.** C'est pourtant lui qui renseigne le mieux sur l'utilité réelle d'une formation.",
     sections: [
       {
         heading: "Deux questionnaires, deux moments",
@@ -195,7 +195,7 @@ export const ARTICLES: Article[] = [
       },
       {
         heading: "Relancer sans harceler",
-        paragraphs: ["Le taux de réponse dépend surtout des relances. Une règle simple fonctionne bien :"],
+        paragraphs: ["==Le taux de réponse dépend surtout des relances.== Une règle simple fonctionne bien :"],
         list: [
           "Une première relance quelques jours après l'envoi, courte et polie.",
           "Une seconde relance une semaine plus tard, puis on s'arrête.",
@@ -206,7 +206,7 @@ export const ARTICLES: Article[] = [
         heading: "Consolider les réponses sans copier-coller",
         paragraphs: [
           "Les réponses arrivent dans un formulaire en ligne. Elles sont rattachées à la bonne session et à la bonne formation, puis consolidées dans un tableau. Une synthèse par formation peut être générée chaque trimestre, prête à être discutée en réunion ou montrée à l'auditeur.",
-          "Les réponses négatives ou les commentaires qui ressemblent à une réclamation sont signalés à l'équipe immédiatement : ce sont eux qui demandent une action.",
+          "**Les réponses négatives** ou les commentaires qui ressemblent à une réclamation **sont signalés à l'équipe immédiatement** : ce sont eux qui demandent une action.",
         ],
       },
     ],
@@ -241,12 +241,12 @@ export const ARTICLES: Article[] = [
       "Échéances de contrats, renouvellements, pièces à mettre à jour : comment un cabinet de courtage peut faire partir ses relances au bon moment, sans changer d'outil.",
     date: "2026-12-01",
     intro:
-      "Dans un cabinet de courtage, une échéance oubliée coûte plus qu'une relance de trop : un client mal accompagné, une offre concurrente arrivée avant vous, une garantie qui ne correspond plus. Les relances d'échéance sont pourtant souvent tenues dans un tableur que l'on consulte quand on y pense.",
+      "Dans un cabinet de courtage, ==une échéance oubliée coûte plus qu'une relance de trop== : un client mal accompagné, une offre concurrente arrivée avant vous, une garantie qui ne correspond plus. Les relances d'échéance sont pourtant souvent tenues dans un tableur que l'on consulte quand on y pense.",
     sections: [
       {
         heading: "Repartir de la liste des contrats",
         paragraphs: [
-          "Tout part d'une liste fiable des contrats avec leur date d'échéance, leur client, leur compagnie et le chargé de clientèle. Elle vit souvent dans votre outil de gestion de cabinet ou dans un tableur. L'automatisation lit cette liste chaque jour : elle n'en crée pas une deuxième.",
+          "Tout part d'une liste fiable des contrats avec leur date d'échéance, leur client, leur compagnie et le chargé de clientèle. Elle vit souvent dans votre outil de gestion de cabinet ou dans un tableur. L'automatisation lit cette liste chaque jour : **elle n'en crée pas une deuxième.**",
         ],
       },
       {
@@ -267,7 +267,7 @@ export const ARTICLES: Article[] = [
       {
         heading: "Garder la trace pour le devoir de conseil",
         paragraphs: [
-          "Depuis la directive sur la distribution d'assurances (DDA), le courtier doit pouvoir montrer qu'il a recueilli les besoins de son client et l'a conseillé. Chaque relance envoyée, chaque pièce reçue et chaque réponse peuvent être rattachées automatiquement au dossier client. La traçabilité devient un effet de bord, plutôt qu'une tâche supplémentaire.",
+          "Depuis la directive sur la distribution d'assurances (DDA), le courtier doit pouvoir montrer qu'il a recueilli les besoins de son client et l'a conseillé. Chaque relance envoyée, chaque pièce reçue et chaque réponse peuvent être rattachées automatiquement au dossier client. ==La traçabilité devient un effet de bord, plutôt qu'une tâche supplémentaire.==",
         ],
       },
     ],
@@ -311,13 +311,13 @@ export const ARTICLES: Article[] = [
       {
         heading: "Un seul lien pour déposer les documents",
         paragraphs: [
-          "Plutôt que des pièces jointes éparpillées dans plusieurs e-mails, le client reçoit un lien de dépôt. Chaque document reçu est rangé dans le dossier client et coché dans la liste. Ce qui manque est relancé automatiquement, à un rythme raisonnable.",
+          "Plutôt que des pièces jointes éparpillées dans plusieurs e-mails, le client reçoit **un lien de dépôt**. Chaque document reçu est rangé dans le dossier client et coché dans la liste. Ce qui manque est relancé automatiquement, à un rythme raisonnable.",
         ],
       },
       {
         heading: "Vérifier sans tout ouvrir",
         paragraphs: [
-          "Certaines vérifications simples peuvent être faites automatiquement : la pièce est-elle lisible, est-ce bien le bon type de document, la date est-elle récente ? Les doutes sont signalés au gestionnaire, qui garde la décision. Le gain vient surtout du fait de ne plus ouvrir chaque pièce pour savoir où la classer.",
+          "Certaines vérifications simples peuvent être faites automatiquement : la pièce est-elle lisible, est-ce bien le bon type de document, la date est-elle récente ? Les doutes sont signalés au gestionnaire, qui garde la décision. Le gain vient surtout du fait de ==ne plus ouvrir chaque pièce pour savoir où la classer==.",
         ],
       },
       {
@@ -356,7 +356,7 @@ export const ARTICLES: Article[] = [
       "Avenants, avis d'échéance, attestations, demandes de pièces : comment classer automatiquement le courrier des compagnies d'assurance dans les dossiers clients.",
     date: "2026-12-01",
     intro:
-      "Une boîte de cabinet de courtage reçoit chaque jour des dizaines de messages des compagnies : avenants, attestations, avis d'échéance, demandes de pièces, notifications de sinistre. Les ouvrir un par un pour savoir à quel client ils se rapportent est une tâche sans valeur ajoutée, et c'est là que des documents se perdent.",
+      "Une boîte de cabinet de courtage reçoit chaque jour des dizaines de messages des compagnies : avenants, attestations, avis d'échéance, demandes de pièces, notifications de sinistre. Les ouvrir un par un pour savoir à quel client ils se rapportent est une tâche sans valeur ajoutée, et ==c'est là que des documents se perdent==.",
     sections: [
       {
         heading: "Reconnaître l'expéditeur et le type de document",
@@ -384,7 +384,7 @@ export const ARTICLES: Article[] = [
       {
         heading: "Garder la main sur les erreurs",
         paragraphs: [
-          "Aucun tri n'est parfait. Les premiers temps, chaque classement est visible et corrigeable, et les corrections servent à affiner les règles. L'objectif n'est pas zéro intervention humaine, c'est de ne plus traiter à la main que les messages qui le méritent.",
+          "Aucun tri n'est parfait. Les premiers temps, chaque classement est visible et corrigeable, et les corrections servent à affiner les règles. L'objectif n'est pas zéro intervention humaine, c'est de **ne plus traiter à la main que les messages qui le méritent**.",
         ],
       },
     ],
@@ -419,12 +419,12 @@ export const ARTICLES: Article[] = [
       "Justificatifs absents, relevés en retard, factures non rapprochées : comment relancer automatiquement les clients d'un cabinet comptable, au bon rythme et avec le bon ton.",
     date: "2026-12-01",
     intro:
-      "La relance des pièces manquantes est probablement la tâche la plus répétitive d'un cabinet comptable. Chaque mois, les mêmes clients, les mêmes justificatifs, les mêmes e-mails. Et c'est souvent un collaborateur qualifié qui y passe ses fins de journée.",
+      "La relance des pièces manquantes est probablement **la tâche la plus répétitive d'un cabinet comptable**. Chaque mois, les mêmes clients, les mêmes justificatifs, les mêmes e-mails. Et c'est souvent un collaborateur qualifié qui y passe ses fins de journée.",
     sections: [
       {
         heading: "Partir de ce qui manque vraiment",
         paragraphs: [
-          "Une relance utile dit précisément ce qui manque. La liste vient de votre outil de production : opérations bancaires sans justificatif, factures non rapprochées, relevés absents. Si votre logiciel permet de l'extraire (par une API ou un export), l'automatisation la lit directement. Sinon, un tableau tenu par l'équipe suffit pour commencer.",
+          "==Une relance utile dit précisément ce qui manque.== La liste vient de votre outil de production : opérations bancaires sans justificatif, factures non rapprochées, relevés absents. Si votre logiciel permet de l'extraire (par une API ou un export), l'automatisation la lit directement. Sinon, un tableau tenu par l'équipe suffit pour commencer.",
         ],
       },
       {
@@ -446,7 +446,7 @@ export const ARTICLES: Article[] = [
       {
         heading: "Les pièces reçues se rangent toutes seules",
         paragraphs: [
-          "Quand le client répond, les justificatifs arrivent par e-mail, par un lien de dépôt ou directement dans votre outil. L'automatisation les dépose au bon endroit et retire la ligne correspondante de la prochaine relance. Le client n'est jamais relancé pour une pièce qu'il a déjà envoyée.",
+          "Quand le client répond, les justificatifs arrivent par e-mail, par un lien de dépôt ou directement dans votre outil. L'automatisation les dépose au bon endroit et retire la ligne correspondante de la prochaine relance. **Le client n'est jamais relancé pour une pièce qu'il a déjà envoyée.**",
         ],
       },
       {
@@ -485,12 +485,12 @@ export const ARTICLES: Article[] = [
       "Réception obligatoire depuis septembre 2026, émission pour les PME et TPE en septembre 2027 : ce que la réforme change pour les cabinets, et ce qu'il reste à automatiser.",
     date: "2026-12-01",
     intro:
-      "La réforme de la facturation électronique change la façon dont les factures circulent entre entreprises. Elle ne supprime pas pour autant le travail administratif d'un cabinet : elle le déplace. Accompagner les clients, suivre leur choix de plateforme et gérer les flux qui restent hors du dispositif sont autant de tâches répétitives.",
+      "La réforme de la facturation électronique change la façon dont les factures circulent entre entreprises. Elle ne supprime pas pour autant le travail administratif d'un cabinet : *elle le déplace*. Accompagner les clients, suivre leur choix de plateforme et gérer les flux qui restent hors du dispositif sont autant de tâches répétitives.",
     sections: [
       {
         heading: "Le calendrier, en deux temps",
         paragraphs: [
-          "Depuis le 1er septembre 2026, toutes les entreprises assujetties à la TVA en France doivent pouvoir recevoir des factures électroniques, et les grandes entreprises et ETI doivent les émettre. Les PME et micro-entreprises devront les émettre à partir du 1er septembre 2027. Les échanges passent par des plateformes agréées.",
+          "**Depuis le 1er septembre 2026**, toutes les entreprises assujetties à la TVA en France doivent pouvoir recevoir des factures électroniques, et les grandes entreprises et ETI doivent les émettre. Les PME et micro-entreprises devront les émettre **à partir du 1er septembre 2027**. Les échanges passent par des plateformes agréées.",
           "Ce calendrier est celui fixé par la loi de finances pour 2024. Vérifiez toujours la version en vigueur sur impots.gouv.fr avant d'informer vos clients.",
         ],
       },
@@ -513,7 +513,7 @@ export const ARTICLES: Article[] = [
       {
         heading: "Automatiser le suivi de bascule des clients",
         paragraphs: [
-          "Un tableau de suivi par client (plateforme choisie, date de raccordement, points bloquants), alimenté par un court questionnaire, et des relances programmées pour ceux qui n'ont pas répondu : c'est un dispositif simple qui évite de passer la rentrée 2027 au téléphone.",
+          "Un tableau de suivi par client (plateforme choisie, date de raccordement, points bloquants), alimenté par un court questionnaire, et des relances programmées pour ceux qui n'ont pas répondu : c'est ==un dispositif simple qui évite de passer la rentrée 2027 au téléphone==.",
         ],
       },
     ],
@@ -546,7 +546,7 @@ export const ARTICLES: Article[] = [
       "Lettre de mission, pièces d'identification, accès bancaires, documents de l'exercice précédent : automatiser l'entrée en relation d'un cabinet comptable.",
     date: "2026-12-01",
     intro:
-      "L'arrivée d'un nouveau client suit toujours le même parcours : la lettre de mission, les pièces d'identification, les documents de l'exercice précédent, les accès. Quand ce parcours repose sur la mémoire d'un collaborateur, il prend des semaines et laisse des trous.",
+      "L'arrivée d'un nouveau client suit toujours le même parcours : la lettre de mission, les pièces d'identification, les documents de l'exercice précédent, les accès. ==Quand ce parcours repose sur la mémoire d'un collaborateur, il prend des semaines et laisse des trous.==",
     sections: [
       {
         heading: "Une liste d'étapes fixe",
@@ -562,7 +562,7 @@ export const ARTICLES: Article[] = [
       {
         heading: "Déclencher le parcours à la signature",
         paragraphs: [
-          "Le point de départ est la décision de travailler ensemble. Dès que la lettre de mission est signée, la suite part : demande des pièces avec un lien de dépôt, invitation dans votre outil de production, proposition de créneau pour le rendez-vous de lancement.",
+          "Le point de départ est la décision de travailler ensemble. **Dès que la lettre de mission est signée, la suite part** : demande des pièces avec un lien de dépôt, invitation dans votre outil de production, proposition de créneau pour le rendez-vous de lancement.",
         ],
       },
       {
@@ -574,7 +574,7 @@ export const ARTICLES: Article[] = [
       {
         heading: "Un tableau des entrées en cours",
         paragraphs: [
-          "L'expert-comptable voit d'un coup d'œil où en est chaque nouveau client : lettre signée, pièces reçues, accès ouverts. Les dossiers qui stagnent remontent d'eux-mêmes.",
+          "L'expert-comptable voit d'un coup d'œil où en est chaque nouveau client : lettre signée, pièces reçues, accès ouverts. **Les dossiers qui stagnent remontent d'eux-mêmes.**",
         ],
       },
     ],
@@ -605,7 +605,7 @@ export const articlesForTool = (tool: string) => ARTICLES.filter((a) => a.tools.
 
 /** Temps de lecture estimé (environ 220 mots par minute). */
 export function readingTime(a: Article) {
-  const text = [a.intro, a.human, ...a.sections.flatMap((s) => [...s.paragraphs, ...(s.list ?? [])])].join(" ")
+  const text = [a.intro, a.human, ...a.sections.flatMap((s) => [...s.paragraphs, ...(s.list ?? [])])].join(" ").replace(/\*\*|==|__/g, "")
   return Math.max(2, Math.round(text.split(/\s+/).length / 220))
 }
 

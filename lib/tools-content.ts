@@ -30,7 +30,7 @@ export const TOOL_PAGES: ToolPage[] = [
     description:
       "Relances depuis Gmail, tableaux Google Sheets mis à jour, documents rangés dans Drive : les automatisations administratives que nous construisons sur Google Workspace.",
     intro:
-      "Gmail, Drive, Sheets et Forms forment souvent le cœur administratif d'une petite entreprise. Ce sont aussi des outils très ouverts à l'automatisation : chaque e-mail, chaque ligne de tableau ou chaque fichier déposé peut déclencher la suite.",
+      "Gmail, Drive, Sheets et Forms forment souvent le cœur administratif d'une petite entreprise. Ce sont aussi des outils très ouverts à l'automatisation : ==chaque e-mail, chaque ligne de tableau ou chaque fichier déposé peut déclencher la suite==.",
     uses: [
       { title: "Relances depuis Gmail", text: "Les relances partent de votre adresse, avec votre signature, et s'arrêtent dès que la réponse arrive." },
       { title: "Google Sheets comme tableau de bord", text: "Un tableau qui se remplit tout seul : inscriptions, pièces reçues, échéances, avec ce qui manque en évidence." },
@@ -59,7 +59,7 @@ export const TOOL_PAGES: ToolPage[] = [
     description:
       "Relances depuis Outlook, fichiers Excel tenus à jour, documents classés dans SharePoint : les automatisations administratives que nous construisons sur Microsoft 365.",
     intro:
-      "Beaucoup de cabinets et d'organismes travaillent dans Outlook et Excel depuis des années. Il n'est pas question de changer : l'automatisation se branche sur Microsoft 365 et prend en charge ce qui se répète.",
+      "Beaucoup de cabinets et d'organismes travaillent dans Outlook et Excel depuis des années. **Il n'est pas question de changer** : l'automatisation se branche sur Microsoft 365 et ==prend en charge ce qui se répète==.",
     uses: [
       { title: "Relances depuis Outlook", text: "Les messages partent de la boîte de la bonne personne, et les réponses lui reviennent comme d'habitude." },
       { title: "Excel tenu à jour", text: "Les informations reçues sont reportées dans vos classeurs, sans copier-coller." },
@@ -88,7 +88,7 @@ export const TOOL_PAGES: ToolPage[] = [
     description:
       "Relance des justificatifs manquants, collecte des pièces, tableaux de suivi : ce que nous automatisons autour de Pennylane pour les cabinets et les entreprises.",
     intro:
-      "Pennylane centralise la comptabilité, mais une partie du travail se passe autour : relancer les clients pour les justificatifs, collecter les documents qui n'arrivent pas d'eux-mêmes, suivre l'avancement des dossiers. Pennylane dispose d'une API publique, ce qui permet d'automatiser ces tâches proprement.",
+      "Pennylane centralise la comptabilité, mais une partie du travail se passe autour : relancer les clients pour les justificatifs, collecter les documents qui n'arrivent pas d'eux-mêmes, suivre l'avancement des dossiers. Pennylane dispose d'une **API publique**, ce qui permet d'automatiser ces tâches proprement.",
     uses: [
       { title: "Relance des justificatifs manquants", text: "Les opérations sans pièce sont lues régulièrement, et chaque client reçoit un seul message clair avec ce qui manque." },
       { title: "Collecte des documents hors flux", text: "Notes de frais, tickets ou factures étrangères arrivent par un lien de dépôt et sont transmis au bon endroit." },
@@ -114,7 +114,7 @@ export const TOOL_PAGES: ToolPage[] = [
     description:
       "Relances de devis, relances de factures, fiches clients complétées : les automatisations administratives que nous construisons autour de Sellsy.",
     intro:
-      "Sellsy réunit les clients, les devis et les factures. Ce qui reste à la main, ce sont souvent les relances et le va-et-vient avec les autres outils : la messagerie, les documents, le tableau de suivi. Sellsy dispose d'une API, ce qui permet de relier tout cela.",
+      "Sellsy réunit les clients, les devis et les factures. Ce qui reste à la main, ce sont souvent les relances et le va-et-vient avec les autres outils : la messagerie, les documents, le tableau de suivi. Sellsy dispose d'une **API**, ce qui permet ==de relier tout cela==.",
     uses: [
       { title: "Relances de devis", text: "Un devis sans réponse déclenche une relance polie au bout de quelques jours, puis une alerte au commercial." },
       { title: "Relances de factures", text: "Les factures échues sont relancées à un rythme défini, et la relance s'arrête au paiement." },
@@ -141,7 +141,7 @@ export const TOOL_PAGES: ToolPage[] = [
     description:
       "Bases Notion alimentées automatiquement, tableaux de suivi, relances déclenchées depuis une base : les automatisations que nous construisons autour de Notion.",
     intro:
-      "Notion sert souvent de tableau de bord à une petite équipe : suivi des clients, des sessions, des dossiers. Son API permet de l'alimenter automatiquement et de déclencher des actions à partir de ce qui y change.",
+      "Notion sert souvent de tableau de bord à une petite équipe : suivi des clients, des sessions, des dossiers. Son API permet de ==l'alimenter automatiquement== et de déclencher des actions à partir de ce qui y change.",
     uses: [
       { title: "Bases alimentées automatiquement", text: "Une inscription, un e-mail reçu ou un formulaire rempli crée ou met à jour la bonne fiche." },
       { title: "Actions déclenchées par un statut", text: "Passer une fiche à « prêt » envoie le document, prévient la bonne personne ou programme une relance." },

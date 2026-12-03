@@ -10,6 +10,7 @@ import { BookingButton, BookingNotice } from "@/components/booking-button"
 import { Illustration } from "@/components/ui/photo"
 import { TRADES, PRICING } from "@/lib/automation-content"
 import { cn } from "@/lib/utils"
+import { plain } from "@/lib/rich"
 
 const BASE = "https://mobem-solutions.com"
 const URL = `${BASE}/automatisation-nantes`
@@ -83,7 +84,7 @@ const jsonLd = {
     },
     {
       "@type": "FAQPage",
-      mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+      mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: plain(f.answer) } })),
     },
   ],
 }

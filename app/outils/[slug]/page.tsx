@@ -13,6 +13,7 @@ import { getTrade, TRUST_LINE } from "@/lib/automation-content"
 import { articlesForTool } from "@/lib/articles"
 import { TOOL_PAGES, getToolPage } from "@/lib/tools-content"
 import { cn } from "@/lib/utils"
+import { Rich, plain } from "@/lib/rich"
 
 const BASE = "https://mobem-solutions.com"
 
@@ -51,7 +52,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       },
       {
         "@type": "FAQPage",
-        mainEntity: t.faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+        mainEntity: t.faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: plain(f.answer) } })),
       },
     ],
   }
@@ -76,7 +77,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
               <h1 id="tool-heading" className="type-title mt-4 max-w-[20ch] text-ink text-balance">
                 Automatiser vos tâches administratives avec {t.name}
               </h1>
-              <p className="type-lead mt-6 max-w-[58ch] text-ink-2">{t.intro}</p>
+              <p className="type-lead mt-6 max-w-[58ch] text-ink-2"><Rich text={t.intro} /></p>
               <div className="mt-8 max-w-[440px]">
                 <BookingButton>
                   Réserver un échange de 20 min
@@ -101,7 +102,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
               {t.uses.map((u, i) => (
                 <li key={u.title} className={cn("rounded-lg p-6 sm:p-8", ["bg-butter", "bg-lavender", "bg-sage", "bg-peach"][i % 4], SCROLL_ITEM)}>
                   <h3 className="type-h3 text-ink">{u.title}</h3>
-                  <p className="mt-3 text-[15.5px] leading-[1.65] text-ink/80">{u.text}</p>
+                  <p className="mt-3 text-[15.5px] leading-[1.65] text-ink/80"><Rich text={u.text} /></p>
                 </li>
               ))}
             </ul>
@@ -134,7 +135,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             </div>
             <div className="rounded-lg bg-paper p-6 sm:p-8">
               <h2 className="type-h3 text-ink">Comment ça se branche</h2>
-              <p className="mt-3 text-[16px] leading-[1.7] text-ink-2">{t.connection}</p>
+              <p className="mt-3 text-[16px] leading-[1.7] text-ink-2"><Rich text={t.connection} /></p>
               <p className="type-caption mt-6 text-ink-3">
                 {t.name} est une marque de son éditeur. Mobem Solutions n&apos;est ni partenaire ni affiliée.
               </p>

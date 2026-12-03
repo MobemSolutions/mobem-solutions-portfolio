@@ -11,8 +11,9 @@ export function CalculatorSection({ trade, tone = "sand" }: { trade?: string; to
           eyebrow="Calculateur"
           title="Combien de temps y passez-vous vraiment ?"
           text="Choisissez une tâche, ajustez la fréquence et la durée : vous voyez ce qu'elle vous coûte chaque année."
+          className="max-sm:[&>p:last-child]:hidden"
         />
-        <TimeCalculator trade={trade} className="mt-8 md:mt-12" />
+        <TimeCalculator trade={trade} className="mt-6 md:mt-12" />
       </Container>
     </Section>
   )

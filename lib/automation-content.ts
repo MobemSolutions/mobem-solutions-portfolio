@@ -95,7 +95,7 @@ export const TRADES: Trade[] = [
     eyebrow: "Organismes de formation",
     headline: "Vos preuves Qualiopi se tiennent à jour toutes seules",
     intro:
-      "Convocations, émargements, questionnaires à chaud et à froid, relances OPCO : chaque session laisse des traces à classer. Nous les faisons partir et se ranger d'elles-mêmes, pour que l'audit se prépare sans courir après les documents.",
+      "Convocations, émargements, questionnaires à chaud et à froid, relances OPCO : chaque session laisse des traces à classer. Nous les faisons **partir et se ranger d'elles-mêmes**, pour que ==l'audit se prépare sans courir après les documents==.",
     flow: [
       { icon: "user-plus", label: "Inscription" },
       { icon: "send", label: "Convocation" },
@@ -108,7 +108,7 @@ export const TRADES: Trade[] = [
       {
         icon: "send",
         title: "Convocations et rappels",
-        text: "Dès qu'un stagiaire est inscrit, la convocation part avec le programme, le lieu et les horaires. Un rappel suit la veille.",
+        text: "**Dès qu'un stagiaire est inscrit**, la convocation part avec le programme, le lieu et les horaires. Un rappel suit la veille.",
       },
       {
         icon: "pen",
@@ -118,12 +118,12 @@ export const TRADES: Trade[] = [
       {
         icon: "clipboard",
         title: "Questionnaires de satisfaction",
-        text: "Questionnaire à chaud le dernier jour, à froid quelques semaines après. Les retardataires sont relancés, les réponses consolidées.",
+        text: "Questionnaire à chaud le dernier jour, à froid quelques semaines après. Les retardataires sont **relancés**, les réponses **consolidées**.",
       },
       {
         icon: "file-up",
         title: "Dossiers OPCO",
-        text: "Les pièces attendues par l'OPCO sont rassemblées dans le bon dossier et les relances partent à la bonne date.",
+        text: "Les pièces attendues par l'OPCO sont rassemblées dans le bon dossier et les relances partent ==à la bonne date==.",
       },
     ],
     faq: [
@@ -175,10 +175,10 @@ export const TRADES: Trade[] = [
       },
       {
         title: "Préparer un audit sans courir",
-        text: "Chaque preuve est rangée par session au moment où elle arrive, et un tableau montre ce qui manque. L'automatisation organise vos preuves ; la conformité Qualiopi reste évaluée par votre certificateur.",
+        text: "Chaque preuve est rangée par session **au moment où elle arrive**, et ==un tableau montre ce qui manque==. L'automatisation organise vos preuves ; la conformité Qualiopi reste évaluée par votre certificateur.",
       },
     ],
-    human: "Le contenu pédagogique, l'accueil des stagiaires, les réponses aux cas particuliers et les décisions de financement restent chez vous. L'automatisation s'occupe de ce qui se répète.",
+    human: "Le contenu pédagogique, l'accueil des stagiaires, les réponses aux cas particuliers et les décisions de financement **restent chez vous**. L'automatisation s'occupe de ce qui se répète.",
     metaTitle: "Automatisation pour organismes de formation Qualiopi | Mobem Solutions",
     metaDescription:
       "Convocations, émargements, preuves d'audit, relances OPCO : vos tâches Qualiopi tournent toutes seules, sur vos propres outils. Échange gratuit de 20 min.",
@@ -192,7 +192,7 @@ export const TRADES: Trade[] = [
     eyebrow: "Courtiers en assurance",
     headline: "Les pièces arrivent, les échéances se relancent",
     intro:
-      "Collecte des pièces, relances avant échéance, traçabilité du devoir de conseil : votre cabinet passe des heures à courir après les justificatifs. Nous automatisons la collecte et le suivi, et vos chargés de clientèle retrouvent du temps pour conseiller.",
+      "Collecte des pièces, relances avant échéance, traçabilité du devoir de conseil : votre cabinet passe ==des heures à courir après les justificatifs==. Nous automatisons la collecte et le suivi, et vos chargés de clientèle retrouvent du temps pour conseiller.",
     flow: [
       { icon: "calendar", label: "Échéance" },
       { icon: "bell", label: "Relance" },
@@ -205,22 +205,22 @@ export const TRADES: Trade[] = [
       {
         icon: "file-up",
         title: "Collecte des pièces",
-        text: "Le client reçoit la liste exacte des justificatifs à fournir. Chaque pièce reçue est renommée et rangée dans son dossier.",
+        text: "Le client reçoit **la liste exacte** des justificatifs à fournir. Chaque pièce reçue est renommée et rangée dans son dossier.",
       },
       {
         icon: "calendar",
         title: "Relances d'échéances",
-        text: "Les contrats qui arrivent à échéance sont repérés à l'avance et la relance part au bon moment, avec le bon interlocuteur en copie.",
+        text: "Les contrats qui arrivent à échéance sont repérés **à l'avance** et la relance part ==au bon moment==, avec le bon interlocuteur en copie.",
       },
       {
         icon: "shield",
         title: "Devoir de conseil",
-        text: "Les recueils de besoins et les documents remis sont horodatés et archivés : la trace existe sans saisie supplémentaire.",
+        text: "Les recueils de besoins et les documents remis sont horodatés et archivés : la trace existe **sans saisie supplémentaire**.",
       },
       {
         icon: "bell",
         title: "Pièces manquantes",
-        text: "Un tableau montre en un coup d'œil les dossiers incomplets. Les relances partent seules, jusqu'à réception.",
+        text: "Un tableau montre **en un coup d'œil** les dossiers incomplets. Les relances partent seules, jusqu'à réception.",
       },
     ],
     faq: [
@@ -275,7 +275,7 @@ export const TRADES: Trade[] = [
         text: "Les recueils de besoins et les documents remis sont horodatés et archivés au moment où ils partent. Le jour où l'on vous demande ce qui a été remis, et quand, la réponse est dans le dossier.",
       },
     ],
-    human: "Le conseil, le choix des garanties et la relation avec vos clients restent entre vos mains. L'automatisation vous évite de chercher où en est chaque dossier.",
+    human: "Le conseil, le choix des garanties et la relation avec vos clients **restent entre vos mains**. L'automatisation vous évite de chercher où en est chaque dossier.",
     metaTitle: "Automatisation pour courtiers en assurance | Mobem Solutions",
     metaDescription:
       "Collecte de pièces, relances d'échéances, traçabilité du devoir de conseil : automatisées sur vos propres outils. Échange gratuit de 20 min.",
@@ -289,7 +289,7 @@ export const TRADES: Trade[] = [
     eyebrow: "Cabinets d'expertise comptable",
     headline: "Les justificatifs manquants se réclament d'eux-mêmes",
     intro:
-      "Relance des pièces manquantes, tri de la boîte mail, onboarding des nouveaux clients, factures reçues à classer : autant de tâches qui reviennent chaque mois. Nous les automatisons pour que vos collaborateurs se concentrent sur la production et le conseil.",
+      "Relance des pièces manquantes, tri de la boîte mail, onboarding des nouveaux clients, factures reçues à classer : ==autant de tâches qui reviennent chaque mois==. Nous les automatisons pour que vos collaborateurs se concentrent sur la production et le conseil.",
     flow: [
       { icon: "mail", label: "Mail reçu" },
       { icon: "tags", label: "Tri client" },
@@ -302,22 +302,22 @@ export const TRADES: Trade[] = [
       {
         icon: "bell",
         title: "Relance des pièces manquantes",
-        text: "Chaque client reçoit la liste de ce qui manque pour sa période, puis une relance tant que ce n'est pas arrivé.",
+        text: "Chaque client reçoit **la liste de ce qui manque** pour sa période, puis une relance ==tant que ce n'est pas arrivé==.",
       },
       {
         icon: "mail",
         title: "Tri de la boîte mail",
-        text: "Les mails entrants sont classés par client et par nature : facture, relevé, question, urgence. Plus rien ne se perd.",
+        text: "Les mails entrants sont classés par client et par nature : facture, relevé, question, urgence. **Plus rien ne se perd.**",
       },
       {
         icon: "user-plus",
         title: "Onboarding client",
-        text: "Lettre de mission, liste des documents, accès : le nouveau client reçoit tout dans l'ordre, sans que personne n'ait à y penser.",
+        text: "Lettre de mission, liste des documents, accès : le nouveau client reçoit tout dans l'ordre, *sans que personne n'ait à y penser*.",
       },
       {
         icon: "receipt",
         title: "Factures reçues",
-        text: "Les factures sont extraites des mails, renommées et déposées dans le bon dossier. Utile aussi pour préparer la facture électronique.",
+        text: "Les factures sont extraites des mails, renommées et déposées dans le bon dossier. Utile aussi pour préparer ==la facture électronique==.",
       },
     ],
     faq: [
@@ -372,7 +372,7 @@ export const TRADES: Trade[] = [
         text: "Organiser dès maintenant le flux des factures reçues rend le passage à votre plateforme agréée plus simple. Les échéances exactes dépendent de la taille de vos clients et de la réglementation en vigueur.",
       },
     ],
-    human: "La saisie comptable, la révision et le conseil restent le cœur de votre métier. L'automatisation vous rend le temps passé à réclamer et à trier.",
+    human: "La saisie comptable, la révision et le conseil restent **le cœur de votre métier**. L'automatisation vous rend le temps passé à réclamer et à trier.",
     metaTitle: "Automatisation pour cabinets d'expertise comptable | Mobem Solutions",
     metaDescription:
       "Relance des pièces manquantes, tri de la boîte mail, onboarding client, factures reçues : automatisés sur vos propres outils. Échange gratuit de 20 min.",
@@ -437,22 +437,22 @@ export const METHOD_STEPS = [
   {
     num: "01",
     title: "Diagnostiquer",
-    text: "Un premier échange de 20 minutes pour passer en revue vos tâches répétitives et vos outils, et estimer le temps récupérable. Ensuite, nous repérons celles qui valent la peine d'être automatisées.",
+    text: "Un premier échange de 20 minutes pour passer en revue vos tâches répétitives et vos outils, et **estimer le temps récupérable**. Ensuite, nous repérons celles qui valent la peine d'être automatisées.",
   },
   {
     num: "02",
     title: "Automatiser",
-    text: "Nous mettons l'automatisation en service, reliée à vos outils actuels, hébergée chez nous ou chez vous. Vous validez chaque étape avant la mise en route.",
+    text: "Nous mettons l'automatisation en service, reliée à vos outils actuels, hébergée chez nous ou chez vous. ==Vous validez chaque étape== avant la mise en route.",
   },
   {
     num: "03",
     title: "Mesurer",
-    text: "Nous comparons le temps passé avant et après. Vous savez combien d'heures vous récupérez chaque mois, chiffres à l'appui.",
+    text: "Nous comparons le temps passé avant et après. Vous savez **combien d'heures vous récupérez** chaque mois, *chiffres à l'appui*.",
   },
   {
     num: "04",
     title: "Maintenir",
-    text: "Nous surveillons, nous ajustons quand vos outils changent, et vous êtes alerté si une automatisation échoue.",
+    text: "Nous surveillons, nous ajustons quand vos outils changent, et ==vous êtes alerté== si une automatisation échoue.",
   },
 ]
 
@@ -692,22 +692,22 @@ export const FAQ = [
   {
     question: "Faut-il changer nos outils ?",
     answer:
-      "Non. Nous automatisons ce que vous utilisez déjà : votre messagerie, vos tableurs, votre stockage de documents, votre logiciel métier. Si un outil manque vraiment, nous vous le disons pendant notre échange.",
+      "**Non.** Nous automatisons ==ce que vous utilisez déjà== : votre messagerie, vos tableurs, votre stockage de documents, votre logiciel métier. Si un outil manque vraiment, nous vous le disons pendant notre échange.",
   },
   {
     question: "Où sont nos données ?",
     answer:
-      "Vos fichiers restent dans vos outils habituels. L'automatisation, elle, tourne par défaut sur notre serveur en Europe, dans un espace dédié à votre entreprise ; si vous préférez, nous l'installons sur vos propres comptes. Dans les deux cas, un contrat RGPD encadre notre intervention.",
+      "**Vos fichiers restent dans vos outils habituels.** L'automatisation, elle, tourne par défaut sur notre serveur en Europe, dans un espace dédié à votre entreprise ; si vous préférez, nous l'installons sur vos propres comptes. Dans les deux cas, un contrat RGPD encadre notre intervention.",
   },
   {
     question: "Que se passe-t-il si une automatisation échoue ?",
     answer:
-      "Vous êtes alerté, et nous aussi. Avec la maintenance, nous corrigeons et relançons le traitement. Sans maintenance, vous gardez une documentation claire de ce qui a été installé.",
+      "**Vous êtes alerté, et nous aussi.** Avec la maintenance, nous corrigeons et relançons le traitement. Sans maintenance, vous gardez une documentation claire de ce qui a été installé.",
   },
   {
     question: "Combien d'heures peut-on vraiment récupérer ?",
     answer:
-      "Ça dépend de vos tâches, c'est tout l'objet de notre premier échange. Les volumes affichés sur ce site sont des exemples types : pour vous, nous mesurons le temps passé avant et après, et vous donnons le vrai chiffre.",
+      "Ça dépend de vos tâches, c'est ==tout l'objet de notre premier échange==. Les volumes affichés sur ce site sont des exemples types : pour vous, nous mesurons le temps passé avant et après, et vous donnons le vrai chiffre.",
   },
   {
     question: "Quels outils techniques utilisez-vous ?",

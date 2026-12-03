@@ -1,5 +1,6 @@
 import { Plus } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Rich } from "@/lib/rich"
 
 /** Sur mobile : rangée de cartes qui défile horizontalement (avec un aperçu de la suivante). Grille à partir de md. */
 export const SCROLL_ROW =
@@ -91,7 +92,7 @@ export function SectionHeading({ id, eyebrow, title, text, align = "left", as: T
       </Tag>
       {text && (
         <p className={cn("type-lead mt-5 max-w-[60ch]", inverted ? "text-white/70" : "text-ink-2", align === "center" && "mx-auto")}>
-          {text}
+          {typeof text === "string" ? <Rich text={text} /> : text}
         </p>
       )}
     </div>
@@ -119,7 +120,7 @@ export function FaqList({ items, className }: { items: { question: string; answe
               <Plus className="h-4 w-4" strokeWidth={2} />
             </span>
           </summary>
-          <p className="max-w-[68ch] pb-6 pr-10 text-[15.5px] leading-[1.7] text-ink-2">{item.answer}</p>
+          <p className="max-w-[68ch] pb-6 pr-10 text-[15.5px] leading-[1.7] text-ink-2"><Rich text={item.answer} /></p>
         </details>
       ))}
     </div>

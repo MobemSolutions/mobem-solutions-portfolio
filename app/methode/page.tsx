@@ -9,6 +9,7 @@ import { BookingButton, BookingNotice } from "@/components/booking-button"
 import { Illustration } from "@/components/ui/photo"
 import { Trust, Faq } from "@/components/home/sections"
 import { FAQ, METHOD_STEPS } from "@/lib/automation-content"
+import { Rich } from "@/lib/rich"
 
 export const metadata: Metadata = {
   title: "Méthode — Diagnostiquer avant de prescrire | Mobem Solutions",
@@ -98,7 +99,7 @@ export default function MethodePage() {
                       <div>
                         <p className="pt-2 text-[14px] font-semibold text-ink-3">Étape {i + 1}</p>
                         <h3 className="type-section mt-2 text-ink">{step.title}</h3>
-                        <p className="mt-4 max-w-[58ch] text-[16px] leading-[1.65] text-ink-2">{step.text}</p>
+                        <p className="mt-4 max-w-[58ch] text-[16px] leading-[1.65] text-ink-2"><Rich text={step.text} /></p>
                         <dl className="mt-6 grid gap-4 sm:grid-cols-2">
                           <div className="border-t border-line pt-4">
                             <dt className="eyebrow text-ink-3">Ce qu&apos;on fait</dt>

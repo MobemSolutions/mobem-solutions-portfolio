@@ -536,3 +536,25 @@ a:hover .logo-mark { transform: rotate(-10deg); }
   outline-offset: 4px;
   border-radius: 6px;
 }
+
+/* Mise en valeur des textes (lib/rich.tsx) : feutre jaune sur la moitié basse, souligné bordeaux */
+mark.hl {
+  color: inherit;
+  background: linear-gradient(transparent 50%, #f4d778 50%, #f4d778 94%, transparent 94%);
+  padding: 0 0.12em;
+  margin: 0 -0.04em;
+  border-radius: 0.15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Sur un fond déjà jaune, le feutre passe en pêche pour rester visible */
+.bg-butter mark.hl, .bg-butter .hl { background: linear-gradient(transparent 52%, var(--color-peach) 52%, var(--color-peach) 94%, transparent 94%); }
+.ul {
+  text-decoration: underline;
+  text-decoration-color: var(--color-brand);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+/* Sur fond sombre, le texte surligné repasse en encre pour garder le contraste */
+.bg-night mark.hl, .bg-plum mark.hl, .bg-ink mark.hl { color: var(--color-ink); }
+.bg-night .ul, .bg-plum .ul, .bg-ink .ul { text-decoration-color: var(--color-butter); }

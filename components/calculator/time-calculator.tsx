@@ -78,7 +78,7 @@ export function TimeCalculator({ trade = "general", className }: { trade?: strin
       <div className="flex flex-col gap-4 p-5 sm:gap-7 sm:p-9">
         <fieldset className="min-w-0">
           <legend className="text-[14.5px] font-semibold text-ink">La tâche</legend>
-          <div className="-mx-5 mt-2.5 flex gap-2 overflow-x-auto px-5 pb-1 scrollbar-none sm:-mx-9 sm:px-9 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
+          <div className="mt-2.5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {presets.map((p, i) => (
               <button
                 key={p.label}
@@ -86,7 +86,7 @@ export function TimeCalculator({ trade = "general", className }: { trade?: strin
                 aria-pressed={preset === i}
                 onClick={() => pick(i)}
                 className={cn(
-                  "shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-[13.5px] font-semibold transition-colors",
+                  "rounded-2xl px-3 py-2 text-left text-[13px] font-semibold leading-[1.25] transition-colors sm:rounded-full sm:px-3.5 sm:text-[13.5px] sm:whitespace-nowrap",
                   preset === i ? "bg-ink text-white" : "bg-cream text-ink ring-1 ring-inset ring-ink/10 hover:bg-butter"
                 )}
               >
@@ -121,23 +121,32 @@ export function TimeCalculator({ trade = "general", className }: { trade?: strin
       {/* Résultat */}
       <div className="flex flex-col bg-butter p-5 sm:p-9" aria-live="polite">
         <p className="text-[14px] font-semibold text-ink/70">Temps passé sur cette tâche</p>
-        <p className="mt-1.5 font-display text-[46px] font-[420] leading-none sm:mt-2 tracking-[-0.03em] text-ink tabular-nums sm:text-[72px]">
+        <div className="mt-1.5 flex items-end justify-between gap-4 sm:block">
+        <p className="font-display text-[46px] font-[420] leading-none sm:mt-2 tracking-[-0.03em] text-ink tabular-nums sm:text-[72px]">
           {fmt(hours)} h<span className="text-[0.4em] tracking-normal"> / an</span>
         </p>
-        <p className="mt-2 text-[15px] leading-[1.5] text-ink/80 sm:mt-3 sm:text-[15.5px]">
-          soit environ <strong className="font-semibold text-ink">{fmt(days)} jours de travail</strong> et{" "}
-          <strong className="font-semibold text-ink">{fmt(euros)} €</strong> par an.
+        <p className="text-right text-[14px] leading-[1.35] text-ink/80 sm:mt-3 sm:text-left sm:text-[15.5px] sm:leading-[1.5]">
+          <span className="sm:hidden">
+            ≈ <strong className="font-semibold text-ink">{fmt(days)} jours</strong>
+            <br />≈ <strong className="font-semibold text-ink">{fmt(euros)} €</strong>
+          </span>
+          <span className="max-sm:hidden">
+            soit environ <strong className="font-semibold text-ink">{fmt(days)} jours de travail</strong> et{" "}
+            <strong className="font-semibold text-ink">{fmt(euros)} €</strong> par an.
+          </span>
         </p>
-        <p className="mt-4 border-t border-ink/10 pt-4 text-[12.5px] leading-[1.5] text-ink/70 sm:mt-5 sm:pt-5 sm:text-[13.5px]">
+        </div>
+        <p className="mt-5 border-t border-ink/10 pt-5 text-[13.5px] leading-[1.55] text-ink/70 max-sm:hidden">
           C&apos;est une estimation du temps passé aujourd&apos;hui. La part réellement automatisable dépend de vos outils : nous la mesurons avec vous pendant
           l&apos;échange.
         </p>
-        <div className="mt-auto pt-5 sm:pt-7">
+        <div className="mt-auto pt-4 sm:pt-7">
           <BookingButton className="w-full">
             Voir ce qu&apos;on peut récupérer
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </BookingButton>
-          <BookingNotice />
+          <p className="mt-2 text-[12px] text-ink/65 sm:hidden">Estimation du temps passé aujourd&apos;hui, à affiner ensemble.</p>
+          <BookingNotice className="max-sm:hidden" />
         </div>
       </div>
     </div>

@@ -7,24 +7,15 @@ const nextConfig = {
   images: {
     qualities: [75, 90],
   },
-  // Anciennes pages SEO de l'offre « création de sites » (métiers × villes, plan du site) :
-  // redirigées pour conserver le référencement acquis sans publier de contenu hors sujet.
+  // Les anciennes pages de l'agence web (métiers × villes, réalisations, plan du site…) répondent « 410 supprimée »
+  // dans proxy.ts, pour sortir au plus vite des moteurs de recherche. Ici, seulement les redirections encore utiles.
   async redirects() {
-    const trades = 'organismes-de-formation|courtiers-assurance|cabinets-comptables'
     return [
-      { source: '/metiers/comptable/:ville*', destination: '/metiers/cabinets-comptables', permanent: true },
-      { source: `/metiers/:slug((?!${trades})[^/]+)/:ville*`, destination: '/metiers', permanent: true },
-      { source: '/villes/:path*', destination: '/', permanent: true },
-      { source: '/plan-du-site', destination: '/', permanent: true },
-      // Ancien portfolio de sites web
-      { source: '/realisations/:path*', destination: '/#exemples', permanent: true },
       { source: '/tarifs', destination: '/#tarifs', permanent: false },
       // L'ancien « diagnostic gratuit » est devenu l'échange découverte de 20 minutes
       { source: '/tarifs/diagnostic', destination: '/tarifs/echange-decouverte', permanent: true },
-      // Ancien blog et newsletter
+      // L'ancien blog renvoie vers les ressources
       { source: '/blog/:path*', destination: '/ressources', permanent: true },
-      { source: '/newsletter/:path*', destination: '/', permanent: true },
-      { source: '/studio/:path*', destination: '/', permanent: true },
     ]
   },
   async headers() {

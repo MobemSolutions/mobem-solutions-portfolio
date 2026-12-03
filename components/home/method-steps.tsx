@@ -1,6 +1,7 @@
 import { METHOD_STEPS } from "@/lib/automation-content"
 import { SCROLL_ROW, SCROLL_ITEM } from "@/components/home/primitives"
 import { cn } from "@/lib/utils"
+import { Rich } from "@/lib/rich"
 
 const TONES = ["bg-butter", "bg-peach", "bg-lavender", "bg-sage"]
 
@@ -17,7 +18,7 @@ export function MethodSteps() {
             {i + 1}
           </span>
           <h3 className="type-h3 mt-6 text-ink">{step.title}</h3>
-          <p className="mt-3 text-[15px] leading-[1.65] text-ink-2">{step.text}</p>
+          <p className="mt-3 text-[15px] leading-[1.65] text-ink-2"><Rich text={step.text} /></p>
         </li>
       ))}
     </ol>

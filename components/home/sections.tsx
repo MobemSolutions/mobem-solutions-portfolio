@@ -13,6 +13,7 @@ import { TOOL_LOGOS, ToolLogo } from "@/components/home/tool-logos"
 import { ContactButton } from "@/components/contact-form"
 import { Illustration } from "@/components/ui/photo"
 import { CopyEmailButton } from "@/components/ui/copy-email-button"
+import { Rich } from "@/lib/rich"
 
 /* ─── Hero ────────────────────────────────────────── */
 /** Titre centré, puis une bande de trois cadres colorés : celui du milieu au premier plan, les deux autres qui dépassent. */
@@ -25,7 +26,7 @@ export function Hero() {
         </h1>
         <p className="type-lead mt-7 max-w-[56ch] text-ink-2">
           Relances, collecte de pièces, preuves d&apos;audit, tri des mails : nous repérons ce qui vous fait perdre du temps,
-          l&apos;automatisons sur vos propres outils, et mesurons les heures que vous récupérez.
+          l&apos;automatisons <strong className="font-semibold text-ink">sur vos propres outils</strong>, et <mark className="hl">mesurons les heures que vous récupérez</mark>.
         </p>
         <div className="mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-5">
           <BookingButton className="max-sm:w-full">
@@ -103,19 +104,19 @@ export function ToolsStrip({ tone = "sand" }: { tone?: "sand" | "paper" | "cream
 const BENEFITS = [
   {
     title: "Moins de saisie",
-    text: "Les informations reçues, bulletins, factures ou formulaires, sont extraites et reportées dans vos tableaux ou votre logiciel métier.",
+    text: "Les informations reçues, bulletins, factures ou formulaires, sont **extraites et reportées** dans vos tableaux ou votre logiciel métier.",
     tone: "bg-sky",
     span: "md:col-span-4",
   },
   {
     title: "Moins de relances",
-    text: "Les relances partent au bon moment, au bon interlocuteur, et continuent jusqu'à réception.",
+    text: "Les relances partent au bon moment, au bon interlocuteur, et ==continuent jusqu'à réception==.",
     tone: "bg-peach",
     span: "md:col-span-3",
   },
   {
     title: "Moins de documents à rechercher",
-    text: "Chaque pièce reçue est renommée et rangée dans le bon dossier. Un tableau montre ce qui manque.",
+    text: "Chaque pièce reçue est renommée et rangée dans le bon dossier. **Un tableau montre ce qui manque.**",
     tone: "bg-sage",
     span: "md:col-span-3",
   },
@@ -143,14 +144,14 @@ export function Benefits() {
               data-delay={String(i * 100)}
             >
               <h3 className="type-h3 max-w-[18ch] text-ink">{b.title}</h3>
-              <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.65] text-ink/75">{b.text}</p>
+              <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.65] text-ink/75"><Rich text={b.text} /></p>
             </article>
           ))}
           <div className={cn("md:hidden", SCROLL_ROW)}>
             {[saisie, relances, documents].map((b) => (
               <article key={b.title} className={cn("rounded-lg p-6", b.tone, SCROLL_ITEM)}>
                 <h3 className="type-h3 text-ink">{b.title}</h3>
-                <p className="mt-3 text-[15px] leading-[1.6] text-ink/75">{b.text}</p>
+                <p className="mt-3 text-[15px] leading-[1.6] text-ink/75"><Rich text={b.text} /></p>
               </article>
             ))}
           </div>
@@ -214,7 +215,7 @@ export function FeaturedTrade() {
           <h2 id="formation-heading" className="type-section mt-4 max-w-[16ch] text-ink text-balance">
             {trade.headline}
           </h2>
-          <p className="type-lead mt-5 max-w-[52ch] text-ink-2">{trade.intro}</p>
+          <p className="type-lead mt-5 max-w-[52ch] text-ink-2"><Rich text={trade.intro} /></p>
           <div className="mt-8 border-t border-ink/10">
             {trade.tasks.map((task, i) => (
               <details key={task.title} className="faq-details group border-b border-ink/10" open={i === 0}>
@@ -224,7 +225,7 @@ export function FeaturedTrade() {
                     <Plus className="h-3.5 w-3.5" strokeWidth={2} />
                   </span>
                 </summary>
-                <p className="max-w-[56ch] pb-5 pr-10 text-[15.5px] leading-[1.65] text-ink-2">{task.text}</p>
+                <p className="max-w-[56ch] pb-5 pr-10 text-[15.5px] leading-[1.65] text-ink-2"><Rich text={task.text} /></p>
               </details>
             ))}
           </div>
