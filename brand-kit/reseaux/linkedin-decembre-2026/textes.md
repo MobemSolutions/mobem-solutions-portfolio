@@ -83,3 +83,49 @@ Gratuite, sans newsletter. Lien en commentaire.
 
 **Premier commentaire :**
 La checklist, envoyée par e-mail en PDF : https://mobem-solutions.com/metiers/organismes-de-formation
+
+---
+
+## Post 4 · « La semaine d'une responsable administrative » (le post à forte portée)
+
+**Visuel :** `post-4-carrousel-semaine-type.pdf` (9 pages, à publier comme « Document », titre : *La semaine d'une responsable administrative en organisme de formation*)
+
+**Pourquoi il devrait circuler :** chaque page raconte une situation que les équipes vivent vraiment. Les gens se reconnaissent, commentent « c'est exactement ça » et le transfèrent à leur collègue ou à leur direction. Publiez-le un mardi ou un mercredi entre 8 h et 9 h, et restez disponible la première heure pour répondre aux commentaires : c'est elle qui décide de la portée.
+
+**Texte :**
+
+Lundi, 8 h 47. 23 inscriptions sont arrivées pendant le week-end.
+
+23 convocations à envoyer. Même programme, même adresse, mêmes horaires. Copiés-collés 23 fois, avec la petite peur de se tromper de date.
+
+Mardi, il manque deux signatures sur l'émargement de jeudi. Le formateur est déjà en session à l'autre bout du département.
+
+Mercredi, le dossier OPCO revient : il manque l'attestation d'assiduité. Elle existe. Quelque part. Dans une pièce jointe du mois dernier.
+
+Jeudi, on s'aperçoit que le questionnaire à froid de septembre n'est jamais parti. Personne ne l'a oublié exprès : il n'était dans aucun agenda.
+
+Vendredi, 17 h 12, le mail de l'auditeur tombe. Visite de surveillance dans trois semaines.
+
+Si vous travaillez dans un organisme de formation, vous avez sûrement reconnu au moins deux jours de cette semaine.
+
+Ce qui me frappe, quand j'échange avec des équipes, c'est que rien de tout ça n'est difficile. Personne n'a besoin d'aide pour envoyer une convocation. Le problème, c'est que c'est répétitif, éparpillé dans cinq outils différents, et que ça ne s'arrête jamais. Une seule personne fait le lien entre tout, et tient le tout dans sa tête.
+
+Or ces tâches ont un point commun : elles partent toutes d'un événement clair. Une inscription. Une fin de demi-journée. Une fin de session. Et ce genre de tâche se confie très bien à une automatisation :
+→ la convocation part dès l'inscription, avec un rappel la veille
+→ les émargements sont vérifiés et les manquants relancés
+→ chaque pièce se range dans le dossier de la session
+→ le questionnaire à froid est programmé dès la fin de la formation
+→ un tableau montre, à tout moment, ce qui est complet et ce qui manque pour l'audit
+
+Ce qui reste entre vos mains ? Les stagiaires, les formateurs, la pédagogie. Autrement dit, le métier.
+
+Et pas besoin de changer de logiciel : tout se branche sur ce que vous utilisez déjà, votre messagerie, votre tableur, votre espace de stockage.
+
+J'ai déroulé la semaine complète dans le carrousel, avec pour chaque jour ce qui pourrait tourner tout seul.
+
+Et vous, c'est quel jour de la semaine qui vous parle le plus ?
+
+#Qualiopi #OrganismeDeFormation #FormationProfessionnelle #Automatisation #OPCO
+
+**Premier commentaire :**
+Pour faire le point sur votre propre semaine, la checklist des 10 tâches à automatiser dans un organisme de formation (gratuite, une page, à cocher) : https://mobem-solutions.com/metiers/organismes-de-formation
