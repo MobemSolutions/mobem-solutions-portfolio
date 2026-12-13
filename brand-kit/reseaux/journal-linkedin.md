@@ -1,0 +1,22 @@
+# Journal des posts LinkedIn · Mobem
+
+Tenu à jour à chaque nouveau post, pour varier les sujets, les formats et les angles.
+Cible prioritaire : organismes de formation (Loire-Atlantique d'abord), puis courtiers et cabinets comptables.
+Règles : pas de chiffre client inventé (estimations présentées comme telles), lien en premier commentaire, ton sobre à la première personne, pas d'emojis en série.
+
+| # | Date | Sujet | Format visuel | Métier | Dossier |
+|---|---|---|---|---|---|
+| 1 | 2026-12-03 | Qualiopi : l'audit se prépare session après session | Carrousel document 6 pages | Formation | linkedin-decembre-2026 |
+| 2 | 2026-12-03 | Le coût des « petites » tâches (128 h / an) | Image : graphique en barres | Formation | linkedin-decembre-2026 |
+| 3 | 2026-12-03 | Checklist « 10 tâches à automatiser » | Image : feuille posée de biais | Formation | linkedin-decembre-2026 |
+| 4 | 2026-12-03 | La semaine d'une responsable administrative | Carrousel narratif 9 pages illustrées | Formation | linkedin-decembre-2026 |
+
+## Idées non encore utilisées
+- Avant / après d'une boîte mail de cabinet de courtage (visuel « boîte de réception » stylisée)
+- « Ce que l'automatisation ne fera jamais à votre place » (liste, angle confiance)
+- Mythe ou réalité : 5 idées reçues sur l'automatisation (carrousel vrai/faux)
+- Facturation électronique 2027 : le calendrier en une image (frise)
+- Le parcours d'une pièce comptable, de l'e-mail au dossier (schéma de flux)
+- Sondage LinkedIn : quelle tâche vous prend le plus de temps ? (avec visuel d'accroche)
+- Les coulisses : comment se passe un échange de 20 minutes (photo réelle + texte)
+- Qualiopi : les indicateurs qui génèrent le plus de paperasse (carte mentale)
