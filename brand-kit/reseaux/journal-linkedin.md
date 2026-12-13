@@ -10,11 +10,11 @@ Règles : pas de chiffre client inventé (estimations présentées comme telles)
 | 2 | 2026-12-03 | Le coût des « petites » tâches (128 h / an) | Image : graphique en barres | Formation | linkedin-decembre-2026 |
 | 3 | 2026-12-03 | Checklist « 10 tâches à automatiser » | Image : feuille posée de biais | Formation | linkedin-decembre-2026 |
 | 4 | 2026-12-03 | La semaine d'une responsable administrative | Carrousel narratif 9 pages illustrées | Formation | linkedin-decembre-2026 |
+| 5 | 2026-12-14 | 5 idées reçues sur l'automatisation (vrai ou faux) | Carrousel 7 pages, bulles de citation + tampons FAUX / À NUANCER | Formation | linkedin-2026-12-14 |
 
 ## Idées non encore utilisées
 - Avant / après d'une boîte mail de cabinet de courtage (visuel « boîte de réception » stylisée)
 - « Ce que l'automatisation ne fera jamais à votre place » (liste, angle confiance)
-- Mythe ou réalité : 5 idées reçues sur l'automatisation (carrousel vrai/faux)
 - Facturation électronique 2027 : le calendrier en une image (frise)
 - Le parcours d'une pièce comptable, de l'e-mail au dossier (schéma de flux)
 - Sondage LinkedIn : quelle tâche vous prend le plus de temps ? (avec visuel d'accroche)
