@@ -2,7 +2,7 @@
 
 Tenu à jour à chaque nouveau post, pour varier les sujets, les formats et les angles.
 Cible prioritaire : organismes de formation (Loire-Atlantique d'abord), puis courtiers et cabinets comptables.
-Règles : pas de chiffre client inventé (estimations présentées comme telles), lien en premier commentaire, ton sobre à la première personne, pas d'emojis en série.
+Règles : pas de chiffre client inventé (estimations présentées comme telles), lien en premier commentaire, ton sobre à la première personne. Emojis autorisés avec modération et pas à chaque post (0 à 3, jamais en série, jamais à la place d'un mot).
 Types de publication à faire tourner : Texte seul (environ un post sur trois ou quatre), Partage d'article, Document, Média (image, images, vidéo), Sondage, Événement, Célébrer une occasion, ou une combinaison. Un visuel seulement quand il apporte quelque chose. Posts 1 à 5 : Document ou Média uniquement, post 6 : premier sondage. Post 7 : premier texte seul. Prochain : un partage d'article ; post « résultats du sondage » vers le 22 décembre.
 
 | # | Date | Sujet | Format visuel | Métier | Dossier |
