@@ -3,7 +3,7 @@
 Tenu à jour à chaque nouveau post, pour varier les sujets, les formats et les angles.
 Cible prioritaire : organismes de formation (Loire-Atlantique d'abord), puis courtiers et cabinets comptables.
 Règles : pas de chiffre client inventé (estimations présentées comme telles), lien en premier commentaire, ton sobre à la première personne. Emojis autorisés avec modération et pas à chaque post (0 à 3, jamais en série, jamais à la place d'un mot).
-Types de publication à faire tourner : Texte seul (environ un post sur trois ou quatre), Partage d'article, Document, Média (image, images, vidéo), Sondage, Événement, Célébrer une occasion, ou une combinaison. Un visuel seulement quand il apporte quelque chose. Posts 1 à 5 : Document ou Média uniquement, post 6 : premier sondage. Post 7 : premier texte seul. Post 8 : premier partage d'article. Prochain : post « résultats du sondage » en image dès qu'Arnaud envoie la capture des résultats ; sinon un document ou un média.
+Types de publication à faire tourner : Texte seul (environ un post sur trois ou quatre), Partage d'article, Document, Média (image, images, vidéo), Sondage, Événement, Célébrer une occasion, ou une combinaison. Un visuel seulement quand il apporte quelque chose. Posts 1 à 5 : Document ou Média uniquement, post 6 : premier sondage. Post 7 : premier texte seul. Post 8 transformé en image pour éviter 3 posts de suite sans visuel. Règle : jamais plus de 2 posts consécutifs sans visuel. Partage d'article à placer après un post illustré. Prochain : post « résultats du sondage » en image dès qu'Arnaud envoie la capture des résultats ; sinon un document ou un média.
 
 | # | Date | Sujet | Format visuel | Métier | Dossier |
 |---|---|---|---|---|---|
@@ -14,7 +14,7 @@ Types de publication à faire tourner : Texte seul (environ un post sur trois ou
 | 5 | 2026-12-14 | 5 idées reçues sur l'automatisation (vrai ou faux) | Carrousel 7 pages, bulles de citation + tampons FAUX / À NUANCER | Formation | linkedin-2026-12-14 |
 | 6 | 2026-12-15 | Sondage : la tâche qui prend le plus de temps (convocations, émargements, OPCO, questionnaires) | Sondage, sans visuel | Formation | linkedin-2026-12-15 |
 | 7 | 2026-12-17 | Ce que l'automatisation ne fera jamais à votre place (angle confiance) | Texte seul, sans visuel | Formation | linkedin-2026-12-17 |
-| 8 | 2026-12-22 | Le questionnaire à froid, celui qui se perd (guide questionnaires à chaud et à froid) | Partage d'article, sans visuel (aperçu de lien) | Formation | linkedin-2026-12-22 |
+| 8 | 2026-12-22 | Le questionnaire à froid, celui qui se perd (guide questionnaires à chaud et à froid) | Média : image frise du calendrier (J0 → avis négatif), guide en commentaire | Formation | linkedin-2026-12-22 |
 
 ## Idées non encore utilisées
 - Avant / après d'une boîte mail de cabinet de courtage (visuel « boîte de réception » stylisée)
