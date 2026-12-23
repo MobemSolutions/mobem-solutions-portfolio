@@ -1,7 +1,7 @@
 # Post du lundi 28 décembre 2026 · « Facture électronique : où en êtes-vous ? »
 
 **Type de publication LinkedIn :** Média, une image (`visuel-facture-electronique.png`, 2160×2700).
-**Direction visuelle :** volontairement différente des précédentes : fond bleu pétrole quadrillé, jaune et vert menthe, typographie Space Grotesk, aucune illustration. Seul le logo mobem (version blanche) reste.
+**Direction visuelle :** variante sombre de l'identité Mobem : fond aubergine #2F1B2C avec halos lavande et pêche, accents beurre, pêche et bordeaux, titres en Fraunces, texte en Inter, logo crème. Sans illustration.
 **Publication conseillée :** lundi 28 décembre 2026, 8 h 30. Le lien du guide va en premier commentaire.
 **Cible :** toutes les TPE et PME (organismes de formation compris), pas seulement les cabinets comptables.
 
