@@ -5,6 +5,8 @@ Cible prioritaire : organismes de formation (Loire-Atlantique d'abord), puis cou
 Règles : pas de chiffre client inventé (estimations présentées comme telles), lien en premier commentaire, ton sobre à la première personne. Emojis autorisés avec modération et pas à chaque post (0 à 3, jamais en série, jamais à la place d'un mot).
 Types de publication à faire tourner : Texte seul (environ un post sur trois ou quatre), Partage d'article, Document, Média (image, images, vidéo), Sondage, Événement, Célébrer une occasion, ou une combinaison. Un visuel seulement quand il apporte quelque chose. Posts 1 à 5 : Document ou Média uniquement, post 6 : premier sondage. Post 7 : premier texte seul. Post 8 transformé en image pour éviter 3 posts de suite sans visuel. Règle : jamais plus de 2 posts consécutifs sans visuel. Partage d'article à placer après un post illustré. Prochain : post « résultats du sondage » en image dès qu'Arnaud envoie la capture des résultats ; sinon un document ou un média.
 
+Direction visuelle des posts : varier les palettes, typographies et styles d'un post à l'autre (pas toujours crème + sphères pastel + Fraunces) ; ne plus utiliser les illustrations Recraft (offre gratuite, usage commercial interdit) ; seul le logo mobem reste constant.
+
 | # | Date | Sujet | Format visuel | Métier | Dossier |
 |---|---|---|---|---|---|
 | 1 | 2026-12-03 | Qualiopi : l'audit se prépare session après session | Carrousel document 6 pages | Formation | linkedin-decembre-2026 |
@@ -16,10 +18,10 @@ Types de publication à faire tourner : Texte seul (environ un post sur trois ou
 | 7 | 2026-12-17 | Ce que l'automatisation ne fera jamais à votre place (angle confiance) | Texte seul, sans visuel | Formation | linkedin-2026-12-17 |
 | 8 | 2026-12-22 | Le questionnaire à froid, celui qui se perd (guide questionnaires à chaud et à froid) | Média : image frise du calendrier (J0 → avis négatif), guide en commentaire | Formation | linkedin-2026-12-22 |
 | 9 | 2026-12-24 | L'exercice de 5 minutes avant les fêtes (lister les tâches de janvier : jugement ou répétition) | Texte seul, sans visuel | Formation | linkedin-2026-12-24 |
+| 10 | 2026-12-28 | Facture électronique : où en êtes-vous ? (calendrier 2026 / 2027, à faire dès janvier) | Média : image frise, style bleu pétrole + jaune, Space Grotesk, sans illustration | TPE / PME, toutes cibles | linkedin-2026-12-28 |
 
 ## Idées non encore utilisées
 - Avant / après d'une boîte mail de cabinet de courtage (visuel « boîte de réception » stylisée)
-- Facturation électronique 2027 : le calendrier en une image (frise)
 - Le parcours d'une pièce comptable, de l'e-mail au dossier (schéma de flux)
 - Les coulisses : comment se passe un échange de 20 minutes (photo réelle + texte)
 - Qualiopi : les indicateurs qui génèrent le plus de paperasse (carte mentale)
