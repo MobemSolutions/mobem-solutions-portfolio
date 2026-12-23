@@ -15,6 +15,7 @@ Types de publication à faire tourner : Texte seul (environ un post sur trois ou
 | 6 | 2026-12-15 | Sondage : la tâche qui prend le plus de temps (convocations, émargements, OPCO, questionnaires) | Sondage, sans visuel | Formation | linkedin-2026-12-15 |
 | 7 | 2026-12-17 | Ce que l'automatisation ne fera jamais à votre place (angle confiance) | Texte seul, sans visuel | Formation | linkedin-2026-12-17 |
 | 8 | 2026-12-22 | Le questionnaire à froid, celui qui se perd (guide questionnaires à chaud et à froid) | Média : image frise du calendrier (J0 → avis négatif), guide en commentaire | Formation | linkedin-2026-12-22 |
+| 9 | 2026-12-24 | L'exercice de 5 minutes avant les fêtes (lister les tâches de janvier : jugement ou répétition) | Texte seul, sans visuel | Formation | linkedin-2026-12-24 |
 
 ## Idées non encore utilisées
 - Avant / après d'une boîte mail de cabinet de courtage (visuel « boîte de réception » stylisée)
