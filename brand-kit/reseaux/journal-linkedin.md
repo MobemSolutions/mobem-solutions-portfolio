@@ -19,9 +19,11 @@ Priorité : le contenu (sujets variés, utiles, vocabulaire renouvelé d'un post
 | 8 | 2026-12-22 | Le questionnaire à froid, celui qui se perd (guide questionnaires à chaud et à froid) | Média : image frise du calendrier (J0 → avis négatif), guide en commentaire | Formation | linkedin-2026-12-22 |
 | 9 | 2026-12-24 | L'exercice de 5 minutes avant les fêtes (lister les tâches de janvier : jugement ou répétition) | Texte seul, sans visuel | Formation | linkedin-2026-12-24 |
 | 10 | 2026-12-28 | Facture électronique : où en êtes-vous ? (calendrier 2026 / 2027, à faire dès janvier) | Média : image frise, variante sombre Mobem (aubergine, beurre, pêche, bordeaux, Fraunces), sans illustration | TPE / PME, toutes cibles | linkedin-2026-12-28 |
+| 11 | 2026-12-29 | Les coulisses : ce qui se passe pendant les 20 minutes d'échange (angle confiance, anti « rendez-vous commercial déguisé ») | Média : image, variante sauge Mobem, anneau 20 min + 2 cartes, sans illustration | Formation / TPE | linkedin-2026-12-29 |
+
+Créneau du mardi 29 décembre déjà couvert (post 11) : la génération du lundi 28 décembre doit viser le mercredi 30 décembre, ou être sautée si Arnaud préfère ne pas publier pendant les fêtes.
 
 ## Idées non encore utilisées
 - Avant / après d'une boîte mail de cabinet de courtage (visuel « boîte de réception » stylisée)
 - Le parcours d'une pièce comptable, de l'e-mail au dossier (schéma de flux)
-- Les coulisses : comment se passe un échange de 20 minutes (photo réelle + texte)
 - Qualiopi : les indicateurs qui génèrent le plus de paperasse (carte mentale)
