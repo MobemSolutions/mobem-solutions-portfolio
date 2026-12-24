@@ -2,6 +2,7 @@ import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Container, Eyebrow } from "@/components/home/primitives"
+import { ClientCaseGallery } from "@/components/home/client-case-gallery"
 
 /* ─── Réalisation client : Club Alpin Français de Chamrousse ───
    Témoignage validé par le client : à reprendre mot pour mot, ne pas reformuler. */
@@ -75,35 +76,6 @@ function SiteLink({ inverted, className }: { inverted?: boolean; className?: str
   )
 }
 
-/** Navigateur stylisé autour d'une capture. */
-function BrowserFrame({ src, alt, className }: { src: string; alt: string; className?: string }) {
-  return (
-    <div className={cn("overflow-hidden rounded-[14px] bg-paper shadow-md ring-1 ring-ink/10", className)}>
-      <div className="flex items-center gap-1.5 border-b border-line bg-sand px-3 py-2" aria-hidden="true">
-        <span className="h-2.5 w-2.5 rounded-full bg-peach" />
-        <span className="h-2.5 w-2.5 rounded-full bg-butter" />
-        <span className="h-2.5 w-2.5 rounded-full bg-sage" />
-        <span className="ml-3 truncate rounded-full bg-paper px-3 py-0.5 text-[11px] text-ink-3">{CAF_CASE.urlLabel}</span>
-      </div>
-      <Image src={src} alt={alt} width={1600} height={1000} className="block h-auto w-full" />
-    </div>
-  )
-}
-
-function Phone({ className }: { className?: string }) {
-  return (
-    <div className={cn("overflow-hidden rounded-[26px] border-[6px] border-ink bg-ink shadow-lg", className)}>
-      <Image
-        src={`${DIR}/capture-mobile.webp`}
-        alt="Le site du club affiché sur mobile"
-        width={520}
-        height={1040}
-        className="block h-auto w-full rounded-[20px]"
-      />
-    </div>
-  )
-}
-
 /* ─── Section « Réalisation » : capture du site + témoignage complet ─── */
 export function ClientCase() {
   return (
@@ -114,10 +86,7 @@ export function ClientCase() {
           Un site que le club fait vivre <em className="text-brand">tout seul</em>.
         </h2>
         <div className="mt-10 grid items-center gap-10 lg:mt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-          <div className="relative pb-10 pr-10 sm:pr-16">
-            <BrowserFrame src={`${DIR}/capture-accueil.webp`} alt="Page d'accueil du site du Club Alpin Français de Chamrousse" />
-            <Phone className="absolute bottom-0 right-0 w-[26%] min-w-[92px]" />
-          </div>
+          <ClientCaseGallery dir={DIR} urlLabel={CAF_CASE.urlLabel} />
           <figure>
             <Logos />
             <blockquote className="mt-7 text-[17px] leading-[1.7] text-ink-2 sm:text-[18px]">
