@@ -6,6 +6,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Hero, ToolsStrip, Benefits, TradeRows, FeaturedTrade, BeforeAfterBand, DemoBand, Method, Trust, Pricing, Faq } from "@/components/home/sections"
 import { ClosingBand } from "@/components/home/closing-band"
+import { ClientCase, CAF_REVIEW_JSONLD } from "@/components/home/client-case"
 import { BOOKING_URL, FAQ, PRICING } from "@/lib/automation-content"
 import { plain } from "@/lib/rich"
 
@@ -95,6 +96,8 @@ const jsonLd = {
         addressCountry: "FR",
       },
       areaServed: "FR",
+      // Avis client réel, sans note (aucune note n'a été donnée)
+      review: [CAF_REVIEW_JSONLD],
       // Lien de réservation de l'échange de 20 minutes (Calendly)
       potentialAction: { "@type": "ReserveAction", name: "Réserver un échange de 20 minutes", target: BOOKING_URL },
       hasOfferCatalog: {
@@ -135,7 +138,8 @@ export default function HomePage() {
         <DemoBand />
         <CalculatorSection />
         <Pricing tone="paper" />
-        <Method tone="cream" />
+        <ClientCase />
+        <Method tone="paper" />
         <Trust />
         <Section tone="cream" tight aria-label="Checklist à télécharger">
           <Container>
