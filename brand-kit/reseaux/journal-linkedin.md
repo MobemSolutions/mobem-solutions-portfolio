@@ -5,6 +5,8 @@ Cible prioritaire : organismes de formation (Loire-Atlantique d'abord), puis cou
 Règles : pas de chiffre client inventé (estimations présentées comme telles), lien en premier commentaire, ton sobre à la première personne. Emojis autorisés avec modération et pas à chaque post (0 à 3, jamais en série, jamais à la place d'un mot).
 Types de publication à faire tourner : Texte seul (environ un post sur trois ou quatre), Partage d'article, Document, Média (image, images, vidéo), Sondage, Événement, Célébrer une occasion, ou une combinaison. Un visuel seulement quand il apporte quelque chose. Posts 1 à 5 : Document ou Média uniquement, post 6 : premier sondage. Post 7 : premier texte seul. Post 8 transformé en image pour éviter 3 posts de suite sans visuel. Règle : jamais plus de 2 posts consécutifs sans visuel. Partage d'article à placer après un post illustré. Prochain : post « résultats du sondage » en image dès qu'Arnaud envoie la capture des résultats ; sinon un document ou un média.
 
+Pièce jointe = plus-value, jamais redite : le texte du post et le visuel ou document se complètent (le texte raconte, la pièce jointe approfondit ou montre). Aucune liste, phrase, chiffre ou citation présents dans les deux.
+
 Priorité : le contenu (sujets variés, utiles, vocabulaire renouvelé d'un post à l'autre). Visuel au second plan : rester dans l'identité Mobem (palette crème, pêche, lavande, beurre, sauge, ciel, bordeaux, aubergine ; Fraunces + Inter ; logo) mais en variantes : fond clair ou sombre, couleur dominante différente, compositions différentes. Pas d'illustrations Recraft (offre gratuite, usage commercial interdit).
 
 | # | Date | Sujet | Format visuel | Métier | Dossier |
