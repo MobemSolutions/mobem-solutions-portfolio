@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Check, Server } from "lucide-react"
 import { Header } from "@/components/header"
@@ -77,19 +76,19 @@ export default function SitesInternetPage() {
         <section className="relative overflow-hidden bg-cream pb-16 pt-32 sm:pb-20 sm:pt-40" aria-labelledby="web-heading">
           <span className="pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-lavender/40 blur-3xl" aria-hidden="true" />
           <span className="pointer-events-none absolute -left-32 bottom-0 h-72 w-72 rounded-full bg-peach/40 blur-3xl" aria-hidden="true" />
-          <Container className="relative grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
-            <div>
+          <Container className="relative flex flex-col items-center text-center">
+            <div className="flex flex-col items-center">
               <Eyebrow>Sites internet</Eyebrow>
-              <h1 id="web-heading" className="type-display mt-4 max-w-[16ch] text-balance text-ink">
+              <h1 id="web-heading" className="type-display mt-4 max-w-[17ch] text-balance text-ink">
                 Un site qui vous ressemble, <em className="text-brand">et que vous faites vivre</em>.
               </h1>
-              <p className="type-lead mt-6 max-w-[54ch] text-ink-2">
+              <p className="type-lead mt-6 max-w-[58ch] text-ink-2">
                 Mobem crée des sites internet <strong className="font-semibold text-ink">sur mesure</strong>, rapides et soignés, pour les{" "}
                 <strong className="font-semibold text-ink">entreprises</strong>, les <strong className="font-semibold text-ink">associations</strong> et les{" "}
                 <strong className="font-semibold text-ink">particuliers</strong>. Et parce que nous automatisons aussi les tâches administratives, votre site peut
                 travailler pour vous.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
                 <ContactButton className="btn-primary max-sm:w-full">
                   Parler de mon site
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -99,19 +98,6 @@ export default function SitesInternetPage() {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
-            </div>
-            <div className="relative">
-              <div className="overflow-hidden rounded-[18px] bg-paper shadow-lg ring-1 ring-ink/10">
-                <Image
-                  src="/clients/caf-chamrousse/og-partage.webp"
-                  alt="Aperçu du site du Club Alpin Français de Chamrousse, réalisé par Mobem"
-                  width={1200}
-                  height={630}
-                  priority
-                  className="block h-auto w-full"
-                />
-              </div>
-              <p className="mt-3 text-center text-[13px] text-ink-3">Réalisation : Club Alpin Français de Chamrousse</p>
             </div>
           </Container>
         </section>
