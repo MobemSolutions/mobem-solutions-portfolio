@@ -43,6 +43,16 @@ export function Hero() {
           voyons ensemble ce qui peut être automatisé chez vous.
         </p>
         <BookingNotice className="max-w-[56ch]" />
+        <Link
+          href="/sites-internet"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2 text-[14px] text-ink-2 shadow-sm ring-1 ring-ink/5 transition-colors hover:text-ink"
+        >
+          <Globe className="h-4 w-4 text-brand" strokeWidth={1.75} aria-hidden="true" />
+          <span>
+            Mobem crée aussi des <strong className="font-semibold text-ink">sites internet</strong>, pour les entreprises, les associations et les particuliers
+          </span>
+          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </Link>
       </Container>
 
       {/* Bande de cadres colorés */}
@@ -472,19 +482,19 @@ export function Pricing({ tone = "cream" }: { tone?: "cream" | "paper" }) {
         </SourceCaption>
         <BookingNotice className="mx-auto max-w-[56ch] text-center" />
 
-        {/* Offre secondaire, volontairement discrète */}
+        {/* Seconde activité : les sites internet */}
         <div className="mx-auto mt-10 flex max-w-[820px] flex-col items-start gap-4 rounded-lg bg-sand px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:rounded-full sm:px-8 sm:py-4">
           <p className="flex items-start gap-3 text-[15px] leading-[1.55] text-ink-2 sm:items-center">
             <Globe className="mt-0.5 h-5 w-5 shrink-0 text-ink-3 sm:mt-0" strokeWidth={1.75} aria-hidden="true" />
             <span>
-              <span className="font-semibold text-ink">Besoin aussi d&apos;un site internet ?</span> Nous réalisons des sites vitrines
-              sobres et rapides, reliés à vos automatisations. Sur devis.
+              <span className="font-semibold text-ink">Besoin d&apos;un site internet ?</span> Sites sur mesure pour tous,
+              dès <span className="font-semibold text-ink">1 200 €</span>, et reliés à vos automatisations si vous le souhaitez.
             </span>
           </p>
-          <ContactButton className="link-arrow shrink-0 text-[14px]">
-            Nous écrire
+          <Link href="/sites-internet" className="link-arrow shrink-0 text-[14px]">
+            Voir l&apos;offre
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </ContactButton>
+          </Link>
         </div>
       </Container>
     </Section>

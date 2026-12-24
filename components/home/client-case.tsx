@@ -1,5 +1,6 @@
 import Image from "next/image"
-import { ArrowUpRight } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Container, Eyebrow } from "@/components/home/primitives"
 import { ClientCaseGallery } from "@/components/home/client-case-gallery"
@@ -100,7 +101,13 @@ export function ClientCase() {
                 </span>
               ))}
             </div>
-            <SiteLink className="mt-7" />
+            <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
+              <SiteLink />
+              <Link href="/sites-internet" className="link-arrow text-[15px]">
+                Notre offre de sites internet
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </figure>
         </div>
       </Container>

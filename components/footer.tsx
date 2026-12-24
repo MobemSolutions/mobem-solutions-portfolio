@@ -8,6 +8,7 @@ const navStudio = [
   { name: "Méthode", href: "/methode" },
   { name: "Exemples", href: "/#exemples" },
   { name: "Tarifs", href: "/#tarifs" },
+  { name: "Sites internet", href: "/sites-internet" },
   { name: "Ressources", href: "/ressources" },
   { name: "Outils compatibles", href: "/outils" },
   { name: "Automatisation à Nantes", href: "/automatisation-nantes" },

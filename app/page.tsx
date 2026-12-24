@@ -65,7 +65,7 @@ const jsonLd = {
       url: "https://mobem-solutions.com",
       logo: { "@type": "ImageObject", url: "https://mobem-solutions.com/logo.png" },
       sameAs: ["https://www.linkedin.com/company/mobem-solutions", "https://www.linkedin.com/in/arnaud-clvr/"],
-      description: "Automatisation des tâches administratives pour TPE et PME, près de Nantes.",
+      description: "Automatisation des tâches administratives pour TPE et PME, et création de sites internet sur mesure, près de Nantes.",
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",

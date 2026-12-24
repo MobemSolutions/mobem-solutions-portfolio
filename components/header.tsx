@@ -13,8 +13,8 @@ import { ContactButton } from "@/components/contact-form"
 const navigation = [
   { name: "Méthode", href: "/methode" },
   { name: "Métiers", href: "/metiers", children: TRADES },
-  { name: "Exemples", href: "/#exemples" },
   { name: "Tarifs", href: "/#tarifs" },
+  { name: "Sites internet", href: "/sites-internet" },
   { name: "Ressources", href: "/ressources" },
   { name: "À propos", href: "/a-propos" },
 ]
@@ -126,7 +126,7 @@ export function Header() {
                     aria-expanded={isTradesOpen}
                     aria-controls="trades-menu"
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-full px-4 py-2 type-nav transition-colors hover:bg-sand hover:text-ink",
+                      "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 type-nav xl:px-4 transition-colors hover:bg-sand hover:text-ink",
                       isTradesOpen || isActive(item.href) ? "bg-butter text-ink hover:bg-butter" : "text-ink-2"
                     )}
                     aria-current={isActive(item.href) ? "page" : undefined}
@@ -176,7 +176,7 @@ export function Header() {
                   onClick={(e) => handleNavClick(e, item.href)}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "rounded-full px-4 py-2 type-nav transition-colors hover:bg-sand hover:text-ink",
+                    "whitespace-nowrap rounded-full px-3 py-2 type-nav xl:px-4 transition-colors hover:bg-sand hover:text-ink",
                     isActive(item.href) ? "bg-butter text-ink hover:bg-butter" : "text-ink-2"
                   )}
                 >
@@ -187,7 +187,7 @@ export function Header() {
           </div>
 
           <div className="hidden lg:flex lg:items-center lg:gap-5">
-            <ContactButton className="type-nav rounded-full px-3 py-2 text-ink transition-colors hover:text-brand">Nous écrire</ContactButton>
+            <ContactButton className="type-nav whitespace-nowrap rounded-full px-3 py-2 text-ink max-xl:hidden transition-colors hover:text-brand">Nous écrire</ContactButton>
             <BookingButton className="btn-sm">Réserver un échange</BookingButton>
           </div>
 
