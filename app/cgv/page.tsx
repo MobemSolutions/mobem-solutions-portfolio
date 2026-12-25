@@ -62,7 +62,20 @@ const SECTIONS: LegalSection[] = [
               (article 9).
             </>,
             <>
-              <strong>Site vitrine</strong> : sur devis.
+              <strong>Page unique</strong> : site d’une seule page (article 21).
+            </>,
+            <>
+              <strong>Site vitrine</strong> : site de 5 pages au plus (article 21).
+            </>,
+            <>
+              <strong>Site autonome</strong> : site avec un espace d’administration et une formation à la publication (article 21).
+            </>,
+            <>
+              <strong>Site relié</strong> : site dont les formulaires sont reliés aux outils du client, avec relances, confirmations
+              et newsletter automatiques (article 21).
+            </>,
+            <>
+              <strong>Hébergement et maintenance de site</strong> : abonnement mensuel sans engagement (article 21).
             </>,
           ]}
         />
@@ -337,6 +350,53 @@ const SECTIONS: LegalSection[] = [
       </p>
     ),
   },
+  {
+    id: "sites-internet",
+    title: "Sites internet",
+    content: (
+      <>
+        <p>
+          <strong>Livrables.</strong> Le devis précise la formule, les pages, les fonctionnalités et le délai.
+        </p>
+        <p>
+          <strong>Maquette.</strong> Mobem Solutions présente d’abord une maquette. Le site est construit après validation de la
+          maquette par le client.
+        </p>
+        <p>
+          <strong>Contenus.</strong> Le client fournit les textes, images et informations à publier.
+        </p>
+        <p>
+          <strong>Délais.</strong> Page unique : 2 semaines. Site vitrine : 3 semaines. Site autonome : 4 semaines. Site relié : 6
+          semaines. Le délai court à partir de la validation du devis et de la réception des contenus. Si les contenus arrivent en
+          retard, le délai est suspendu. Après 60 jours sans réponse du client, le solde devient facturable.
+        </p>
+        <p>
+          <strong>Corrections.</strong> Le prix comprend 2 tours de corrections sur la maquette et 1 tour sur le site terminé.
+          Au-delà, les corrections sont facturées 75 € de l’heure, sur devis. Tout changement de périmètre fait l’objet d’un
+          nouveau devis.
+        </p>
+        <p>
+          <strong>Paiement.</strong> Un acompte de 50 % à la commande, puis le solde de 50 % à la mise en ligne. Le délai de
+          paiement, les pénalités de retard et l’indemnité forfaitaire de l’article 5 s’appliquent.
+        </p>
+        <p>
+          <strong>Nom de domaine.</strong> Il est acheté au nom du client et reste à sa charge, en plus du prix du site.
+        </p>
+        <p>
+          <strong>Propriété et accès.</strong> Après paiement intégral, le site, ses contenus et le nom de domaine appartiennent au
+          client. Il reçoit tous les accès et peut changer de prestataire en emportant l’ensemble. Par dérogation à l’article 16,
+          Mobem Solutions peut citer le site en référence, sauf refus écrit du client.
+        </p>
+        <p>
+          <strong>Hébergement et maintenance.</strong> Abonnement facultatif de 25 € par mois. Il comprend l’hébergement, les
+          sauvegardes, les mises à jour de sécurité et les petites modifications jusqu’à 30 minutes par mois, non reportables.
+          Au-delà, les modifications sont facturées 75 € de l’heure. L’abonnement est facturé chaque mois, payable à 30 jours. Il
+          est sans engagement et se résilie par e-mail avec un préavis d’un mois. L’article 9 ne s’applique pas à cette
+          maintenance.
+        </p>
+      </>
+    ),
+  },
 ]
 
 export default function CgvPage() {
@@ -345,7 +405,7 @@ export default function CgvPage() {
       current="/cgv"
       title="Conditions générales de vente"
       intro={<p>Comment se déroulent nos missions d’automatisation, de l’échange découverte à la maintenance.</p>}
-      updated="En vigueur au 30 novembre 2026"
+      updated="En vigueur au 25 décembre 2026"
       sections={SECTIONS}
     />
   )
