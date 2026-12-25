@@ -9,6 +9,8 @@ Pièce jointe = plus-value, jamais redite : le texte du post et le visuel ou doc
 
 Priorité : le contenu (sujets variés, utiles, vocabulaire renouvelé d'un post à l'autre). Visuel au second plan : rester dans l'identité Mobem (palette crème, pêche, lavande, beurre, sauge, ciel, bordeaux, aubergine ; Fraunces + Inter ; logo) mais en variantes : fond clair ou sombre, couleur dominante différente, compositions différentes. Pas d'illustrations Recraft (offre gratuite, usage commercial interdit).
 
+Deux métiers à parts à peu près égales : (a) automatisation administrative pour toutes les structures (organismes de formation, cabinets comptables, courtiers, artisans, commerces, professions libérales, associations, TPE et PME), pas seulement la formation ; (b) sites internet et développement web (agence web, site vitrine, refonte, site administrable, référencement, performance, accessibilité, hébergement, maintenance) pour entreprises, associations et particuliers. Posts mixtes possibles (site relié aux automatisations). Pas plus de 2 posts de suite sur le même métier.
+
 | # | Date | Sujet | Format visuel | Métier | Dossier |
 |---|---|---|---|---|---|
 | 1 | 2026-12-03 | Qualiopi : l'audit se prépare session après session | Carrousel document 6 pages | Formation | linkedin-decembre-2026 |
