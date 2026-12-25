@@ -114,8 +114,9 @@ const SECTIONS: LegalSection[] = [
           <strong>Maintenance.</strong> Facturée mensuellement, d’avance.
         </p>
         <p>
-          <strong>Délai de paiement.</strong> 30 jours à compter de la date d’émission de la facture, par virement. Aucun escompte
-          n’est accordé pour paiement anticipé.
+          <strong>Délai de paiement.</strong> L’acompte est payable à la commande, à réception de la facture d’acompte. Les autres
+          factures sont payables à 30 jours à compter de leur date d’émission. Tous les paiements se font par virement. Aucun
+          escompte n’est accordé pour paiement anticipé.
         </p>
         <p>
           <strong>Retard de paiement.</strong> Toute somme non payée à l’échéance entraîne de plein droit, sans rappel préalable,
