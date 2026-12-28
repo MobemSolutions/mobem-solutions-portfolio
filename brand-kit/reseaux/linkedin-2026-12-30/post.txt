@@ -1,22 +1,22 @@
-Votre site internet est-il vraiment à vous ? On découvre souvent la réponse au pire moment.
+Depuis le 22 juillet, Google répond lui-même à une partie des questions de vos clients. Et depuis le 1er décembre, il vous dit enfin combien de visites il vous renvoie quand même.
 
-Imaginez. Le prestataire qui a créé votre site change de métier, ne répond plus, ou double ses tarifs. Vous décidez de partir. Et vous comprenez alors que l'adresse du site a été réservée à son nom, que l'hébergement passe par son compte, et que vous n'avez jamais reçu le mot de passe de l'administration.
+Petit retour en arrière. Cet été, les Aperçus IA et le Mode IA sont arrivés en France : pour beaucoup de recherches, Google affiche désormais une réponse rédigée en haut de page, avec quelques liens en source. L'internaute a souvent ce qu'il cherche sans cliquer.
 
-Le plus souvent, il n'y a là aucune mauvaise intention. C'était simplement plus rapide au moment de la mise en ligne. Mais le jour où il faut récupérer l'adresse que vos clients tapent depuis des années, ce raccourci se paie en semaines de démarches, parfois en adresses e-mail coupées.
+Les premières mesures vont dans le même sens. Ahrefs a comparé, avant et après le lancement, 963 des 1 000 sites les plus cliqués en France : les domaines en .fr ont perdu en médiane 12,3 % de leurs clics dans les semaines qui ont suivi. Ce sont de gros sites et une période courte, mais la tendance est nette.
 
-Mon conseil, avant de signer avec n'importe quel prestataire web, moi compris : demandez par écrit à qui appartiendront le site, ses contenus et le nom de domaine une fois la facture réglée. Une réponse floue est déjà une réponse.
+Jusqu'ici, un dirigeant de TPE ou une association ne pouvait rien en savoir. C'est ce qui change ce mois-ci : la Search Console, l'outil gratuit de Google pour suivre son site, compte maintenant à part les clics qui viennent de ces réponses.
 
-Chez Mobem, c'est inscrit dans mes conditions de vente : après paiement, tout est au nom du client, avec l'ensemble des accès. Il peut changer de prestataire du jour au lendemain et tout emporter. Je préfère qu'un client reste parce que le travail lui convient, pas parce qu'il n'a pas le choix.
+Mon avis : pas de panique, mais une vraie question à se poser pour 2027. Si Google résume la réponse, votre site doit être la source qu'il cite et l'endroit où l'on passe à l'action : demander un devis, réserver, s'inscrire. Un site clair, rapide, avec une page précise par question que se posent vos clients, a plus de chances d'être cité qu'une page d'accueil qui dit tout et rien.
 
-Le visuel vous donne la liste à cocher, avec l'endroit exact où vérifier chaque point. Cinq minutes suffisent pour savoir où vous en êtes, et c'est plus simple à faire pendant que tout va bien.
+L'image vous montre où trouver ce nouveau chiffre, les erreurs de lecture à éviter, et comment ouvrir la Search Console si vous ne l'avez jamais fait. Un quart d'heure entre les fêtes suffit.
 
-Vous savez, vous, chez qui est enregistré votre nom de domaine ? Ou vous avez déjà vécu une récupération de site compliquée ?
+Vous avez déjà regardé ce que Google affiche quand on cherche votre métier dans votre ville ?
 
-#SiteInternet #AgenceWeb #NomDeDomaine #TPE #Associations
+#SiteInternet #Référencement #SEO #IA #TPE
 
 
 ----- PREMIER COMMENTAIRE -----
 
-Pour un nom de domaine en .fr, la recherche Whois du site de l'Afnic indique le titulaire en quelques secondes : https://www.afnic.fr
+L'étude d'Ahrefs sur l'effet des Aperçus IA en France (en français) : https://ahrefs.com/fr/blog/baisse-clics-ai-overviews-france/
 
-Et si vous réfléchissez à un nouveau site, à votre nom dès le premier jour : https://mobem-solutions.com/sites-internet
+Et si votre site mérite d'être repensé pour cette nouvelle façon de chercher : https://mobem-solutions.com/sites-internet
