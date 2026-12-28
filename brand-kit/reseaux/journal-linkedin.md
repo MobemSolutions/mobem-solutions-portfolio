@@ -25,8 +25,9 @@ Deux métiers à parts à peu près égales : (a) automatisation administrative 
 | 10 | 2026-12-28 | Facture électronique : où en êtes-vous ? (calendrier 2026 / 2027, à faire dès janvier) | Média : image frise, variante sombre Mobem (aubergine, beurre, pêche, bordeaux, Fraunces), sans illustration | TPE / PME, toutes cibles | linkedin-2026-12-28 |
 | 11 | 2026-12-29 | Les coulisses : ce qui se passe pendant les 20 minutes d'échange (angle confiance, anti « rendez-vous commercial déguisé ») | Média : image, variante sauge Mobem, anneau 20 min + 2 cartes, sans illustration | Formation / TPE | linkedin-2026-12-29 |
 | 12 | 2027-01-02 | Annonce : Mobem crée aussi des sites internet (réalisation CAF Chamrousse, témoignage, 4 formules) | Document : carrousel 6 pages, une couleur Mobem par page, vraies captures du site | Tous (entreprises, associations, particuliers) | linkedin-2027-01-02 |
+| 13 | 2026-12-30 | À qui appartient vraiment votre site ? (nom de domaine, hébergement, accès ; engagement CGV « tout au nom du client ») | Média : image, variante ciel Mobem, fausse interface tableau à cocher Quoi / Où vérifier | Sites internet | linkedin-2026-12-30 |
 
-Créneau du vendredi 2 janvier 2027 couvert (post 12).
+Créneau du vendredi 2 janvier 2027 couvert (post 12). Créneau du mercredi 30 décembre couvert (post 13). Après les posts 12 et 13 (sites internet), le suivant doit parler d'automatisation administrative.
 
 Créneau du mardi 29 décembre déjà couvert (post 11) : la génération du lundi 28 décembre doit viser le mercredi 30 décembre, ou être sautée si Arnaud préfère ne pas publier pendant les fêtes.
 
