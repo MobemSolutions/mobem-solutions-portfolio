@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { CalculatorSection } from "@/components/calculator/calculator-section"
+import { ModeCalculatorSection } from "@/components/calculator/mode-calculator"
 import { ChecklistOffer } from "@/components/checklist/checklist-offer"
 import { Container, Section } from "@/components/home/primitives"
 import { Header } from "@/components/header"
@@ -136,7 +136,7 @@ export default function HomePage() {
         <FeaturedTrade />
         <BeforeAfterBand />
         <DemoBand />
-        <CalculatorSection />
+        <ModeCalculatorSection />
         <Pricing tone="paper" />
         <ClientCase />
         <Method tone="paper" />

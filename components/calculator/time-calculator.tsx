@@ -54,8 +54,8 @@ function Slider({ label, short, value, steps, unit, onChange }: { label: string;
  * Calculateur de temps passé : une tâche, sa fréquence, sa durée, et le coût horaire.
  * Donne le temps passé par an aujourd'hui ; la part automatisable se mesure pendant l'échange.
  */
-export function TimeCalculator({ trade = "general", className }: { trade?: string; className?: string }) {
-  const presets: CalcPreset[] = CALC_PRESETS[trade] ?? CALC_PRESETS.general
+export function TimeCalculator({ trade = "organismes-de-formation", className }: { trade?: string; className?: string }) {
+  const presets: CalcPreset[] = CALC_PRESETS[trade] ?? CALC_PRESETS["organismes-de-formation"]
   const [preset, setPreset] = useState(0)
   const [perMonth, setPerMonth] = useState(presets[0].perMonth)
   const [minutes, setMinutes] = useState(presets[0].minutes)

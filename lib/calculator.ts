@@ -10,12 +10,6 @@ export interface CalcPreset {
 }
 
 export const CALC_PRESETS: Record<string, CalcPreset[]> = {
-  general: [
-    { label: "Relances de factures", perMonth: 40, minutes: 6 },
-    { label: "Saisie depuis des PDF", perMonth: 80, minutes: 4 },
-    { label: "Classement de documents", perMonth: 120, minutes: 2 },
-    { label: "Tri des e-mails", perMonth: 300, minutes: 1 },
-  ],
   "organismes-de-formation": [
     { label: "Convocations et rappels", perMonth: 40, minutes: 5 },
     { label: "Émargements à relancer", perMonth: 30, minutes: 4 },
