@@ -389,6 +389,16 @@ const SECTIONS: LegalSection[] = [
           Mobem Solutions peut citer le site en référence, sauf refus écrit du client.
         </p>
         <p>
+          <strong>Cession de droits.</strong> À compter du paiement intégral, Mobem Solutions cède au client, à titre exclusif, les
+          droits patrimoniaux d’auteur sur les éléments créés spécifiquement pour son site (textes, visuels, maquettes, code) :
+          droits de reproduction, de représentation, d’adaptation, de modification et de traduction. Cette cession vaut pour
+          l’exploitation et la promotion de l’activité du client, sur tous supports numériques et imprimés, dans le monde entier et
+          pour toute la durée légale de protection des droits d’auteur. Son prix est compris dans celui du site. Sont exclus les
+          éléments de tiers (logiciels libres, polices, images sous licence), soumis à leurs propres licences, et les méthodes,
+          modules réutilisables et modèles de Mobem Solutions, que le client peut utiliser et modifier sans limite de durée pour son
+          site, y compris avec un autre prestataire.
+        </p>
+        <p>
           <strong>Hébergement et maintenance.</strong> Abonnement facultatif de 25 € par mois. Il comprend l’hébergement, les
           sauvegardes, les mises à jour de sécurité et les petites modifications jusqu’à 30 minutes par mois, non reportables.
           Au-delà, les modifications sont facturées 75 € de l’heure. L’abonnement est facturé chaque mois, payable à 30 jours. Il
@@ -406,7 +416,7 @@ export default function CgvPage() {
       current="/cgv"
       title="Conditions générales de vente"
       intro={<p>Comment se déroulent nos missions d’automatisation, de l’échange découverte à la maintenance.</p>}
-      updated="En vigueur au 25 décembre 2026"
+      updated="En vigueur au 29 décembre 2026"
       sections={SECTIONS}
     />
   )
