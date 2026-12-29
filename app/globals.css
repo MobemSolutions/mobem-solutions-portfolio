@@ -558,3 +558,15 @@ mark.hl {
 /* Sur fond sombre, le texte surligné repasse en encre pour garder le contraste */
 .bg-night mark.hl, .bg-plum mark.hl, .bg-ink mark.hl { color: var(--color-ink); }
 .bg-night .ul, .bg-plum .ul, .bg-ink .ul { text-decoration-color: var(--color-butter); }
+
+/* Calculateur : panneau du résultat, sphères diffuses pêche, lavande et bordeaux (comme la signature) */
+.calc-result {
+  background-color: #fbf4ec;
+  background-image:
+    radial-gradient(circle at 15% 90%, rgb(233 185 159 / 0.8), transparent 58%),
+    radial-gradient(circle at 95% 10%, rgb(199 189 240 / 0.75), transparent 55%),
+    radial-gradient(circle at 80% 75%, rgb(185 30 43 / 0.2), transparent 45%);
+}
+.calc-number::-webkit-inner-spin-button,
+.calc-number::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0 }
+.calc-number { -moz-appearance: textfield; appearance: textfield }

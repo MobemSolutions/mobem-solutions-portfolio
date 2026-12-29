@@ -1,9 +1,9 @@
 "use client"
 
 import { useCallback, useEffect, useId, useRef, useState } from "react"
-import { ArrowRight, ChevronDown, Globe, GraduationCap } from "lucide-react"
+import { ArrowRight, ChevronDown } from "lucide-react"
 import { BookingButton, BookingNotice } from "@/components/booking-button"
-import { Container, Eyebrow, Section } from "@/components/home/primitives"
+import { Container, Section } from "@/components/home/primitives"
 import {
   CALC_CONFIG,
   CALC_MODES,
@@ -16,17 +16,33 @@ import {
 } from "@/lib/calculator-modes"
 import { cn } from "@/lib/utils"
 
-const MODE_ICONS: Record<CalcModeKey, typeof Globe> = { qualiopi: GraduationCap, site: Globe }
 const PARAM = "calcul"
 
 /** Entier avec espace insécable entre les milliers (1 800). */
 const fmtInt = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0")
-/** Heures : une décimale sous 10 h, entier au-delà. */
-const fmtHours = (h: number) => (h < 10 && Math.round(h * 10) % 10 !== 0 ? (Math.round(h * 10) / 10).toString().replace(".", ",") : fmtInt(h))
+/** Heures : une décimale sous 10 h si besoin, entier au-delà. */
+const fmtHours = (h: number) =>
+  h < 10 && Math.round(h * 10) % 10 !== 0 ? (Math.round(h * 10) / 10).toString().replace(".", ",") : fmtInt(h)
 const plural = (n: number, [one, many]: [string, string]) => (n > 1 ? many : one)
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v))
-
 const isMode = (v: string | null): v is CalcModeKey => v === "qualiopi" || v === "site"
+
+/** Titre : le passage entre astérisques passe en italique bordeaux. */
+function Title({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("*").map((p, i) =>
+        i % 2 ? (
+          <em key={i} className="font-display italic text-brand">
+            {p}
+          </em>
+        ) : (
+          p
+        )
+      )}
+    </>
+  )
+}
 
 /** Nombre qui glisse vers sa nouvelle valeur ; immédiat si l'utilisateur préfère moins d'animations. */
 function useAnimatedNumber(target: number) {
@@ -35,8 +51,7 @@ function useAnimatedNumber(target: number) {
   useEffect(() => {
     const start = from.current
     if (start === target) return
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (reduce) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       from.current = target
       setShown(target)
       return
@@ -45,8 +60,7 @@ function useAnimatedNumber(target: number) {
     let raf = 0
     const tick = (t: number) => {
       const p = Math.min(1, (t - t0) / 380)
-      const eased = 1 - Math.pow(1 - p, 3)
-      const v = start + (target - start) * eased
+      const v = start + (target - start) * (1 - Math.pow(1 - p, 3))
       from.current = v
       setShown(v)
       if (p < 1) raf = requestAnimationFrame(tick)
@@ -57,11 +71,61 @@ function useAnimatedNumber(target: number) {
   return shown
 }
 
-/** Curseur linéaire et champ numérique synchronisés. */
+/** Champ numérique discret, modifiable au clavier, synchronisé avec son curseur. */
+function NumberField({
+  id,
+  label,
+  value,
+  min,
+  max,
+  onChange,
+  className,
+}: {
+  id: string
+  label: string
+  value: number
+  min: number
+  max: number
+  onChange: (v: number) => void
+  className?: string
+}) {
+  const [draft, setDraft] = useState(String(value))
+  useEffect(() => setDraft(String(value)), [value])
+  return (
+    <>
+      <label htmlFor={id} className="sr-only">
+        {label}
+      </label>
+      <input
+        id={id}
+        type="number"
+        inputMode="numeric"
+        min={min}
+        max={max}
+        value={draft}
+        onChange={(e) => {
+          setDraft(e.target.value)
+          const n = Number(e.target.value)
+          if (e.target.value !== "" && Number.isFinite(n) && n >= min && n <= max) onChange(Math.round(n))
+        }}
+        onBlur={() => {
+          const n = Number(draft)
+          const v = draft !== "" && Number.isFinite(n) ? clamp(Math.round(n), min, max) : value
+          onChange(v)
+          setDraft(String(v))
+        }}
+        className={cn(
+          "calc-number w-[3.4rem] rounded-md border border-transparent bg-transparent px-1.5 py-0.5 text-right text-[15px] font-semibold text-ink tabular-nums transition-colors hover:border-line focus:border-brand focus:bg-paper focus:outline-none",
+          className
+        )}
+      />
+    </>
+  )
+}
+
+/** Curseur linéaire avec son libellé et sa valeur modifiable. */
 function RangeField({
   label,
-  short,
-  unit,
   value,
   min,
   max,
@@ -69,8 +133,6 @@ function RangeField({
   onChange,
 }: {
   label: string
-  short: string
-  unit: string
   value: number
   min: number
   max: number
@@ -78,44 +140,14 @@ function RangeField({
   onChange: (v: number) => void
 }) {
   const id = useId()
-  const numberId = `${id}-n`
-  const [draft, setDraft] = useState(String(value))
-  useEffect(() => setDraft(String(value)), [value])
   const pct = ((value - min) / (max - min)) * 100
-
   return (
     <div>
       <div className="flex items-center justify-between gap-3">
-        <label htmlFor={id} className="text-[14.5px] font-semibold text-ink">
-          <span className="sm:hidden">{short}</span>
-          <span className="max-sm:hidden">{label}</span>
+        <label htmlFor={id} className="text-[13.5px] font-semibold text-ink-2">
+          {label}
         </label>
-        <span className="flex shrink-0 items-center gap-2">
-          <label htmlFor={numberId} className="sr-only">
-            {label} (saisie)
-          </label>
-          <input
-            id={numberId}
-            type="number"
-            inputMode="numeric"
-            min={min}
-            max={max}
-            value={draft}
-            onChange={(e) => {
-              setDraft(e.target.value)
-              const n = Number(e.target.value)
-              if (e.target.value !== "" && Number.isFinite(n) && n >= min && n <= max) onChange(Math.round(n))
-            }}
-            onBlur={() => {
-              const n = Number(draft)
-              const v = Number.isFinite(n) && draft !== "" ? clamp(Math.round(n), min, max) : value
-              onChange(v)
-              setDraft(String(v))
-            }}
-            className="w-[64px] rounded-md border border-line bg-cream px-2 py-1.5 text-right text-[15px] font-semibold text-brand tabular-nums focus:border-brand focus:outline-none"
-          />
-          <span className="whitespace-nowrap text-[13px] text-ink-2">{unit}</span>
-        </span>
+        <NumberField id={`${id}-n`} label={`${label} (saisie)`} value={value} min={min} max={max} onChange={onChange} />
       </div>
       <input
         id={id}
@@ -126,27 +158,22 @@ function RangeField({
         value={value}
         aria-valuetext={valueText}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="calc-range mt-1.5 w-full sm:mt-2.5"
+        className="calc-range mt-1 w-full"
         style={{ "--pct": `${pct}%` } as React.CSSProperties}
       />
-      <div className="mt-0.5 flex justify-between text-[12px] text-ink-3 max-sm:hidden" aria-hidden="true">
-        <span>{min}</span>
-        <span>{max}</span>
-      </div>
     </div>
   )
 }
 
-/** Un mode du calculateur, avec son propre état : tâche, volume, durée, coût, bénévole. */
+/** Un mode du calculateur, avec son propre état : tâche, volume, durée, coût. */
 function ModePanel({ config, active }: { config: CalcModeConfig; active: boolean }) {
   const [taskIndex, setTaskIndex] = useState(0)
   const task = config.tasks[taskIndex]
   const [volume, setVolume] = useState(task.volume)
   const [minutes, setMinutes] = useState(task.minutes)
   const [cost, setCost] = useState(config.cost)
-  const [volunteer, setVolunteer] = useState(false)
+  const [editCost, setEditCost] = useState(false)
   const ids = useId()
-  const helpId = `${ids}-help`
 
   const pick = (i: number) => {
     setTaskIndex(i)
@@ -157,48 +184,37 @@ function ModePanel({ config, active }: { config: CalcModeConfig; active: boolean
   const hours = calcHoursPerYear(volume, minutes)
   const days = calcWorkDays(hours)
   const euros = calcYearlyCost(hours, cost)
-  const rawEuros = hours * cost
   const animatedHours = useAnimatedNumber(hours)
-
   const daysText = days === 0 ? "moins d'un jour" : `${fmtInt(days)} ${days > 1 ? "jours" : "jour"}`
-  const eurosText = euros === 0 && rawEuros > 0 ? "moins de 100 €" : `${fmtInt(euros)} €`
-  const showCost = !(config.volunteer && volunteer)
+  const eurosText = euros === 0 ? (hours * cost > 0 ? "moins de 100 €" : null) : `≈ ${fmtInt(euros)} €`
 
   return (
-    <div className="grid h-full grid-rows-[auto_1fr] lg:grid-cols-[1.1fr_0.9fr] lg:grid-rows-1 [&>*]:min-w-0">
+    <div className="grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-[28px] bg-paper shadow-[0_30px_60px_-45px_rgba(47,27,44,0.45)] ring-1 ring-ink/5 md:grid-cols-2 md:grid-rows-1 [&>*]:min-w-0">
       {/* Réglages */}
-      <div className="flex flex-col gap-5 p-5 sm:gap-7 sm:p-9">
-        <fieldset className="min-w-0">
-          <legend className="text-[14.5px] font-semibold text-ink">{config.tasksLegend}</legend>
-          <div className="mt-2.5 flex flex-wrap gap-2">
-            {config.tasks.map((t, i) => (
-              <button
-                key={t.label}
-                type="button"
-                aria-pressed={taskIndex === i}
-                aria-describedby={taskIndex === i ? helpId : undefined}
-                onClick={() => pick(i)}
-                className={cn(
-                  "rounded-full px-3.5 py-2 text-left text-[13.5px] font-semibold leading-[1.25] transition-colors",
-                  taskIndex === i ? "bg-ink text-white" : "bg-cream text-ink ring-1 ring-inset ring-ink/10 hover:bg-butter"
-                )}
-              >
-                {t.label}
-              </button>
-            ))}
+      <div className="flex flex-col gap-6 p-6 sm:gap-7 sm:p-9">
+        <div>
+          <label htmlFor={`${ids}-task`} className="text-[13.5px] font-semibold text-ink-2">
+            La tâche
+          </label>
+          <div className="relative mt-2">
+            <select
+              id={`${ids}-task`}
+              value={taskIndex}
+              onChange={(e) => pick(Number(e.target.value))}
+              className="w-full cursor-pointer appearance-none truncate rounded-[14px] border-[1.5px] border-line bg-paper py-3 pl-4 pr-11 text-[16px] font-semibold text-ink transition-colors hover:border-ink/30 focus:border-brand focus:outline-none"
+            >
+              {config.tasks.map((t, i) => (
+                <option key={t.label} value={i}>
+                  {t.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink" aria-hidden="true" />
           </div>
-          <p id={helpId} className="mt-3 flex items-start gap-2 rounded-xl bg-cream px-3.5 py-2.5 text-[13.5px] leading-[1.45] text-ink-2">
-            <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-            <span>
-              <span className="font-semibold text-ink">{task.label} :</span> {task.help}
-            </span>
-          </p>
-        </fieldset>
+        </div>
 
         <RangeField
           label={task.volumeQuestion}
-          short={task.volumeShort}
-          unit={task.volumeUnit}
           value={volume}
           min={task.volumeMin}
           max={task.volumeMax}
@@ -207,8 +223,6 @@ function ModePanel({ config, active }: { config: CalcModeConfig; active: boolean
         />
         <RangeField
           label={task.minutesQuestion}
-          short={task.minutesShort}
-          unit="min"
           value={minutes}
           min={task.minutesMin}
           max={task.minutesMax}
@@ -216,93 +230,69 @@ function ModePanel({ config, active }: { config: CalcModeConfig; active: boolean
           onChange={setMinutes}
         />
 
-        <div className="flex flex-col gap-3 border-t border-line pt-4 sm:pt-5">
-          {config.volunteer && (
-            <div>
-              <label className="flex cursor-pointer items-center gap-2.5 text-[14.5px] font-semibold text-ink">
-                <input
-                  type="checkbox"
-                  checked={volunteer}
-                  onChange={(e) => setVolunteer(e.target.checked)}
-                  aria-describedby={`${ids}-vol`}
-                  className="h-[18px] w-[18px] accent-[var(--color-brand)]"
-                />
-                {config.volunteer.label}
-              </label>
-              <p id={`${ids}-vol`} className="mt-1 pl-[28px] text-[13px] leading-[1.45] text-ink-2">
-                {config.volunteer.help}
-              </p>
-            </div>
-          )}
-          {showCost && (
-            <div>
-              <div className="flex items-center justify-between gap-3">
-                <label htmlFor={`${ids}-cost`} className="text-[14px] text-ink-2">
-                  <span className="sm:hidden">{config.costShort}</span>
-                  <span className="max-sm:hidden">{config.costLabel}</span>
-                </label>
-                <span className="flex shrink-0 items-center gap-2">
-                  <input
-                    id={`${ids}-cost`}
-                    type="number"
-                    inputMode="numeric"
-                    min={config.costMin}
-                    max={config.costMax}
-                    value={cost}
-                    aria-describedby={`${ids}-costhelp`}
-                    onChange={(e) => setCost(clamp(Number(e.target.value) || 0, config.costMin, config.costMax))}
-                    className="w-[64px] rounded-md border border-line bg-cream px-2 py-1.5 text-right text-[15px] font-semibold text-ink tabular-nums focus:border-brand focus:outline-none"
-                  />
-                  <span className="text-[13px] text-ink-2">€ / h</span>
-                </span>
-              </div>
-              <p id={`${ids}-costhelp`} className="mt-1.5 text-[12.5px] leading-[1.45] text-ink-3">
-                {config.costHelp}
-              </p>
-            </div>
+        <div className="mt-auto text-[13px] text-ink-2">
+          {editCost ? (
+            <span className="flex flex-wrap items-center gap-1.5">
+              {config.costName} :
+              <NumberField
+                id={`${ids}-cost`}
+                label={`${config.costName}, en euros par heure`}
+                value={cost}
+                min={config.costMin}
+                max={config.costMax}
+                onChange={setCost}
+                className="border-line bg-cream text-[14px]"
+              />
+              € / h
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setEditCost(true)}
+              className="underline decoration-ink/30 underline-offset-[3px] hover:text-ink hover:decoration-ink"
+            >
+              {config.costName} : {cost} €/h · modifier
+            </button>
           )}
         </div>
       </div>
 
-      {/* Résultat */}
-      <div className="flex flex-col bg-butter p-5 sm:p-9">
-        <div aria-live={active ? "polite" : "off"} aria-atomic="true">
-          <p className="text-[14px] font-semibold text-ink/75">{config.resultLabel}</p>
-          <p className="mt-2 font-display text-[52px] font-[420] leading-none tracking-[-0.03em] text-ink tabular-nums sm:text-[72px]">
-            <span aria-hidden="true">{fmtHours(animatedHours)}</span>
-            <span className="sr-only">{fmtHours(hours)}</span> h<span className="text-[0.4em] tracking-normal"> / an</span>
-          </p>
-          <p className="mt-2.5 text-[13.5px] font-semibold text-ink/70 tabular-nums">
-            {volume} {plural(volume, task.noun)} × {minutes} min × 12 mois
-          </p>
-          <p className="mt-3 text-[15px] leading-[1.5] text-ink/85 sm:text-[15.5px]">
-            {showCost ? config.resultLine(daysText, eurosText) : config.resultLineNoCost(daysText)}
-          </p>
-        </div>
+      {/* Résultat, sur fond de sphères diffuses (pêche, lavande, bordeaux) */}
+      <div className="calc-result relative flex flex-col p-6 sm:p-9">
+        <div className="relative flex h-full flex-col">
+          <div aria-live={active ? "polite" : "off"} aria-atomic="true">
+            <p className="text-[13.5px] font-semibold text-ink-2">Chaque année</p>
+            <p className="mt-1 font-display text-[68px] font-[420] leading-[0.95] tracking-[-0.035em] text-ink tabular-nums sm:text-[92px]">
+              <span aria-hidden="true">{fmtHours(animatedHours)}</span>
+              <span className="sr-only">{fmtHours(hours)}</span> h
+            </p>
+            <p className="mt-5 flex flex-wrap gap-2">
+              <span className="rounded-full bg-paper/90 px-4 py-2 text-[15px] font-semibold text-ink">{daysText}</span>
+              {eurosText && <span className="rounded-full bg-paper/90 px-4 py-2 text-[15px] font-semibold text-ink">{eurosText}</span>}
+            </p>
+            <p className="mt-4 text-[13px] text-ink-2 tabular-nums">
+              {volume} {plural(volume, task.noun)} × {minutes} min × 12 mois
+            </p>
+          </div>
 
-        <p className="mt-5 border-t border-ink/10 pt-5 text-[13.5px] leading-[1.55] text-ink/75">{config.warning}</p>
-
-        <details className="group mt-4">
-          <summary className="flex cursor-pointer list-none items-center gap-1.5 text-[13.5px] font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink [&::-webkit-details-marker]:hidden">
-            {config.sourcesLabel}
-            <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
-          </summary>
-          <ul className="mt-3 flex flex-col gap-2 text-[13px] leading-[1.5] text-ink/75">
-            {config.sources.map((s) => (
-              <li key={s.text} className="flex gap-2">
-                <span aria-hidden="true" className="mt-[8px] h-1 w-1 shrink-0 rounded-full bg-ink/50" />
-                <span>{s.text}</span>
-              </li>
-            ))}
-          </ul>
-        </details>
-
-        <div className="mt-auto pt-6 sm:pt-7">
-          <BookingButton className="h-auto min-h-12 w-full whitespace-normal py-3 text-center leading-[1.25]">
-            {config.button}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </BookingButton>
-          <BookingNotice />
+          <div className="mt-auto pt-8">
+            <BookingButton className="h-auto min-h-12 w-full whitespace-normal py-3 text-center leading-[1.25]">
+              {config.button}
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </BookingButton>
+            <details className="group mt-3">
+              <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-[13px] text-ink-2 underline decoration-ink/30 underline-offset-[3px] hover:text-ink [&::-webkit-details-marker]:hidden">
+                {config.sourcesLabel}
+                <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <ul className="mt-3 flex flex-col gap-2 rounded-2xl bg-paper/85 p-4 text-[12.5px] leading-[1.5] text-ink-2">
+                {config.sources.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+              <BookingNotice className="px-1" />
+            </details>
+          </div>
         </div>
       </div>
     </div>
@@ -316,53 +306,57 @@ function ModeSwitch({ mode, onChange }: { mode: CalcModeKey; onChange: (m: CalcM
     if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) return
     e.preventDefault()
     const i = CALC_MODES.indexOf(mode)
+    const step = e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 1
     const next =
-      e.key === "Home" ? 0 : e.key === "End" ? CALC_MODES.length - 1 : (i + (e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 1) + CALC_MODES.length) % CALC_MODES.length
+      e.key === "Home" ? 0 : e.key === "End" ? CALC_MODES.length - 1 : (i + step + CALC_MODES.length) % CALC_MODES.length
     onChange(CALC_MODES[next])
     refs.current[CALC_MODES[next]]?.focus()
   }
   return (
-    <div className="border-b border-line bg-cream/60 p-3 sm:p-4">
-      <div role="radiogroup" aria-label="Type de calculateur" onKeyDown={onKey} className="grid grid-cols-2 gap-1.5 rounded-2xl bg-sand/70 p-1.5">
-        {CALC_MODES.map((m) => {
-          const Icon = MODE_ICONS[m]
-          const checked = m === mode
-          return (
-            <button
-              key={m}
-              ref={(el) => {
-                refs.current[m] = el
-              }}
-              type="button"
-              role="radio"
-              aria-checked={checked}
-              tabIndex={checked ? 0 : -1}
-              onClick={() => onChange(m)}
-              className={cn(
-                "flex items-center justify-center gap-2 rounded-xl px-2.5 py-2.5 sm:gap-2.5 text-left text-[13.5px] font-semibold leading-[1.25] transition-all sm:px-5 sm:py-3.5 sm:text-[15px]",
-                checked ? "bg-paper text-ink shadow-[0_1px_0_rgba(43,33,26,0.06),0_6px_18px_-8px_rgba(43,33,26,0.35)] ring-1 ring-ink/10" : "text-ink-2 hover:bg-paper/60 hover:text-ink"
-              )}
-            >
-              <span
-                className={cn("flex h-7 w-7 shrink-0 items-center sm:h-8 sm:w-8 justify-center rounded-full transition-colors", checked ? "bg-brand text-white" : "bg-paper text-ink-2")}
-                aria-hidden="true"
-              >
-                <Icon className="h-4 w-4" />
-              </span>
-              <span className="sm:hidden">{CALC_CONFIG[m].switchShort}</span>
-              <span className="max-sm:hidden">{CALC_CONFIG[m].switchLabel}</span>
-            </button>
-          )
-        })}
-      </div>
+    <div
+      role="radiogroup"
+      aria-label="Type de calculateur"
+      onKeyDown={onKey}
+      className="grid w-full grid-cols-2 gap-0.5 rounded-full bg-[#E8DCCD] p-1 sm:inline-grid sm:w-auto"
+    >
+      {CALC_MODES.map((m) => {
+        const checked = m === mode
+        return (
+          <button
+            key={m}
+            ref={(el) => {
+              refs.current[m] = el
+            }}
+            type="button"
+            role="radio"
+            aria-checked={checked}
+            tabIndex={checked ? 0 : -1}
+            onClick={() => onChange(m)}
+            className={cn(
+              "rounded-full px-3 py-2.5 text-[13.5px] font-semibold transition-all sm:px-5 sm:text-[14px]",
+              checked ? "bg-paper text-ink shadow-[0_2px_8px_-2px_rgba(43,33,26,0.25)]" : "text-ink-2 hover:text-ink"
+            )}
+          >
+            {CALC_CONFIG[m].switchLabel}
+          </button>
+        )
+      })}
     </div>
   )
 }
 
 /** Couches empilées dans la même cellule : la hauteur reste celle de la plus haute, pas de saut au changement. */
-function Stack({ mode, render }: { mode: CalcModeKey; render: (m: CalcModeKey, active: boolean) => React.ReactNode }) {
+function Stack({
+  mode,
+  className,
+  render,
+}: {
+  mode: CalcModeKey
+  className?: string
+  render: (m: CalcModeKey, active: boolean) => React.ReactNode
+}) {
   return (
-    <div className="grid">
+    <div className={cn("grid", className)}>
       {CALC_MODES.map((m) => {
         const active = m === mode
         return (
@@ -383,10 +377,10 @@ function Stack({ mode, render }: { mode: CalcModeKey; render: (m: CalcModeKey, a
 }
 
 /**
- * Calculateur de la page d'accueil, en deux modes séparés (Qualiopi, site internet).
+ * Calculateur de la page d'accueil, en deux modes séparés (organisme de formation, site internet).
  * Le mode se lit et s'écrit dans l'adresse : ?calcul=qualiopi ou ?calcul=site.
  */
-export function ModeCalculatorSection({ tone = "sand" }: { tone?: "sand" | "cream" | "paper" }) {
+export function ModeCalculatorSection({ tone = "sand" }: { tone?: React.ComponentProps<typeof Section>["tone"] }) {
   const [mode, setMode] = useState<CalcModeKey>(DEFAULT_CALC_MODE)
 
   useEffect(() => {
@@ -409,25 +403,21 @@ export function ModeCalculatorSection({ tone = "sand" }: { tone?: "sand" | "crea
   return (
     <Section id="calculateur" tone={tone} aria-labelledby={`calculateur-titre-${mode}`}>
       <Container>
+        <ModeSwitch mode={mode} onChange={change} />
         <Stack
           mode={mode}
-          render={(m) => {
-            const c = CALC_CONFIG[m]
-            return (
-              <div className="flex flex-col">
-                <Eyebrow>{c.eyebrow}</Eyebrow>
-                <h2 id={`calculateur-titre-${m}`} className="type-section mt-4 max-w-[24ch] text-balance text-ink">
-                  {c.title}
-                </h2>
-                <p className="type-lead mt-5 max-w-[60ch] text-ink-2 max-sm:hidden">{c.subtitle}</p>
-              </div>
-            )
-          }}
+          className="mt-6"
+          render={(m) => (
+            <h2 id={`calculateur-titre-${m}`} className="type-section max-w-[22ch] text-balance text-ink">
+              <Title text={CALC_CONFIG[m].title} />
+            </h2>
+          )}
         />
-        <div className="mt-6 overflow-hidden rounded-[28px] bg-paper ring-1 ring-ink/5 md:mt-10">
-          <ModeSwitch mode={mode} onChange={change} />
-          <Stack mode={mode} render={(m, active) => <ModePanel config={CALC_CONFIG[m]} active={active} />} />
-        </div>
+        <Stack
+          mode={mode}
+          className="mt-7 sm:mt-9"
+          render={(m, active) => <ModePanel config={CALC_CONFIG[m]} active={active} />}
+        />
       </Container>
     </Section>
   )
