@@ -1,0 +1,22 @@
+Une facture fournisseur arrive par e-mail. Avant d'être payée et rangée, combien de fois quelqu'un la touche-t-il ?
+
+Faites le test avec la prochaine qui tombe dans votre boîte. Comptez chaque geste, du premier clic jusqu'au classement. Aucun de ces gestes ne prend plus d'une minute, et c'est justement pour ça qu'on ne les compte jamais. Pris un par un, ils sont insignifiants. Multipliés par toutes les factures du mois, ils pèsent bien plus lourd qu'on ne le croit.
+
+Ce qui coûte le plus, d'ailleurs, ce n'est presque jamais la saisie. C'est l'attente. La pièce patiente dans une boîte mail, puis dans un dossier « à traiter », puis chez quelqu'un qui est en congé cette semaine. Elle se perd entre deux personnes bien plus souvent qu'elle ne se perd dans un logiciel.
+
+Automatiser ce parcours ne revient pas à confier vos paiements à une machine. Tout ce qui relève du transport et du rangement peut se faire sans vous. Dire « oui, c'est juste, on paie » reste votre décision, et c'est le moment où votre attention compte vraiment.
+
+Le constat vaut pour un cabinet comptable qui reçoit les justificatifs de ses clients, pour un artisan qui jongle avec ses fournisseurs, comme pour une association dont le trésorier est bénévole.
+
+Et puisque toutes les entreprises doivent pouvoir recevoir des factures électroniques depuis le 1er septembre 2026, c'est une bonne occasion de revoir ce trajet avant qu'il ne se complique.
+
+Le schéma compare le même parcours, fait à la main puis automatisé.
+
+Chez vous, à quelle étape une facture reste-t-elle coincée le plus longtemps ?
+
+#Automatisation #TPE #Comptabilité #FactureÉlectronique #Gestion
+
+
+----- PREMIER COMMENTAIRE -----
+
+Pour les cabinets comptables, le guide sur ce que la facturation électronique change, et ce qu'il reste à automatiser : https://mobem-solutions.com/ressources/cabinet-comptable-facturation-electronique-automatisation
